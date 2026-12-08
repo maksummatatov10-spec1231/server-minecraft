@@ -8,35 +8,31 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
-      - name: Install gdown
-        run: pip install --quiet gdown
-      - name: Download archive from Drive
+      - name: Work
         run: |
-          set -euo pipefail
           mkdir -p parts
-          gdown --id 1CdMpGnAMeZNZX6EFuWnISeuT__LR9Ab- -O parts/archive.zip
-          ls -l parts/archive.zip
-          echo "md5 computed:"; md5sum parts/archive.zip
-          echo "md5 expected: 831dab1ecf6ff6284a3d3ba8ff297b6c"
-      - name: Split into 94MiB chunks
+          exec > >(tee parts/RUNLOG.txt) 2>&1
+          echo "=== start $(date -u) ==="
+          echo "--- network ---"
+          for u in https://drive.google.com https://api.purpurmc.org/v2/purpur https://piston-meta.mojang.com/mc/game/version_manifest_v2.json https://api.papermc.io/v2/projects/paper; do
+            echo -n "$u -> "; curl -s -o /dev/null -w "%{http_code}\n" -L --max-time 15 "$u"
+          done
+          echo "--- java ---"; java -version 2>&1 | head -3
+          echo "--- pip gdown ---"; pip install --quiet gdown 2>&1 | tail -3
+          echo "--- gdown ---"
+          gdown --id 1CdMpGnAMeZNZX6EFuWnISeuT__LR9Ab- -O parts/archive.zip 2>&1 | tail -20 || echo "GDOWN_EXIT=$?"
+          echo "--- result ---"; ls -l parts/ || true
+          md5sum parts/archive.zip 2>/dev/null || true
+      - name: Commit report
+        if: always()
         run: |
-          set -euo pipefail
-          cd parts
-          split -b 94371840 -d -a 3 archive.zip part
-          rm -f archive.zip
-          { echo "archive_md5 831dab1ecf6ff6284a3d3ba8ff297b6c"; echo "archive_size 187180303"; for f in part*; do echo "$f $(md5sum "$f" | cut -d' ' -f1) $(stat -c%s "$f")"; done; } > MANIFEST.txt
-          cat MANIFEST.txt
-          ls -l
-      - name: Commit and push parts
-        run: |
-          set -euo pipefail
           git config user.name "arena-gateway"
           git config user.email "gateway@arena.local"
-          git add parts
-          git commit -m "ci: fetch and split server archive"
-          git push origin HEAD:${{ github.ref_name }}
+          git add -f parts || true
+          git commit -m "ci: gateway report" || true
+          git push origin HEAD:${{ github.ref_name }} || true
