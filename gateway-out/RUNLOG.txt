@@ -1,0 +1,53 @@
+
+===== gateway start 2026-12-08T23:33:30Z =====
+task=audit archive_id=1CdMpGnAMeZNZX6EFuWnISeuT__LR9Ab- expected_md5=831dab1ecf6ff6284a3d3ba8ff297b6c
+Linux runnervm5g69j 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
+4
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       944Mi        14Gi        41Mi       858Mi        14Gi
+/dev/root       145G   58G   87G  40% /
+java:
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)
+Python 3.14.4
+
+===== install tooling =====
+/usr/bin/unzip
+/usr/bin/7z
+
+===== download archive from Google Drive =====
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0
+curl: (22) The requested URL returned error: 404
+Failed to retrieve file url:
+
+	Cannot retrieve the public link of the file. You may need to change
+	the permission to 'Anyone with the link', or have had many accesses.
+	Check FAQ in https://github.com/wkentaro/gdown?tab=readme-ov-file#faq.
+
+You may still be able to access the file from the browser:
+
+	https://drive.google.com/uc?id=1CdMpGnAMeZNZX6EFuWnISeuT__LR9Ab-
+
+but Gdown can't. Please check connections and permissions.
+ls: cannot access '.gateway-work/archive.zip': No such file or directory
+stat: cannot statx '.gateway-work/archive.zip': No such file or directory
+md5sum: .gateway-work/archive.zip: No such file or directory
+size: 
+md5 : 
+MD5 MISMATCH (expected 831dab1ecf6ff6284a3d3ba8ff297b6c)
+head: cannot open '.gateway-work/archive.zip' for reading: No such file or directory
+
+===== extract =====
+unzip:  cannot find or open .gateway-work/archive.zip, .gateway-work/archive.zip.zip or .gateway-work/archive.zip.ZIP.
+
+ERROR: errno=2 : No such file or directory
+.gateway-work/archive.zip
+
+
+
+System ERROR:
+errno=2 : No such file or directory
+ERROR: cannot extract
