@@ -34,15 +34,9 @@ if ! command -v unzip >/dev/null || ! command -v 7z >/dev/null; then
 fi
 command -v unzip 7z
 
-say "download archive from Google Drive"
-ZIP="$ARCHIVE_DIR/archive.zip"
-pip install --quiet --disable-pip-version-check requests 2>&1 | tail -1
-if ! python3 "$(dirname "$0")/drive_fetch.py" "$ARCHIVE_ID" "$ZIP" "${ARCHIVE_MD5:-}"; then
-  echo "DRIVE DOWNLOAD FAILED"
-  ls -l "$ZIP" 2>/dev/null || true
-  exit 1
-fi
-ls -l "$ZIP"
+say "archive"
+ZIP="${ARCHIVE_DIR}/archive.zip"
+ls -l "$ZIP" || { echo "no archive"; exit 1; }
 
 say "extract"
 mkdir -p "$ARCHIVE_DIR/extracted"

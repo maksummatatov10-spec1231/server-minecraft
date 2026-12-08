@@ -9,6 +9,7 @@ on:
       - 'tools/gateway/audit.py'
       - 'tools/gateway/drive_fetch.py'
       - 'tools/gateway/diag.sh'
+      - 'tools/gateway/obtain.sh'
       - 'tools/gateway/trigger'
 
 permissions:
@@ -33,9 +34,11 @@ jobs:
           ref: ${{ github.ref_name }}
           fetch-depth: 1
       - name: Diagnose Drive access
+        if: contains(github.event.head_commit.message, 'diag') || vars.SRV_DIAG == '1'
         run: bash tools/gateway/diag.sh
+      - name: Obtain archive
+        run: bash tools/gateway/obtain.sh
       - name: Run audit
-        if: vars.SRV_SKIP_AUDIT != '1'
         run: bash tools/gateway/task.sh
       - name: Commit reports
         if: always()
