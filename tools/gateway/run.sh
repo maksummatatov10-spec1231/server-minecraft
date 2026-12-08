@@ -14,10 +14,14 @@ if [ $OBTAIN -ne 0 ]; then
   echo '```' >> "$OUT/summary.md"; tail -40 "$OUT/obtain.log" >> "$OUT/summary.md"; echo '```' >> "$OUT/summary.md"
 else
   bash "$DIR/task.sh" > "$OUT/task.log" 2>&1 || true
+  SRV=$(ls -d .gateway-work/extracted/*/ 2>/dev/null | head -1)
+  [ -n "$SRV" ] && bash "$DIR/hashes.sh" "$SRV" "$OUT" >> "$OUT/task.log" 2>&1 || true
   {
     echo "### Отчёт аудита"
     echo
-    head -c 55000 "$OUT/AUDIT.md" 2>/dev/null || echo "AUDIT.md не создан"
+    head -c 42000 "$OUT/AUDIT.md" 2>/dev/null || echo "AUDIT.md не создан"
+    echo
+    cat "$OUT/HASHES.md" 2>/dev/null || true
     echo
     echo '```'
     echo "--- журнал ---"

@@ -9,6 +9,7 @@ on:
       - 'tools/gateway/audit.py'
       - 'tools/gateway/obtain.sh'
       - 'tools/gateway/run.sh'
+      - 'tools/gateway/hashes.sh'
       - 'tools/gateway/trigger'
 
 permissions:
