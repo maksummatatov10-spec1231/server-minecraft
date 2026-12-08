@@ -7,6 +7,7 @@ on:
     paths:
       - 'tools/gateway/task.sh'
       - 'tools/gateway/audit.py'
+      - 'tools/gateway/drive_fetch.py'
       - 'tools/gateway/trigger'
 
 permissions:

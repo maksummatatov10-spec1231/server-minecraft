@@ -36,21 +36,13 @@ command -v unzip 7z
 
 say "download archive from Google Drive"
 ZIP="$ARCHIVE_DIR/archive.zip"
-DL_URL="https://drive.usercontent.google.com/download?id=${ARCHIVE_ID}&export=download&confirm=t"
-curl -L --fail --retry 3 --retry-delay 3 --max-time 1800 -o "$ZIP" "$DL_URL" || \
-  gdown "https://drive.google.com/uc?id=${ARCHIVE_ID}" -O "$ZIP"
+pip install --quiet --disable-pip-version-check requests 2>&1 | tail -1
+if ! python3 "$(dirname "$0")/drive_fetch.py" "$ARCHIVE_ID" "$ZIP" "${ARCHIVE_MD5:-}"; then
+  echo "DRIVE DOWNLOAD FAILED"
+  ls -l "$ZIP" 2>/dev/null || true
+  exit 1
+fi
 ls -l "$ZIP"
-GOT_SIZE=$(stat -c%s "$ZIP")
-GOT_MD5=$(md5sum "$ZIP" | cut -d' ' -f1)
-echo "size: $GOT_SIZE"
-echo "md5 : $GOT_MD5"
-if [ -n "${ARCHIVE_MD5:-}" ]; then
-  if [ "$GOT_MD5" = "$ARCHIVE_MD5" ]; then echo "MD5 MATCH"; else echo "MD5 MISMATCH (expected $ARCHIVE_MD5)"; fi
-fi
-# some Drive files come down as an HTML "virus scan" interstitial
-if head -c 200 "$ZIP" | grep -qi '<!doctype html\|<html'; then
-  echo "ERROR: got an HTML page instead of the archive"; head -c 600 "$ZIP"; exit 1
-fi
 
 say "extract"
 mkdir -p "$ARCHIVE_DIR/extracted"
