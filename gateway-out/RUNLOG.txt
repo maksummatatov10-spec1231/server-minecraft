@@ -1,11 +1,11 @@
 
-===== gateway start 2026-12-08T23:36:45Z =====
+===== gateway start 2026-12-08T23:39:17Z =====
 task=audit archive_id=1CdMpGnAMeZNZX6EFuWnISeuT__LR9Ab- expected_md5=831dab1ecf6ff6284a3d3ba8ff297b6c
-Linux ip-10-0-142-97 7.0.0-1018-aws #19-Ubuntu SMP PREEMPT Tue Nov 10 20:30:58 UTC 2026 x86_64 GNU/Linux
+Linux runnervm5g69j 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
 4
                total        used        free      shared  buff/cache   available
-Mem:            15Gi       860Mi        13Gi        44Mi       845Mi        14Gi
-/dev/mapper/cow-root  145G   55G   91G  38% /
+Mem:            15Gi       924Mi        14Gi        41Mi       856Mi        14Gi
+/dev/root       145G   58G   87G  40% /
 java:
 openjdk version "25.0.5.1" 2026-11-17 LTS
 OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
@@ -17,10 +17,6 @@ Python 3.14.4
 /usr/bin/7z
 
 ===== download archive from Google Drive =====
-  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
-                                 Dload  Upload  Total   Spent   Left   Speed
-  0      0   0      0   0      0      0      0                              0
-curl: (22) The requested URL returned error: 404
 Failed to retrieve file url:
 
 	Cannot retrieve the public link of the file. You may need to change
@@ -32,22 +28,24 @@ You may still be able to access the file from the browser:
 	https://drive.google.com/uc?id=1CdMpGnAMeZNZX6EFuWnISeuT__LR9Ab-
 
 but Gdown can't. Please check connections and permissions.
-ls: cannot access '.gateway-work/archive.zip': No such file or directory
-stat: cannot statx '.gateway-work/archive.zip': No such file or directory
-md5sum: .gateway-work/archive.zip: No such file or directory
-size: 
-md5 : 
-MD5 MISMATCH (expected 831dab1ecf6ff6284a3d3ba8ff297b6c)
-head: cannot open '.gateway-work/archive.zip' for reading: No such file or directory
+Failed to retrieve file url:
 
-===== extract =====
-unzip:  cannot find or open .gateway-work/archive.zip, .gateway-work/archive.zip.zip or .gateway-work/archive.zip.ZIP.
+	Cannot retrieve the public link of the file. You may need to change
+	the permission to 'Anyone with the link', or have had many accesses.
+	Check FAQ in https://github.com/wkentaro/gdown?tab=readme-ov-file#faq.
 
-ERROR: errno=2 : No such file or directory
-.gateway-work/archive.zip
+You may still be able to access the file from the browser:
 
+	https://drive.google.com/uc?id=1CdMpGnAMeZNZX6EFuWnISeuT__LR9Ab-
 
-
-System ERROR:
-errno=2 : No such file or directory
-ERROR: cannot extract
+but Gdown can't. Please check connections and permissions.
+  [1/4] drive.usercontent.google.com with confirm=t
+    failed: 404 Client Error: Not Found for url: https://drive.usercontent.google.com/download?id=1CdMpGnAMeZNZX6EFuWnISeuT__LR9Ab-&export=download&confirm=t
+  [2/4] parse the confirmation form and replay it
+    form action: None, fields: []
+  [3/4] legacy docs.google.com/uc endpoint
+    failed: 404 Client Error: Not Found for url: https://drive.usercontent.google.com/download?id=1CdMpGnAMeZNZX6EFuWnISeuT__LR9Ab-&export=download
+  [4/4] gdown as a last resort
+  attempts: [('usercontent+confirm', False), ('form-replay', False), ('docs-uc', False), ('gdown', False)]
+ERROR: every download method failed
+DRIVE DOWNLOAD FAILED
