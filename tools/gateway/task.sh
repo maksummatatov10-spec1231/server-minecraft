@@ -14,7 +14,7 @@ ARCHIVE_DIR="${ARCHIVE_DIR:-.gateway-work}"
 : "${ARCHIVE_ID:?ARCHIVE_ID is required}"
 : "${TASK:=audit}"
 
-mkdir -p "$OUT" "$ARCHIVE_DIR"
+rm -rf "$OUT"; mkdir -p "$OUT" "$ARCHIVE_DIR"
 LOG="$OUT/RUNLOG.txt"
 exec > >(tee "$LOG") 2>&1
 

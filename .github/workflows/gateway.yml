@@ -44,12 +44,18 @@ jobs:
       - name: Commit reports
         if: always()
         run: |
-          set -e
           git config user.name "arena-gateway"
           git config user.email "gateway@arena.local"
           rm -rf .gateway-work
           find gateway-out -type f -size +90M -delete
-          git add -A gateway-out
-          git commit -m "ci(gateway): reports" || echo "nothing to commit"
-          git pull --rebase --autostash origin ${GITHUB_REF_NAME} || true
-          git push origin HEAD:${GITHUB_REF_NAME}
+          echo "== files to commit =="; find gateway-out -type f -maxdepth 2 | head -20
+          git add -f -A gateway-out
+          git status --short | head -20
+          git commit -m "ci(gateway): reports $(date -u +%H%M%S)" || echo "nothing to commit"
+          for i in 1 2 3; do
+            echo "push attempt $i"
+            git fetch origin ${GITHUB_REF_NAME}
+            git rebase origin/${GITHUB_REF_NAME} || git rebase --abort || true
+            if git push origin HEAD:${GITHUB_REF_NAME}; then echo "push ok"; break; fi
+            sleep 5
+          done
