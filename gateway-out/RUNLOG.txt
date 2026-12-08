@@ -1,11 +1,11 @@
 
-===== gateway start 2026-12-08T23:33:30Z =====
+===== gateway start 2026-12-08T23:36:45Z =====
 task=audit archive_id=1CdMpGnAMeZNZX6EFuWnISeuT__LR9Ab- expected_md5=831dab1ecf6ff6284a3d3ba8ff297b6c
-Linux runnervm5g69j 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
+Linux ip-10-0-142-97 7.0.0-1018-aws #19-Ubuntu SMP PREEMPT Tue Nov 10 20:30:58 UTC 2026 x86_64 GNU/Linux
 4
                total        used        free      shared  buff/cache   available
-Mem:            15Gi       944Mi        14Gi        41Mi       858Mi        14Gi
-/dev/root       145G   58G   87G  40% /
+Mem:            15Gi       860Mi        13Gi        44Mi       845Mi        14Gi
+/dev/mapper/cow-root  145G   55G   91G  38% /
 java:
 openjdk version "25.0.5.1" 2026-11-17 LTS
 OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
