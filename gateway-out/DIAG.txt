@@ -1,0 +1,23 @@
+== egress IP / ASN ==
+{
+  "ip": "9.234.7.22",
+  "city": "Des Moines",
+  "region": "Iowa",
+  "country": "US",
+  "loc": "41.6005,-93.6091",
+  "org": "AS8075 Microsoft Corporation",
+  "postal": "50309",
+  "timezone": "America/Chicago",
+  "readme": "https://ipinfo.io/missingauth"
+}
+== test own file vs target file, same endpoint ==
+--- id=1XLWnFawWjLKGGiRWC1chFf9qenwfZWYo ---
+  https://drive.usercontent.google.com/download?id=1XLWnFawWjLKGGiRWC1chFf9qenwfZWYo&export=download&confirm=t -> 200 type=text/html; charset=utf-8 size=1256969
+  https://drive.google.com/uc?export=download&id=1XLWnFawWjLKGGiRWC1chFf9qenwfZWYo -> 200 type=text/html; charset=utf-8 size=1256464
+  https://drive.google.com/file/d/1XLWnFawWjLKGGiRWC1chFf9qenwfZWYo/view -> 401 type=text/html; charset=utf-8 size=9062
+--- id=1CdMpGnAMeZNZX6EFuWnISeuT__LR9Ab- ---
+  https://drive.usercontent.google.com/download?id=1CdMpGnAMeZNZX6EFuWnISeuT__LR9Ab-&export=download&confirm=t -> 404 type=text/html; charset=utf-8 size=1652
+  https://drive.google.com/uc?export=download&id=1CdMpGnAMeZNZX6EFuWnISeuT__LR9Ab- -> 404 type=text/html; charset=utf-8 size=1652
+  https://drive.google.com/file/d/1CdMpGnAMeZNZX6EFuWnISeuT__LR9Ab-/view -> 403 type=text/html; charset=utf-8 size=7871
+== first 300 bytes of the target response ==
+<html lang="en" dir=ltr><meta charset=utf-8><meta name=viewport content="initial-scale=1, minimum-scale=1, width=device-width"><title>Error 404 (Not Found)!!1</title><style nonce="wu7NLBPwWl6wjDu6f34Udw">*{margin:0;padding:0}html,code{font:15px/22px arial,sans-serif}html{background:#fff;color:#222;p
