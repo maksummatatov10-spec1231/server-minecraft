@@ -1,6 +1,5 @@
 name: probe
-on:
-  workflow_dispatch:
+on: [push, workflow_dispatch]
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -8,7 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           echo "runner ok"
-          java -version || true
+          java -version 2>&1 || true
           python3 -V
           curl -s -o /dev/null -w "drive:%{http_code}\n" -L --max-time 20 "https://drive.google.com/" || true
-          nproc; free -g | head -2
+          curl -s -o /dev/null -w "purpur:%{http_code}\n" -L --max-time 20 "https://api.purpurmc.org/v2/purpur" || true
