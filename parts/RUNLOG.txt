@@ -1,0 +1,22 @@
+=== start Tue Dec  8 23:30:54 UTC 2026 ===
+--- network ---
+https://drive.google.com -> 200
+https://api.purpurmc.org/v2/purpur -> 200
+https://piston-meta.mojang.com/mc/game/version_manifest_v2.json -> 200
+https://api.papermc.io/v2/projects/paper -> 410
+--- java ---
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)
+--- pip gdown ---
+--- gdown ---
+usage: gdown [-h] [-V] [-O OUTPUT] [-q] [--proxy PROXY] [--speed SPEED]
+             [--cookies FILE] [--cookies-from-browser BROWSER] [--no-cookies]
+             [--no-check-certificate] [--continue] [--retries N] [--folder]
+             [--json] [--format FORMAT] [--user-agent USER_AGENT]
+             [--timeout SECONDS]
+             url_or_id
+gdown: error: unrecognized arguments: --id
+--- result ---
+total 4
+-rw-r--r-- 1 runner runner 903 Dec  8 23:31 RUNLOG.txt
