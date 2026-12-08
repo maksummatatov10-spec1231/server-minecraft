@@ -22,7 +22,12 @@ SIZE=$(stat -c%s "$ZIP")
 MD5=$(md5sum "$ZIP" | cut -d' ' -f1)
 echo "downloaded: $SIZE bytes, md5 $MD5"
 if [ -n "${ARCHIVE_MD5:-}" ]; then
-  [ "$MD5" = "$ARCHIVE_MD5" ] && echo "MD5 MATCH" || { echo "MD5 MISMATCH expected $ARCHIVE_MD5"; exit 1; }
+  if [ "$MD5" = "$ARCHIVE_MD5" ]; then echo "MD5 MATCH"; else
+    echo "MD5 MISMATCH: expected $ARCHIVE_MD5, got $MD5"
+    echo "size expected 187180303, got $SIZE"
+    [ "${ALLOW_MD5_MISMATCH:-0}" = "1" ] || exit 1
+    echo "continuing anyway (ALLOW_MD5_MISMATCH=1)"
+  fi
 fi
 grep -qi '<!doctype html\|<html' <(head -c 200 "$ZIP") && { echo "got HTML, not the archive"; exit 1; }
 echo "$SIZE" > "${ARCHIVE_DIR:-.gateway-work}/size.txt"

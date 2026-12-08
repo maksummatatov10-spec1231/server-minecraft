@@ -24,9 +24,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      ARCHIVE_ID: ${{ vars.SRV_ARCHIVE_ID || '1CdMpGnAMeZNZX6EFuWnISeuT__LR9Ab-' }}
-      ARCHIVE_MD5: ${{ vars.SRV_ARCHIVE_MD5 || '831dab1ecf6ff6284a3d3ba8ff297b6c' }}
-      TASK: ${{ vars.SRV_TASK || 'audit' }}
+      ARCHIVE_URL: https://github.com/maksummatatov10-spec1231/server-minecraft/releases/download/arhive/Anarchy.by.Lunacy.1.21.11.zip
+      ARCHIVE_ID: ''
+      ARCHIVE_MD5: 831dab1ecf6ff6284a3d3ba8ff297b6c
+      TASK: audit
       OUT: gateway-out
     steps:
       - uses: actions/checkout@v4
