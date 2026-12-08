@@ -216,14 +216,17 @@ def analyse_jar(path, rel):
             elif any(h in n for h in SHADED_HINTS):
                 is_own = False
             raw = data
-            for tag, weight in PATTERNS:
+            strings_cached = None
+            for tag, weight, _pat in PATTERNS:
                 if weight == 0:
                     continue
-                if re.search(rb"\x00" + tag.encode() if False else _rx(tag), raw):
+                if re.search(_pat, raw):
                     sev = ("HIGH" if weight >= 2 else "MED") if is_own else "LOW"
                     detail = ""
+                    if strings_cached is None:
+                        strings_cached = cp_strings(data)
                     if weight >= 2:
-                        strings = cp_strings(data)
+                        strings = strings_cached
                         strings = [s for s in strings
                                    if len(s) > 5 and not s.startswith(("(", "L", "["))]
                         detail = "; ".join(strings[:4])[:220]
@@ -251,13 +254,6 @@ def analyse_jar(path, rel):
     return info
 
 
-_RX_CACHE = {}
-
-
-def _rx(tag):
-    if tag not in _RX_CACHE:
-        _RX_CACHE[tag] = next(rx for t, _w, rx in PATTERNS if t == tag)
-    return _RX_CACHE[tag]
 
 
 def main():
