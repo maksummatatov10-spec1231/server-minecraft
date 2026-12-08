@@ -1,6 +1,6 @@
 name: gateway
 
-# Runs the archive audit on a runner with full internet access.
+# Runs archive audits on a runner with full internet access.
 # Only small text reports are committed back; binaries stay out of git.
 on:
   push:
@@ -8,6 +8,7 @@ on:
       - 'tools/gateway/task.sh'
       - 'tools/gateway/audit.py'
       - 'tools/gateway/drive_fetch.py'
+      - 'tools/gateway/diag.sh'
       - 'tools/gateway/trigger'
 
 permissions:
@@ -31,7 +32,10 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
           fetch-depth: 1
+      - name: Diagnose Drive access
+        run: bash tools/gateway/diag.sh
       - name: Run audit
+        if: vars.SRV_SKIP_AUDIT != '1'
         run: bash tools/gateway/task.sh
       - name: Commit reports
         if: always()
@@ -40,9 +44,8 @@ jobs:
           git config user.name "arena-gateway"
           git config user.email "gateway@arena.local"
           rm -rf .gateway-work
-          du -sh gateway-out || true
           find gateway-out -type f -size +90M -delete
           git add -A gateway-out
-          git commit -m "ci(gateway): reports for ${TASK:-audit}" || echo "nothing to commit"
+          git commit -m "ci(gateway): reports" || echo "nothing to commit"
           git pull --rebase --autostash origin ${GITHUB_REF_NAME} || true
           git push origin HEAD:${GITHUB_REF_NAME}
