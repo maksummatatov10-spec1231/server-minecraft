@@ -1,0 +1,47 @@
+name: gateway
+
+# Runs the archive audit on a runner with full internet access.
+# Only small text reports are committed back; binaries stay out of git.
+on:
+  push:
+    paths:
+      - 'tools/gateway/task.sh'
+      - 'tools/gateway/audit.py'
+      - 'tools/gateway/trigger'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gateway
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ARCHIVE_ID: ${{ vars.SRV_ARCHIVE_ID || '1CdMpGnAMeZNZX6EFuWnISeuT__LR9Ab-' }}
+      ARCHIVE_MD5: ${{ vars.SRV_ARCHIVE_MD5 || '831dab1ecf6ff6284a3d3ba8ff297b6c' }}
+      TASK: ${{ vars.SRV_TASK || 'audit' }}
+      OUT: gateway-out
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - name: Run audit
+        run: bash tools/gateway/task.sh
+      - name: Commit reports
+        if: always()
+        run: |
+          set -e
+          git config user.name "arena-gateway"
+          git config user.email "gateway@arena.local"
+          rm -rf .gateway-work
+          du -sh gateway-out || true
+          find gateway-out -type f -size +90M -delete
+          git add -A gateway-out
+          git commit -m "ci(gateway): reports for ${TASK:-audit}" || echo "nothing to commit"
+          git pull --rebase --autostash origin ${GITHUB_REF_NAME} || true
+          git push origin HEAD:${GITHUB_REF_NAME}
