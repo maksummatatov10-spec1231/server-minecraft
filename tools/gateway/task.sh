@@ -11,7 +11,7 @@ set -uo pipefail
 
 OUT="${OUT:-gateway-out}"
 ARCHIVE_DIR="${ARCHIVE_DIR:-.gateway-work}"
-: "${ARCHIVE_ID:?ARCHIVE_ID is required}"
+: "${ARCHIVE_ID:=}"
 : "${TASK:=audit}"
 
 rm -rf "$OUT"; mkdir -p "$OUT" "$ARCHIVE_DIR"
