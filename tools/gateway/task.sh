@@ -16,7 +16,7 @@ ARCHIVE_DIR="${ARCHIVE_DIR:-.gateway-work}"
 
 rm -rf "$OUT"; mkdir -p "$OUT" "$ARCHIVE_DIR"
 LOG="$OUT/RUNLOG.txt"
-exec > >(tee "$LOG") 2>&1
+exec > "$LOG" 2>&1
 
 say() { echo; echo "===== $* ====="; }
 
@@ -81,3 +81,4 @@ fi
 
 say "done $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 ls -lR "$OUT" | head -40
+exec >&2; cat "$LOG" >&2  # продублировать в лог Actions

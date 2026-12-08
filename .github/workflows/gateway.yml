@@ -1,19 +1,19 @@
 name: gateway
 
-# Runs archive audits on a runner with full internet access.
-# Only small text reports are committed back; binaries stay out of git.
+# Runs the archive audit on a runner with full internet access.
+# Reports are posted as an issue comment (readable via API) and as a job summary.
 on:
   push:
     paths:
       - 'tools/gateway/task.sh'
       - 'tools/gateway/audit.py'
-      - 'tools/gateway/drive_fetch.py'
-      - 'tools/gateway/diag.sh'
       - 'tools/gateway/obtain.sh'
+      - 'tools/gateway/run.sh'
       - 'tools/gateway/trigger'
 
 permissions:
-  contents: write
+  contents: read
+  issues: write
 
 concurrency:
   group: gateway
@@ -25,37 +25,12 @@ jobs:
     timeout-minutes: 60
     env:
       ARCHIVE_URL: https://github.com/maksummatatov10-spec1231/server-minecraft/releases/download/arhive/Anarchy.by.Lunacy.1.21.11.zip
-      ARCHIVE_ID: ''
       ARCHIVE_MD5: 831dab1ecf6ff6284a3d3ba8ff297b6c
       TASK: audit
       OUT: gateway-out
+      ISSUE: '1'
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-          fetch-depth: 1
-      - name: Diagnose Drive access
-        if: contains(github.event.head_commit.message, 'diag') || vars.SRV_DIAG == '1'
-        run: bash tools/gateway/diag.sh
-      - name: Obtain archive
-        run: bash tools/gateway/obtain.sh
-      - name: Run audit
-        run: bash tools/gateway/task.sh
-      - name: Commit reports
-        if: always()
-        run: |
-          git config user.name "arena-gateway"
-          git config user.email "gateway@arena.local"
-          rm -rf .gateway-work
-          find gateway-out -type f -size +90M -delete
-          echo "== files to commit =="; find gateway-out -type f -maxdepth 2 | head -20
-          git add -f -A gateway-out
-          git status --short | head -20
-          git commit -m "ci(gateway): reports $(date -u +%H%M%S)" || echo "nothing to commit"
-          for i in 1 2 3; do
-            echo "push attempt $i"
-            git fetch origin ${GITHUB_REF_NAME}
-            git rebase origin/${GITHUB_REF_NAME} || git rebase --abort || true
-            if git push origin HEAD:${GITHUB_REF_NAME}; then echo "push ok"; break; fi
-            sleep 5
-          done
+      - name: Obtain + audit
+        run: bash tools/gateway/run.sh
