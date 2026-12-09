@@ -31,7 +31,7 @@ concurrency:
 jobs:
   analyze:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -40,8 +40,23 @@ jobs:
           distribution: temurin
           java-version: '25'
 
+      # Клиент 1.21.11 требует ровно Java 21 (class 65), сервер — что даёт пак
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Xvfb + Mesa (виртуальный экран для настоящего клиента)
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+            xvfb xauth ffmpeg xdotool x11-utils \
+            libgl1 libgl1-mesa-dri libegl1 libglx-mesa0 libgles2 \
+            libx11-6 libxext6 libxrandr2 libxcursor1 libxi6 libxxf86vm1 libxinerama1 libxrender1 \
+            libxtst6 libxss1 libxfixes3 libxkbcommon0 libxkbcommon-x11-0 libxcb1 libasound2t64 libpulse0
+
       - name: Python-зависимости
-        run: python3 -m pip install --quiet --break-system-packages pyyaml gdown requests
+        run: python3 -m pip install --quiet --break-system-packages pyyaml gdown requests pillow
 
       - name: Скачать сборку (Drive или прямая ссылка)
         env:
@@ -110,6 +125,52 @@ jobs:
           if [ ! -d work/BRUH ]; then echo "нечего упаковывать"; exit 0; fi
           python3 tools/ew/pack.py work/BRUH build/BRUHSTUDIO-patched.zip | tee build/pack-zip.log
 
+      - name: Сохранить отчёт
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pack-analysis
+          path: |
+            build/bruh/**
+            build/bruh.log
+            build/bruh-yaml.txt
+            build/pack.sha256
+            build/live.log
+            build/evidence/**
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Кеш файлов клиента Minecraft 1.21.11
+        uses: actions/cache@v4
+        with:
+          path: work/mc-client
+          key: mc-client-1.21.11-v1
+          restore-keys: mc-client-1.21.11
+
+      - name: Живой запуск сервера и вход клиентом 1.21.11 (скриншоты)
+        id: live
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EW_CLIENT_JAVA: ${{ env.JAVA_HOME_21_X64 }}
+          EW_SERVER_JAVA: ${{ env.JAVA_HOME_21_X64 }}/bin/java
+        run: |
+          if [ ! -d work/BRUH ]; then echo "сборки нет"; exit 0; fi
+          PROPS=$(find work/BRUH -maxdepth 4 -name server.properties | head -1)
+          if [ -z "$PROPS" ]; then echo "server.properties не найден"; find work/BRUH -maxdepth 3 -type d | head -20; exit 0; fi
+          SRV=$(dirname "$PROPS")
+          MC_CACHE=work/mc-client bash tools/ew/live_pack.sh "$SRV" build/evidence 2>&1 | tee build/live.log
+          {
+            if [ -f build/evidence/live-summary.txt ]; then cat build/evidence/live-summary.txt; fi
+            echo
+            echo '```'
+            grep -E "Done \(|ERROR|SEVERE|Caused by|Could not load plugin|not responded|lost connection|Disconnected" \
+              build/evidence/boot-live-server.log 2>/dev/null | head -60 || echo "лога нет"
+            echo '```'
+          } > /tmp/live-body.md
+          { echo "### Живой прогон второй сборки (клиент 1.21.11)"; echo; cat /tmp/live-body.md; } > /tmp/live-comment.md
+          gh issue comment 1 --body-file /tmp/live-comment.md || true
+
       - name: Выложить архив в релиз
         if: always()
         continue-on-error: true
@@ -123,51 +184,18 @@ jobs:
           gh release upload bruhstudio build/BRUHSTUDIO-patched.zip --clobber
           gh release upload bruhstudio build/bruh/INVENTORY.md build/bruh/config-patches.md \
             build/bruh/config-issues.md build/bruh/configs.zip \
-            build/bruh/jar-fixes.md build/bruh/log-fixes.md build/boot.log --clobber || true
-
-      - name: Сохранить отчёт
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: pack-analysis
-          path: |
-            build/bruh/**
-            build/bruh.log
-            build/bruh-yaml.txt
-            build/pack.sha256
-          if-no-files-found: warn
-          retention-days: 30
-
-      - name: Проверить, что сервер стартует
-        if: always()
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if [ ! -d work/BRUH ]; then echo "сборки нет"; exit 0; fi
-          PROPS=$(find work/BRUH -maxdepth 4 -name server.properties | head -1)
-          if [ -z "$PROPS" ]; then echo "server.properties не найден"; find work/BRUH -maxdepth 3 -type d | head -20; exit 0; fi
-          SRV=$(dirname "$PROPS")
-          echo "корень: $SRV"
-          CORE=$(ls "$SRV"/server*.jar 2>/dev/null | head -1)
-          echo "ядро: ${CORE:-не найдено}"
-          if [ -z "$CORE" ]; then ls "$SRV" | head -20; exit 0; fi
-          [ -f "$SRV/eula.txt" ] || echo "eula=true" > "$SRV/eula.txt"
-          ( cd "$SRV" && timeout 420 java -Xms2G -Xmx4G -jar "$(basename "$CORE")" nogui </dev/null > /tmp/boot.log 2>&1 ) || true
-          echo "строк в логе: $(wc -l < /tmp/boot.log)"
-          echo "Done: $(grep -c 'Done (' /tmp/boot.log || echo 0)"
-          echo "ERROR/Exception: $(grep -cE 'ERROR|Exception' /tmp/boot.log || echo 0)"
-          tail -c 60000 /tmp/boot.log > build/boot.log
-          # пауза пустого сервера вешает первый вход — снимаем на прогоне
-          sed -i 's/^pause-when-empty-seconds=.*/pause-when-empty-seconds=0/' "$SRV/server.properties" || true
-          { echo "### Проверка запуска второй сборки"; echo;
-            echo "- корень: \`$SRV\`, ядро: \`$(basename "$CORE")\`";
-            echo "- строк лога: $(wc -l < /tmp/boot.log)";
-            echo "- Done: $(grep -c 'Done (' /tmp/boot.log || echo 0), ERROR/Exception: $(grep -cE 'ERROR|Exception' /tmp/boot.log || echo 0)";
-            echo; echo '```';
-            grep -E "Done \(|ERROR|Exception|Caused by|Could not load plugin|not responded|Done!" /tmp/boot.log | head -60;
-            echo '```'; } > /tmp/boot-body.md
-          gh issue comment 1 --body-file /tmp/boot-body.md || true
+            build/bruh/jar-fixes.md build/bruh/log-fixes.md --clobber || true
+          # доказательства живой проверки: настоящий клиент 1.21.11
+          gh release upload bruhstudio build/evidence/client-01-spawn.png \
+            build/evidence/client-02-tab.png build/evidence/client-03-clean.png \
+            build/evidence/client-04-player.png build/evidence/client-05-announce.png \
+            --clobber || true
+          cp build/evidence/client-01-spawn.png build/screenshot.png 2>/dev/null || true
+          gh release upload bruhstudio build/screenshot.png --clobber || true
+          tail -c 60000 build/evidence/boot-live-server.log > build/boot.log 2>/dev/null || true
+          gh release upload bruhstudio build/boot.log --clobber || true
+          gh release upload bruhstudio build/evidence/ping.txt build/evidence/live-summary.txt \
+            --clobber || true
 
       - name: Отчёт разбора в ветку
         if: always()
@@ -176,7 +204,10 @@ jobs:
           mkdir -p build/bruh
           [ -f build/bruh/INVENTORY.md ] || echo "INVENTORY.md не создан" > build/bruh/INVENTORY.md
           git config user.name "arena-ew"; git config user.email "ew@arena.local"
-          git add -f build/bruh build/bruh.log build/bruh-audit.log build/bruh-patch.log build/bruh-logfix.log build/bruh-jarfix.log build/bruh-yaml.txt build/pack.sha256 build/boot.log 2>/dev/null || true
+          git add -f build/bruh build/bruh.log build/bruh-audit.log build/bruh-patch.log build/bruh-logfix.log build/bruh-jarfix.log build/bruh-yaml.txt build/pack.sha256 build/boot.log build/live.log 2>/dev/null || true
+          # скриншоты настоящего клиента и доказательства живого запуска
+          mkdir -p build/evidence
+          git add -f build/evidence/*.png build/evidence/*.txt build/evidence/*.sha256 2>/dev/null || true
           if git diff --cached --quiet; then echo "нечего коммитить"; exit 0; fi
           git commit -m "ci(pack): разбор второй сборки [skip ci]" || true
           for k in 1 2 3; do

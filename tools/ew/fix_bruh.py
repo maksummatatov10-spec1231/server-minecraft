@@ -19,15 +19,60 @@ WANTED = {
     "server-ip": ("", "слушать все интерфейсы, а не один адрес"),
     "max-players": ("67", "слоты из исходной сборки"),
     "max-tick-time": ("-1", "не убивать сервер Watchdog'ом на долгой загрузке чанков"),
+    "pause-when-empty-seconds": ("0", "на паузе сервер не тикает: spark ждёт статистику мира, "
+                                     "вход игрока зависает (в логе — Disconnected после 4-5 с логина)"),
+    "enforce-secure-profile": ("false", "offline-сборка: требование подписанного профиля несовместимо с online-mode=false"),
 }
 
 # модуль BruhFunUtils, которому нужна отсутствующая в сборке библиотека
 UTILS_DISABLE = ("plugins/BruhFunUtils/config.yml", "stashfortune",
                  "модуль требует приватную библиотеку Hikari, которой нет в сборке")
 
+# (файл, ключ, значение, почему) — правится одна строка, отступ и перевод строки сохраняются
 YAML_PATCH = [
-    ("plugins/PlugManX/config.yml", r"(?m)^showPaperWarning:.*$", "showPaperWarning: false",
+    ("plugins/PlugManX/config.yml", "showPaperWarning", "false",
      "предупреждение «you're running on paper» в консоли"),
+    # проверки обновлений на старте: сеть + лишние потоки в момент загрузки плагинов
+    ("plugins/AuraSkills/config.yml", "check_for_updates", "false",
+     "проверка обновлений AuraSkills при старте"),
+    ("plugins/DecentHolograms/config.yml", "update-checker", "false",
+     "проверка обновлений DecentHolograms при старте"),
+    ("plugins/Essentials/config.yml", "update-check", "false",
+     "проверка обновлений Essentials при старте"),
+    ("plugins/PL-Hide/config.yml", "update-notify", "false",
+     "уведомление об обновлении PL-Hide"),
+    ("plugins/Vault/config.yml", "update-check", "false",
+     "проверка обновлений Vault при старте"),
+    ("plugins/BruhFunCrafts/config.yml", "enable-updatechecker", "false",
+     "проверка обновлений BruhFunCrafts при старте"),
+    # spark: профилировщик остаётся доступен по /spark, но фоновый монитор
+    # не стартует на загрузке — именно он писал «NumberFormatException: Infinite or NaN»,
+    # когда два замера попадали в одну миллисекунду (низкое разрешение таймера Windows)
+    ("config/paper-global.yml", "enable-immediately", "false",
+     "spark не запускает фоновый профилировщик на старте (NaN в MemoryAllocationInfo)"),
+    # Watchdog: в логе пользователя он трижды дампил стек на загрузке (18/15/10/0 с)
+    # из-за тёплой загрузки классов в главном потоке. Оставляем предупреждения,
+    # но сдвигаем их за пределы старта — иначе дампы пугают и тормозят старт.
+    ("config/paper-global.yml", "early-warning-delay", "120000",
+     "Watchdog не дампит стек в первые две минуты старта (тёплая загрузка классов)"),
+]
+
+# блоки, где ключ встречается несколько раз — правим по имени секции
+BLOCK_PATCH = [
+    ("plugins/NBTAPI/config.yml", r"(?m)^bStats:\s*\r?\n(\s+)enabled:\s*true[ \t]*\r?$",
+     "bStats:\n  enabled: false", "телеметрия NBTAPI (bStats поднимает рефлексию в главном потоке)"),
+]
+
+# что дописать в конфиги, которых в сборке ещё нет
+ENSURE = [
+    ("plugins/bStats/config.yml",
+     "# bStats: глобальный выключатель телеметрии для всех плагинов сборки.\n"
+     "enabled: false\n"
+     "serverUuid: \"\"\n"
+     "logFailedRequests: false\n"
+     "logSentData: false\n"
+     "logResponseStatusText: false\n",
+     "телеметрия bStats: на загрузке плагины ходят в сеть и поднимают рефлексию"),
 ]
 
 
@@ -82,17 +127,46 @@ def main(argv=None) -> int:
         if r:
             log.append(f"- `server.properties` {r} — {why}")
 
-    for rel, pattern, repl, why in YAML_PATCH:
+    for rel, key, val, why in YAML_PATCH:
+        p = os.path.join(root, rel)
+        if not os.path.exists(p):
+            continue
+        text = open(p, encoding="utf-8", errors="replace").read()
+        # ключ с любым отступом (spark/watchdog живут во вложенных секциях);
+        # берём первое вхождение — в этих файлах оно и есть рабочее
+        pat = rf"(?m)^([ \t]*){re.escape(key)}:[ \t]*([^\r\n]*)$"
+        m = re.search(pat, text)
+        if not m:
+            continue
+        indent, cur = m.group(1), m.group(2).strip()
+        if cur == val:
+            continue
+        log.append(f"- `{rel}` {key}: {cur or '(пусто)'} → {key}: {val} — {why}")
+        if a.apply:
+            text = text[:m.start()] + f"{indent}{key}: {val}" + text[m.end():]
+            open(p, "w", encoding="utf-8", newline="").write(text)
+
+    for rel, pattern, repl, why in BLOCK_PATCH:
         p = os.path.join(root, rel)
         if not os.path.exists(p):
             continue
         text = open(p, encoding="utf-8", errors="replace").read()
         m = re.search(pattern, text)
-        if not m or m.group(0).strip() == repl.strip():
+        if not m:
             continue
-        log.append(f"- `{rel}` {m.group(0).strip()} → {repl.strip()} — {why}")
+        log.append(f"- `{rel}` -> `{repl.replace(chr(10), ' / ')}` — {why}")
         if a.apply:
-            open(p, "w", encoding="utf-8").write(text[:m.start()] + repl + text[m.end():])
+            text = text[:m.start()] + repl + text[m.end():]
+            open(p, "w", encoding="utf-8", newline="").write(text)
+
+    for rel, body, why in ENSURE:
+        p = os.path.join(root, rel)
+        if os.path.exists(p):
+            continue
+        log.append(f"- `{rel}` создан — {why}")
+        if a.apply:
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            open(p, "w", encoding="utf-8").write(body)
 
     # модуль stashfortune: без библиотеки он падает при каждом старте
     rel, mod, why = UTILS_DISABLE
@@ -122,6 +196,38 @@ def main(argv=None) -> int:
             if a.apply:
                 text0 = text0[:m.start()] + "disabled-commands: []\n" + text0[m.end():]
                 open(p, "w", encoding="utf-8", newline="").write(text0)
+
+    # Grim: хранилище нарушений в SQLite на старте мигрирует/занимает ownership.
+    # В логе — «ownership renewal was rejected; pausing persistence … events dropped»
+    # и serverName='ChangeMe'. На сервере без истории это только лишний поток и
+    # предупреждения, поэтому выключаем хранилище (проверки остаются живыми).
+    p = os.path.join(root, "plugins/GroundedGrim/database.yml")
+    if not os.path.exists(p) and os.path.isdir(os.path.dirname(p)):
+        # файла ещё нет — Grim создаёт его при первом старте с включённым SQLite
+        log.append("- `plugins/GroundedGrim/database.yml` создан с `database.enabled: false` — "
+                   "история нарушений не нужна, а на старте она давала ownership renewal was rejected")
+        if a.apply:
+            open(p, "w", encoding="utf-8").write(
+                "database:\n  enabled: false\nconfig-flavor: V2\nconfig-version: 1\n")
+        p = ""  # дальше не правим
+    if p and os.path.exists(p):
+        text0 = open(p, encoding="utf-8", errors="replace").read()
+        m = re.search(r"(?m)^(  enabled:)\s*true[ \t]*\r?$", text0)
+        if m:
+            log.append("- `plugins/GroundedGrim/database.yml` `database.enabled: true → false` — "
+                       "SQLite-история на старте давала ownership renewal was rejected и "
+                       "serverName='ChangeMe'; сами проверки это не отключает")
+            if a.apply:
+                text0 = text0[:m.start()] + m.group(1) + " false" + text0[m.end():]
+                open(p, "w", encoding="utf-8", newline="").write(text0)
+        else:
+            # ключа нет — секции database нет, добавляем выключенное хранилище целиком
+            if not re.search(r"(?m)^database:", text0):
+                log.append("- `plugins/GroundedGrim/database.yml` добавлен `database.enabled: false` — "
+                           "хранилища истории в сборке нет")
+                if a.apply:
+                    with open(p, "a", encoding="utf-8") as f:
+                        f.write("\ndatabase:\n  enabled: false\n")
 
     text = "# Правки по логу запуска\n\n" + ("\n".join(log) if log else "- всё уже соответствует")
     if a.out:
