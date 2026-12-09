@@ -19,14 +19,13 @@ on:
     paths:
       - 'tools/ew/fetch_pack.py'
       - 'tools/ew/analyze_pack.py'
-      - '.github/workflows/pack.yml'
 
 permissions:
   contents: write
 
 concurrency:
   group: pack
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   analyze:
