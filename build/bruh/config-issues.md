@@ -1,8 +1,8 @@
 # Плагины и конфиги: что не так
 
 - `online-mode=false` — false — любой может зайти под чужим ником, нужен auth-плагин
-- `difficulty=easy` — easy — для выживания/anarchy обычно hard
-- `allow-flight=true` — true — позволяет читерство
+- `difficulty=hard` — easy — для выживания/anarchy обычно hard
+- `spawn-protection=0` — 0 — спавн не защищён
 - `plugins/BruhFunAuction/config.yml` — YAML не читается: could not determine a constructor for the tag 'tag:yaml.org,2002:merge'
   in "<unicode string>", line 85, column 5:
     
