@@ -58,12 +58,14 @@ jobs:
       - name: Python-зависимости
         run: python3 -m pip install --quiet --break-system-packages pyyaml gdown requests pillow
 
-      - name: Скачать сборку (Drive или прямая ссылка)
+      - name: Скачать сборку (Drive, прямая ссылка или готовый архив из релиза)
         env:
           LINKS: ${{ inputs.drive_links }}
           URL: ${{ inputs.archive_url }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p work build
+          : > build/fetch.log
           if [ -f packs/bruh.json ]; then
             echo "опись частей: packs/bruh.json"
             python3 tools/ew/fetch_drive.py --spec packs/bruh.json --key packs/bruh.upload --dir work/parts 2>&1 | tee build/fetch.log
@@ -75,15 +77,24 @@ jobs:
             printf '%s\n' "$LINKS" > work/links.txt
             python3 tools/ew/fetch_pack.py work/links.txt --dir work/parts --join
             mv work/parts/pack.zip work/pack.zip 2>/dev/null || true
-          else
-            echo "нет входных ссылок — разбирать нечего"; exit 0
           fi
+          # Drive выдаёт «Quota exceeded» на частичных ссылках — тогда берём
+          # уже собранный архив из своего релиза и прогоняем правки заново
+          if [ ! -s work/pack.zip ] || ! unzip -tq work/pack.zip >/dev/null 2>&1; then
+            echo "архив не получен с Drive — запасной источник: релиз bruhstudio"
+            gh release download bruhstudio -p BRUHSTUDIO-patched.zip -O work/pack.zip --clobber \
+              && unzip -tq work/pack.zip >/dev/null 2>&1 \
+              && echo "запасной архив ok" \
+              || { echo "и запасного архива нет"; rm -f work/pack.zip; }
+          fi
+          if [ ! -s work/pack.zip ]; then echo "разбирать нечего"; exit 0; fi
           ls -lh work/pack.zip
           sha256sum work/pack.zip | tee build/pack.sha256
 
       - name: Распаковать и разобрать
         run: |
           if [ ! -f work/pack.zip ]; then echo "архива нет"; exit 0; fi
+          if ! unzip -tq work/pack.zip >/dev/null 2>&1; then echo "архив битый — разбор пропущен"; exit 0; fi
           python3 tools/ew/analyze_pack.py unpack work/pack.zip work/BRUH
           python3 tools/ew/analyze_pack.py analyze work/BRUH --out build/bruh | tee build/bruh.log
 
