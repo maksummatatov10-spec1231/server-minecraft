@@ -400,6 +400,61 @@ def relocate_into(plug: str, target: str, missing: list[str], log: list[str], ap
     return added
 
 
+def bundle_from_plugin(plug: str, source_jar: str, old: str, new: str, target: str,
+                       log: list[str], apply: bool) -> int:
+    """Скопировать пакет old→new из другого jar'а сборки вместе с его зависимостями."""
+    src = os.path.join(plug, source_jar)
+    dst = os.path.join(plug, target)
+    if not (os.path.exists(src) and os.path.exists(dst)):
+        log.append(f"- нет `{source_jar}` или `{target}` — пропускаю")
+        return 0
+    old_b, new_b = old.encode(), new.encode()
+    new_ns = new.replace(".", "/")
+    with zipfile.ZipFile(dst) as zd:
+        have = set(zd.namelist())
+    copy: dict[str, bytes] = {}
+    with zipfile.ZipFile(src) as zs:
+        names = set(zs.namelist())
+        for n in names:
+            if n.startswith(old + "/") and n.endswith(".class"):
+                copy[new_ns + n[len(old):]] = rewrite_class(zs.read(n), old_b, new_b)
+        if not copy:
+            log.append(f"- `{source_jar}`: пакета `{old}` нет — пропускаю")
+            return 0
+        added_dep = True
+        while added_dep:
+            added_dep = False
+            missing = set()
+            for data in copy.values():
+                for ref in class_refs(data):
+                    path = ref + ".class"
+                    if path not in copy and path not in have:
+                        missing.add(path)
+            for m in missing:
+                if m in names:
+                    copy[m] = zs.read(m)  # зависимости копируем без переноса
+                    added_dep = True
+    new_files = {k: v for k, v in copy.items() if k not in have}
+    if not apply:
+        log.append(f"- `{target}`: нужно скопировать {len(new_files)} классов из `{source_jar}` "
+                   f"(`{old}` → `{new}`)")
+        return len(new_files)
+    backup = os.path.join(plug, BACKUP)
+    os.makedirs(backup, exist_ok=True)
+    if not os.path.exists(os.path.join(backup, target)):
+        shutil.copy2(dst, os.path.join(backup, target))
+    tmp = dst + ".tmp"
+    with zipfile.ZipFile(dst) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+        for it in zin.infolist():
+            zout.writestr(it, zin.read(it.filename))
+        for name, data in sorted(new_files.items()):
+            zout.writestr(name, data)
+    os.replace(tmp, dst)
+    log.append(f"- `{target}`: скопировано {len(new_files)} классов из `{source_jar}` "
+               f"(`{old}` → `{new}`)")
+    return len(new_files)
+
+
 def strip_libraries(yml: str) -> str:
     """Убирает ключ libraries: из plugin.yml, не трогая остальное."""
     lines = yml.splitlines()
@@ -425,6 +480,8 @@ def main(argv=None) -> int:
     ap.add_argument("--add-lib", action="append", default=[],
                     metavar="OLD:NEW:JAR:TARGET",
                     help="перенести пакет OLD→NEW из внешнего JAR внутрь TARGET")
+    ap.add_argument("--bundle", action="append", default=[], metavar="SRC:OLD:NEW:TARGET",
+                    help="скопировать пакет OLD→NEW из jar'а SRC сборки внутрь TARGET")
     ap.add_argument("--report-missing", action="store_true",
                     help="показать классы, которых не хватает починенным jar'ам")
     a = ap.parse_args(argv)
@@ -442,6 +499,14 @@ def main(argv=None) -> int:
         return 0
     prelog: list[str] = []
     plug = plugins_dir(a.root)
+    for spec in a.bundle:
+        try:
+            srcjar, old, new, target = spec.split(":")
+        except ValueError:
+            print(f"плохой --bundle: {spec}", file=sys.stderr)
+            continue
+        if plug:
+            bundle_from_plugin(plug, srcjar, old, new, target, prelog, a.apply)
     for spec in a.add_lib:
         try:
             old, new, libjar, target = spec.split(":")
