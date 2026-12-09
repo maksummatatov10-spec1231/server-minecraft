@@ -1,35 +1,35 @@
-	at java.base/java.lang.Thread.run(Thread.java:1583) ~[?:?]
-[01:32:05 INFO]: [MyCommand] Loading server plugin MyCommand v5.7.4
-[01:32:05 INFO]: Server permissions file permissions.yml is empty, ignoring it
-[01:32:05 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
-[01:32:05 WARN]: The server will make no attempt to authenticate usernames. Beware.
-[01:32:05 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
-[01:32:05 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
-[01:32:05 INFO]: Preparing level "spawn"
-[01:32:05 INFO]: [ca.spottedleaf.moonrise.common.util.MoonriseConstants] NUMA enable flag is not set; however there is NUMA interaction support for this OS.
-[01:32:05 INFO]: [ca.spottedleaf.moonrise.common.util.MoonriseConstants] Detected 1 NUMA nodes.
-[01:32:06 INFO]: Loading 0 persistent chunks for world 'minecraft:overworld'...
-[01:32:06 INFO]: Preparing spawn area: 100%
-[01:32:06 INFO]: Prepared spawn area in 1 ms
-[01:32:06 INFO]: Done preparing level "spawn" (0.232s)
-[01:32:06 INFO]: [MyCommand] Enabling MyCommand v5.7.4
-[01:32:06 INFO]: *-=-=-=-=-=-=-=-=-* MyCommand v.5.7.4*-=-=-=-=-=-=-=-=-=-*
-[01:32:06 INFO]: | Vault plugin not found. Using BukkitPermissions
-[01:32:06 INFO]: | No Economy support without Vault!
-[01:32:06 INFO]: | Command file(s) found : 1
-[01:32:06 INFO]: | Config : Ready.
-[01:32:06 INFO]: | ProtocolLib not found.
-[01:32:06 INFO]: | PlaceholderAPI: Not Found
-[01:32:06 INFO]: | Custom commands loaded : 3
-[01:32:06 INFO]: | You're running the latest version of MyCommand.
-[01:32:06 INFO]: |          by emmerrei a.k.a. ivanfromitaly.           
-[01:32:06 INFO]: *-=-=-=-=-=-=-=-=-=-*   Done!   *-=-=-=-=-=-=-=-=-=-=-*
-[01:32:06 INFO]: [spark] Starting background profiler...
-[01:32:07 INFO]: Running delayed init tasks
-[01:32:07 INFO]: Done (26.328s)! For help, type "help"
-[01:32:07 WARN]: *************************************************************************************
-[01:32:07 WARN]: You are running the latest build for your Minecraft version (1.21.11)
-[01:32:07 WARN]: However, you are 6 release(s) behind the latest stable release (26.3)!
-[01:32:07 WARN]: It is recommended that you update as soon as possible
-[01:32:07 WARN]: https://papermc.io/downloads/paper
-[01:32:07 WARN]: *************************************************************************************
+[01:38:35 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftAsyncTask.run(CraftAsyncTask.java:57)
+[01:38:35 WARN]: 	at com.destroystokyo.paper.ServerSchedulerReportingWrapper.run(ServerSchedulerReportingWrapper.java:22)
+[01:38:35 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[01:38:35 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[01:38:35 WARN]: 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[01:38:36 INFO]: [GreatCombat] (GreatCombat) INFO Вы используете устаревшую версию плагина
+[01:38:36 INFO]: [GreatCombat] (GreatCombat) INFO Скачайте новую версию здесь - https://spigotmc.ru/resources/greatcombat.3495/
+[01:38:36 INFO]: [GreatCombat] (GreatCombat) INFO Или используйте /combat update
+[01:38:36 WARN]: java.lang.NullPointerException: Cannot invoke "org.bukkit.World.getEnvironment()" because "this.world" is null
+[01:38:36 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.locationGenerator.CGenerator.getLocation(CGenerator.java:31)
+[01:38:36 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.CAirDrop$4.run(CAirDrop.java:1007)
+[01:38:36 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)
+[01:38:36 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftAsyncTask.run(CraftAsyncTask.java:57)
+[01:38:36 WARN]: 	at com.destroystokyo.paper.ServerSchedulerReportingWrapper.run(ServerSchedulerReportingWrapper.java:22)
+[01:38:36 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[01:38:36 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[01:38:36 WARN]: 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[01:38:36 WARN]: java.lang.NullPointerException: Cannot invoke "org.bukkit.World.getEnvironment()" because "this.world" is null
+[01:38:36 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.locationGenerator.CGenerator.getLocation(CGenerator.java:31)
+[01:38:36 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.CAirDrop$4.run(CAirDrop.java:1007)
+[01:38:36 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)
+[01:38:36 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftAsyncTask.run(CraftAsyncTask.java:57)
+[01:38:36 WARN]: 	at com.destroystokyo.paper.ServerSchedulerReportingWrapper.run(ServerSchedulerReportingWrapper.java:22)
+[01:38:36 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[01:38:36 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[01:38:36 WARN]: 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[01:38:36 WARN]: java.lang.NullPointerException: Cannot invoke "org.bukkit.World.getEnvironment()" because "this.world" is null
+[01:38:36 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.locationGenerator.CGenerator.getLocation(CGenerator.java:31)
+[01:38:36 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.CAirDrop$4.run(CAirDrop.java:1007)
+[01:38:36 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)
+[01:38:36 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftAsyncTask.run(CraftAsyncTask.java:57)
+[01:38:36 WARN]: 	at com.destroystokyo.paper.ServerSchedulerReportingWrapper.run(ServerSchedulerReportingWrapper.java:22)
+[01:38:36 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[01:38:36 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[01:38:36 WARN]: 	at java.base/java.lang.Thread.run(Thread.java:1474)

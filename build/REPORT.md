@@ -2,17 +2,17 @@
 
 ## Сервер поднялся
 
-- Done (26.328s)
-- версия по ping: **Paper 1.21.11**, protocol `774`
+- строка Done не найдена
+- версия по ping: **Purpur 1.21.11**, protocol `774`
 - слоты: 0 / 100
 - MOTD: `&x&7&B&0&F&E&0E&x&8&F&2&E&E&An&x&A&3&4&D&F&4d&x&B&2&6&E&F&Ae&x&C&0&8&F&F&Dr&x&C&E&A&B&F&FW&x&D&D&C&3&F&Fo&x&D&C&B&F&F&Cr&x&A&B&6&7&E&El&x&7&B&0&F&E&0d &8✦ &#C79`
 
 ## Плагины
 
-Загружено: **1**
+Загружено: **52**
 
 ```
-MyCommand
+ARM-TnT  AdvancedPortals  AutoMine  AxShulkers  BeastLib  BeastWithdraw  BetterTalismans  ClearLag  CommandTimer  ConsoleSpamFixReborn  Craftorithm  CrazyCrates  DecentHolograms  DeluxeMenus  DonateCase  ExcellentEconomy  ExcellentEnchants  FancyHolograms  FancyNpcs  FastAsyncWorldEdit  GreatCombat  GrimAC  ItemCooldown  ItemEditor  LWRespawn  Libb  LuckPerms  LunaAirDrop  Multiverse-Core  MyCommand  NBTAPI  PeacefulAuction  PlaceholderAPI  PlayerPoints  ProtectionStones  ProtocolLib  SkinsRestorer  StPvpRoom  SunLight  TAB  TimeIsMoney  TreexBuyer  TreexClans  UltraCosmetics  Vault  ViaBackwards  ViaVersion  VioTrap  WorldGuard  ajLeaderboards  nightcore  packetevents
 ```
 
 ## Обновления
@@ -48,7 +48,7 @@ MyCommand
 - Updater: авто-скачивание сторонних jar отключено
 - server.properties: RCON/query закрыты, логи без IP, difficulty=hard, max-players=100
 - Purpur API: билд 2568, md5 b8d5402ef8e38bf60cabc6eeddb3fa18
-- ЯДРО НЕ НАЙДЕНО: /home/runner/work/server-minecraft/server-minecraft/_dl/purpur-1.21.11-2568.jar — оставлено старое
+- ядро заменено: Purpur 1.21.11 (57705084 байт, md5 ok), старый Paper сохранён как server-paper-original.jar
 - миры: level-name=spawn, в bukkit.yml прописаны spawn/pvp/world_nether/world_the_end
 - Multiverse worlds.yml: difficulty=hard, генератор без внешнего VoidGenPlus (плагина нет в сборке)
 - TAB/config.yml: header/footer переведены на эндер-градиент
@@ -65,14 +65,20 @@ MyCommand
 ## Ошибки при загрузке
 
 ```
-[01:31:57 ERROR]: [EntrypointUtil] de/oliver/fancynpcs/loaders/FancyNpcsLoader has been compiled by a more recent version of the Java Runtime (class file version 69.0), this version of the Java Runtime only recognizes class file versions up to 65.0
-java.lang.UnsupportedClassVersionError: de/oliver/fancynpcs/loaders/FancyNpcsLoader has been compiled by a more recent version of the Java Runtime (class file version 69.0), this version of the Java Runtime only recognizes class file versions up to 65.0
-[01:32:05 ERROR]: [ModernPluginLoadingStrategy] Could not load 'plugins/.paper-remapped/ProtectionStones-2.10.6 (5).jar' in 'plugins/.paper-remapped'
+[01:38:18 ERROR]: [Multiverse-Core] Failed to autoload world 'world': Failure{reason=WORLD_FOLDER_INVALID}: World 'world' folder contents does not seem to be a valid world! Make sure it contains the correct world structure of data and region folders.
+[01:38:18 ERROR]: [Multiverse-Core] Failed to autoload world 'world_nether': Failure{reason=WORLD_FOLDER_INVALID}: World 'world_nether' folder contents does not seem to be a valid world! Make sure it contains the correct world structure of data and region folders.
+[01:38:18 ERROR]: [Multiverse-Core] Failed to autoload world 'world_the_end': Failure{reason=WORLD_FOLDER_INVALID}: World 'world_the_end' folder contents does not seem to be a valid world! Make sure it contains the correct world structure of data and region folders.
+[01:38:30 ERROR]: [org.bukkit.configuration.serialization.ConfigurationSerialization] Could not call method 'public static org.bukkit.Location org.bukkit.Location.deserialize(java.util.Map)' of class org.bukkit.Location for deserialization
+[01:38:30 ERROR]: [org.bukkit.configuration.serialization.ConfigurationSerialization] Could not call method 'public static org.bukkit.Location org.bukkit.Location.deserialize(java.util.Map)' of class org.bukkit.Location for deserialization
+[01:38:30 ERROR]: [org.bukkit.configuration.serialization.ConfigurationSerialization] Could not call method 'public static org.bukkit.Location org.bukkit.Location.deserialize(java.util.Map)' of class org.bukkit.Location for deserialization
+[01:38:30 ERROR]: [LunaAirDrop] Ошибка мира в аирдропе altar статическая локация не загружена!
+[01:38:30 ERROR]: [LunaAirDrop] Ошибка мира в аирдропе bigtower статическая локация не загружена!
+[01:38:30 ERROR]: [LunaAirDrop] Ошибка мира в аирдропе mush статическая локация не загружена!
 ```
 
 ## Архив
 
-`7363c65031888623ec0954f48ee730866a27a2c03835d2058bdbd2b370586942  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
+`4d75fdb0eaf4ed754136579adf3b953d5e37e352a0c3fb1f5c9f6d2e355c0fc3  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
 
 
 ## Скриншот
