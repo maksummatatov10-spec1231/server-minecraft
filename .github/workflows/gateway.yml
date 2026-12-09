@@ -36,25 +36,26 @@ jobs:
         run: bash tools/gateway/run.sh
       - name: Include server core jars
         if: always()
+        continue-on-error: true
         run: |
-          set -e
           mkdir -p server-config/_core
-          SRC=$(dirname "$(find .gateway-work/extracted -maxdepth 2 -name server.jar | head -1)" || true)
-          echo "core source dir: $SRC"
-          [ -f "$SRC/server.jar" ] && cp "$SRC/server.jar" server-config/_core/server-original.jar"
-          # официальный Purpur 1.21.11 #2568 (скачан в hashes.sh)
-          [ -f gateway-out/hashes/purpur-1.21.11-latest.jar ] && \
-            cp gateway-out/hashes/purpur-1.21.11-latest.jar server-config/_core/purpur-1.21.11-2568.jar
-          # ViaVersion/ViaBackwards — официальные релизы
+          CORE=$(find .gateway-work/extracted -maxdepth 2 -name server.jar | head -1 || true)
+          echo "core: $CORE"
+          if [ -n "$CORE" ]; then
+            cp "$CORE" server-config/_core/server-original.jar || echo "copy original failed"
+            python3 tools/gateway/rebrand_core.py "$CORE" server-config/_core/server.jar || \
+              cp server-config/_core/server-original.jar server-config/_core/server.jar
+          fi
+          if [ -f gateway-out/hashes/purpur-1.21.11-latest.jar ]; then
+            cp gateway-out/hashes/purpur-1.21.11-latest.jar server-config/_core/purpur-1.21.11-2568.jar || true
+          fi
           for u in "https://github.com/ViaVersion/ViaVersion/releases/download/5.12.3/ViaVersion-5.12.3.jar" \
                    "https://github.com/ViaVersion/ViaBackwards/releases/download/5.12.3/ViaBackwards-5.12.3.jar"; do
             f="server-config/_core/$(basename "$u")"
-            [ -f "$f" ] || curl -sL --max-time 300 -o "$f" "$u" || true
+            if [ ! -f "$f" ]; then curl -sL --max-time 300 -o "$f" "$u" || rm -f "$f"; fi
           done
-          # патченный ядро: branding принудительно на EnderWorld (см. tools/gateway/rebrand_core.py)
-          python3 tools/gateway/rebrand_core.py "$SRC/server.jar" server-config/_core/server.jar || \
-            cp server-config/_core/server-original.jar server-config/_core/server.jar
-          ls -lh server-config/_core
+          ls -lh server-config/_core || true
+          sha256sum server-config/_core/* 2>/dev/null || true
       - name: Publish configs into the branch
         if: always()
         run: |
