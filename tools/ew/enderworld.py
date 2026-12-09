@@ -446,6 +446,7 @@ def main():
     patch_greetings(root, log)
     patch_announcers(root, log)
 
+    write_handbook(root, os.path.join(root, "ENDERWORLD.md"))
     report = f"# {BRAND}: применённые правки\n\n" + "\n".join(f"- {x}" for x in log) + "\n"
     if args.report:
         open(args.report, "w", encoding="utf-8").write(report)
@@ -796,6 +797,84 @@ def preinstall_libs(root, log):
         placed.append(f"{group}:{artifact}:{version}")
     if placed:
         log.append("локальные библиотеки для BeastLib: " + ", ".join(placed))
+
+
+# --------------------------------------------------------------- отчёт
+PASSPORTS = {
+    "TAB": ("таб, header/footer, скорборд, скорборд-тимы",
+            "plugins/TAB/config.yml, animations.yml"),
+    "SunLight": ("ядро геймплея: скорборд, таб, дома, киты, анонсы, приветствия",
+                 "plugins/SunLight/modules/*/settings.yml"),
+    "ClearLag": ("автоочистка сущностей и сообщения о ней",
+                 "plugins/ClearLag/messages.yml"),
+    "DeluxeMenus": ("все GUI-меню (/menu, донат, магазин)",
+                    "plugins/DeluxeMenus/gui_menus/*.yml"),
+    "CrazyCrates": ("кейсы и их анимации", "plugins/CrazyCrates/crates/*.yml"),
+    "DonateCase": ("донат-кейсы и награды", "plugins/DonateCase/cases/*/"),
+    "LuckPerms": ("права и донат-группы", "плагин, конфиги в БД"),
+    "ProtectionStones": ("приваты блоком", "plugins/ProtectionStones/config.yml"),
+    "WorldGuard": ("регионы", "plugins/WorldGuard/config.yml"),
+    "FastAsyncWorldEdit": ("редактор мира", "plugins/FastAsyncWorldEdit/config.yml"),
+    "Multiverse-Core": ("миры", "plugins/Multiverse-Core/worlds.yml"),
+    "ViaVersion": ("вход с новых версий клиента", "plugins/ViaVersion/config.yml"),
+    "ViaBackwards": ("вход со старых версий клиента", "plugins/ViaBackwards/config.yml"),
+    "GrimAC": ("античит", "plugins/GrimAC/config.yml"),
+    "FancyHolograms": ("голограммы", "plugins/FancyHolograms/holograms.yml"),
+    "FancyNpcs": ("NPC", "plugins/FancyNpcs/"),
+    "PlaceholderAPI": ("плейсхолдеры для всех остальных", "plugins/PlaceholderAPI/"),
+    "PlayerPoints": ("валюта «Лунары»", "plugins/PlayerPoints/"),
+    "Vault": ("мост экономики/прав", "—"),
+    "UltraCosmetics": ("косметика", "plugins/UltraCosmetics/"),
+    "SkinsRestorer": ("скины", "plugins/SkinsRestorer/"),
+    "TreexClans": ("кланы", "plugins/TreexClans/"),
+    "TreexBuyer": ("продажа предметов", "plugins/TreexBuyer/"),
+    "PeacefulAuction": ("аукцион", "plugins/PeacefulAuction/config.yml"),
+    "LunaAirDrop": ("аирдропы", "plugins/LunaAirDrop/airdrops/*.yml"),
+    "Craftorithm": ("кастомные крафты", "plugins/Craftorithm/recipes/*.yml"),
+    "ExcellentEnchants": ("зачарования", "plugins/ExcellentEnchants/"),
+    "ExcellentEconomy": ("экономика", "plugins/ExcellentEconomy/"),
+    "BetterTalismans": ("талисманы", "plugins/BetterTalismans/talismans.yml"),
+    "AxShulkers": ("шалкеры", "plugins/AxShulkers/"),
+    "DecentHolograms": ("голограммы (альтернатива)", "plugins/DecentHolograms/"),
+    "ajLeaderboards": ("топы", "plugins/ajLeaderboards/"),
+}
+
+
+def write_handbook(root, report_path):
+    """Справочник: что за плагин, чем управляется, где менять."""
+    pl = os.path.join(root, "plugins")
+    jars = sorted(f for f in os.listdir(pl) if f.endswith(".jar")) if os.path.isdir(pl) else []
+    rows = []
+    for jar in jars:
+        name = jar.split("-")[0].split(" ")[0]
+        match = next((k for k in PASSPORTS if jar.lower().startswith(k.lower())), None)
+        if match:
+            what, where = PASSPORTS[match]
+        else:
+            what, where = "утилита/зависимость", "plugins/" + name
+        rows.append((jar, what, where))
+    lines = ["# Справочник по плагинам EnderWorld", "",
+             "Всего jar-ов: **%d**" % len(jars), "",
+             "| jar | за что отвечает | где менять |", "|---|---|---|"]
+    for jar, what, where in rows:
+        lines.append("| `%s` | %s | %s |" % (jar, what, where))
+    lines.append("")
+    lines.append("## Быстрые точки входа")
+    lines.append("")
+    quick = [
+        "название сервера в табе — `plugins/TAB/config.yml` + `animations.yml`",
+        "скорборд — `plugins/SunLight/modules/scoreboard/settings.yml`",
+        "приветствие при входе — `plugins/SunLight/modules/greetings/settings.yml`",
+        "автоанонсы — `plugins/SunLight/modules/scheduler/announcers/global.yml`",
+        "ClearLag — `plugins/ClearLag/messages.yml` (блок `autoclear`)",
+        "меню — `plugins/DeluxeMenus/gui_menus/`",
+        "кейсы — `plugins/CrazyCrates/crates/`, `plugins/DonateCase/cases/`",
+        "права и донат-группы — LuckPerms (`/lp`)",
+        "экономика — `plugins/ExcellentEconomy` + Vault, валюта «Лунары»",
+    ]
+    lines += ["- " + q for q in quick]
+    lines.append("")
+    open(report_path, "w", encoding="utf-8").write("\n".join(lines))
 
 
 if __name__ == "__main__":
