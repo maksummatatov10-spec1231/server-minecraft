@@ -1,3 +1,3 @@
-[08:22:19 INFO]: [bootstrap] Loading Purpur 1.21.11-2568-HEAD@f57bd86 (2026-04-04T22:25:54Z) for Minecraft 1.21.11
-[08:22:44 INFO]: Starting minecraft server version 1.21.11
-[08:23:41 INFO]: Done (84.241s)! For help, type "help"
+[08:35:00 INFO]: [bootstrap] Loading Purpur 1.21.11-2568-HEAD@f57bd86 (2026-04-04T22:25:54Z) for Minecraft 1.21.11
+[08:35:17 INFO]: Starting minecraft server version 1.21.11
+[08:35:56 INFO]: Done (57.598s)! For help, type "help"
