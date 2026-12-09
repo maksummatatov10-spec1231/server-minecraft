@@ -77,6 +77,12 @@ jobs:
           if [ ! -d work/BRUH ]; then exit 0; fi
           python3 tools/ew/check_yaml.py work/BRUH build/bruh-yaml.txt || true
 
+      - name: Аудит плагинов и конфигов
+        continue-on-error: true
+        run: |
+          if [ ! -d work/BRUH ]; then echo "сборки нет"; exit 0; fi
+          python3 tools/ew/audit_pack.py work/BRUH --out build/bruh | tee build/bruh-audit.log
+
       - name: Сохранить отчёт
         if: always()
         uses: actions/upload-artifact@v4
@@ -97,7 +103,7 @@ jobs:
           mkdir -p build/bruh
           [ -f build/bruh/INVENTORY.md ] || echo "INVENTORY.md не создан" > build/bruh/INVENTORY.md
           git config user.name "arena-ew"; git config user.email "ew@arena.local"
-          git add -f build/bruh build/bruh.log build/bruh-yaml.txt build/pack.sha256 2>/dev/null || true
+          git add -f build/bruh build/bruh.log build/bruh-audit.log build/bruh-yaml.txt build/pack.sha256 2>/dev/null || true
           if git diff --cached --quiet; then echo "нечего коммитить"; exit 0; fi
           git commit -m "ci(pack): разбор второй сборки [skip ci]" || true
           for k in 1 2 3; do
