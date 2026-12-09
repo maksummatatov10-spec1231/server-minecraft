@@ -8,6 +8,11 @@ on:
       - 'tools/ew/**'
       - '.github/workflows/enderworld.yml'
   workflow_dispatch:
+    inputs:
+      live_client:
+        description: 'Живой клиент Minecraft: снять настоящие скриншоты игры'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -33,11 +38,31 @@ jobs:
           distribution: temurin
           java-version: '25'
 
+      - name: Java 21 (второй JDK — ровно тот, что требует клиент Mojang)
+        if: ${{ inputs.live_client }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Xvfb + Mesa (только для живого клиента)
+        if: ${{ inputs.live_client }}
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+            xvfb xauth ffmpeg xdotool x11-utils \
+            libgl1 libgl1-mesa-dri libegl1 libglx-mesa0 libgles2 \
+            libx11-6 libxext6 libxrandr2 libxcursor1 libxi6 libxxf86vm1 libxinerama1 libxrender1 \
+            libxtst6 libxss1 libxfixes3 libxkbcommon0 libxkbcommon-x11-0 libxcb1 libasound2t64 libpulse0
+
       - name: Python-зависимости для проверки YAML и рендера
         run: |
           python3 -m pip install --quiet --break-system-packages pyyaml pillow
 
       - name: Сборка
+        env:
+          EW_KEEP_ALIVE: ${{ inputs.live_client && '1' || '0' }}
+          EW_CLIENT_JAVA: ${{ env.JAVA_HOME }}
         run: |
           mkdir -p build
           set -o pipefail

@@ -37,6 +37,18 @@ cat "$EVID/ping.txt"
 # status.json для превью
 python3 "$(dirname "$0")/status.py" "$EVID/status.json" || true
 
+# live-режим: сервер остаётся работать, чтобы к нему подключился настоящий клиент
+if [ "${EW_KEEP_ALIVE:-0}" = "1" ]; then
+  echo "EW_KEEP_ALIVE=1 — сервер оставлен работать (pid $PID)"
+  grep -E "Enabling [A-Za-z0-9_.-]+ v" boot.log \
+    | sed -E 's/.*\] Enabling ([A-Za-z0-9_.-]+) v.*/\1/' | sort -u > "$EVID/plugins-enabled.txt"
+  cp boot.log "$EVID/boot-server.log" 2>/dev/null || true
+  grep -E "Done \(|Running Purpur|Loading Purpur|Starting minecraft server version" boot.log \
+    > "$EVID/boot-tail.txt" 2>/dev/null || true
+  echo "готово (сервер жив)"
+  exit 0
+fi
+
 echo; echo "--- плагины ---"
 grep -E "\\[.*\\] Enabling [A-Za-z0-9_.-]+ v" boot.log \
   | sed -E 's/.*\] Enabling ([A-Za-z0-9_.-]+) v.*/\1/' | sort -u > "$EVID/plugins-enabled.txt"

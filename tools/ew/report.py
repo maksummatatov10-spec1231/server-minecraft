@@ -77,8 +77,16 @@ def main():
         w("ошибок в консоли нет")
     w("\n## Архив\n")
     w(f"`{archive}`\n")
-    w("\n## Скриншот\n")
-    w("![превью](evidence/screenshot.png)\n")
+    w("\n## Скриншоты\n")
+    frames = sorted(f for f in os.listdir(E) if f.startswith("client-0") and f.endswith(".png")) \
+        if os.path.isdir(E) else []
+    if frames:
+        w("Настоящий клиент Minecraft (Xvfb + llvmpipe), зашёл на сервер:\n")
+        for f in frames:
+            w(f"- `evidence/{f}`\n")
+            w(f"\n![{f}](evidence/{f})\n")
+    else:
+        w("![превью](evidence/screenshot.png)\n")
     text = "\n".join(lines) + "\n"
     open(os.path.join(OUT, "REPORT.md"), "w", encoding="utf-8").write(text)
     print(text)
