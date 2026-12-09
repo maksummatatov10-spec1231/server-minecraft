@@ -61,7 +61,6 @@ jobs:
         env:
           EW_SERVER_JAVA: ${{ env.JAVA_HOME_25_X64 }}/bin/java
           EW_CLIENT_JAVA: ${{ env.JAVA_HOME_21_X64 }}
-          EW_CLIENT_JAVA: ${{ env.JAVA_HOME }}
         run: |
           mkdir -p build
           set -o pipefail
