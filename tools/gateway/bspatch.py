@@ -11,8 +11,12 @@ import struct
 import sys
 
 
-def off_in(buf, pos, size):
-    return int.from_bytes(buf[pos:pos + size], "little", signed=True)
+def offtin(buf, pos):
+    """bsdiff stores integers as little-endian sign-magnitude (not two's complement)."""
+    y = buf[pos + 7] & 0x7F
+    for i in range(6, -1, -1):
+        y = y * 256 + buf[pos + i]
+    return -y if buf[pos + 7] & 0x80 else y
 
 
 def main():
@@ -25,14 +29,14 @@ def main():
         patch = f.read()
     magic = patch[:8]
     if magic == b"BSDIFF40":
-        ctrl_len = off_in(patch, 8, 8)
-        diff_len = off_in(patch, 16, 8)
-        new_size = off_in(patch, 24, 8)
+        ctrl_len = offtin(patch, 8)
+        diff_len = offtin(patch, 16)
+        new_size = offtin(patch, 24)
         hdr = 32
     elif magic.startswith(b"ENDSLEY"):
-        ctrl_len = off_in(patch, 8, 8)
-        diff_len = off_in(patch, 16, 8)
-        new_size = off_in(patch, 24, 8)
+        ctrl_len = offtin(patch, 8)
+        diff_len = offtin(patch, 16)
+        new_size = offtin(patch, 24)
         hdr = 32
     else:
         print(f"unknown patch magic: {magic!r}")
@@ -50,7 +54,9 @@ def main():
         if ci + 24 > len(ctrl):
             print(f"control block exhausted at {len(out)}/{new_size}")
             break
-        add_len, copy_len, seek = struct.unpack("<qqq", ctrl[ci:ci + 24])
+        add_len = offtin(ctrl, ci)
+        copy_len = offtin(ctrl, ci + 8)
+        seek = offtin(ctrl, ci + 16)
         ci += 24
         if add_len < 0:
             print("corrupt control block")
@@ -71,9 +77,11 @@ def main():
 
     with open(new_path, "wb") as f:
         f.write(out[:new_size])
+    with open(new_path, "rb") as f:
+        head = f.read(4)
     print(f"patched: {old_path} + {patch_path} -> {new_path} "
-          f"({len(out[:new_size])} of {new_size} bytes)")
-    return 0 if len(out) >= new_size else 1
+          f"({min(len(out), new_size)} of {new_size} bytes, head={head!r})")
+    return 0 if len(out) >= new_size and head == b"PK\x03\x04" else 1
 
 
 if __name__ == "__main__":
