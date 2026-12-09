@@ -67,7 +67,8 @@ def cmd_split(args) -> int:
     count = max(1, -(-total // size))  # ceil
     width = max(3, len(str(count)))
     base = os.path.basename(src)
-    outdir = args.out or os.path.dirname(os.path.abspath(src))
+    # по умолчанию складываем части в папку рядом с архивом: <имя>.parts/
+    outdir = args.out or os.path.join(os.path.dirname(os.path.abspath(src)), f"{base}.parts")
     os.makedirs(outdir, exist_ok=True)
 
     parts = []
@@ -187,7 +188,7 @@ def main(argv=None) -> int:
     sp = sub.add_parser("split", help="нарезать файл на части")
     sp.add_argument("archive")
     sp.add_argument("--part-size", default="1000M", help="размер части, напр. 900M или 1G")
-    sp.add_argument("--out", help="куда положить части (по умолчанию рядом с файлом)")
+    sp.add_argument("--out", help="куда положить части (по умолчанию папка <имя>.parts рядом с архивом)")
     sp.add_argument("--also-zip", action="store_true", help="дополнительно упаковать каждую часть в .zip")
     sp.set_defaults(func=cmd_split)
 
