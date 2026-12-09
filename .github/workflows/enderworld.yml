@@ -61,7 +61,7 @@ jobs:
 
       - name: Сборка
         env:
-          EW_KEEP_ALIVE: ${{ inputs.live_client && '1' || '0' }}
+          EW_KEEP_ALIVE: ${{ github.event_name == 'workflow_dispatch' && inputs.live_client && '1' || '0' }}
           EW_CLIENT_JAVA: ${{ env.JAVA_HOME }}
         run: |
           mkdir -p build
