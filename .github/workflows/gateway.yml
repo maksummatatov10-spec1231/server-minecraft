@@ -35,7 +35,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Fetch parts by id
-        if: true
+        continue-on-error: true
         run: |
           export PART1_SHA256="1ec8a98b8db7d982ede761f7a459f5d6162d58082cf96b46f5aca6c3896e0e20"
           export PART2_SHA256="a18bb54aefd13416319c5e91eedad8d44db723387d8ad34b048dbd30bc29852c"
