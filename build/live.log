@@ -1,0 +1,35 @@
+ядро: server.jar, порт: 27148
+tee: build/evidence/props.txt: No such file or directory
+level-name=world
+max-players=67
+motd=A Minecraft Server
+online-mode=false
+pause-when-empty-seconds=0
+server-port=27148
+java сервера: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64/bin/java
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+
+--- старт сервера ---
+сервер поднялся за ~64с
+[10:37:26 INFO]: Starting minecraft server version 1.21.11
+[10:37:26 INFO]: This server is running Leaf version 1.21.11-179-ver/1.21.11@12f438e (2026-09-12T15:19:05Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
+[10:38:12 INFO]: Done (56.683s)! For help, type "help"
+tools/ew/live_pack.sh: line 50: build/evidence/ping.txt: No such file or directory
+ping failed
+cat: build/evidence/ping.txt: No such file or directory
+tools/ew/live_pack.sh: line 53: build/evidence/plugins-enabled.txt: No such file or directory
+sed: couldn't flush stdout: Broken pipe
+tools/ew/live_pack.sh: line 54: build/evidence/plugins-count.txt: No such file or directory
+tee: build/evidence/core.sha256: No such file or directory
+5da79782215c1a25edcd7c73b3523b7ecb7f4b86dc8a5846a176ed69bc2cd020  server.jar
+
+--- настоящий клиент 1.21.11 ---
+python3: can't open file '/home/runner/work/server-minecraft/server-minecraft/work/BRUH/tools/ew/mcclient.py': [Errno 2] No such file or directory
+живой клиент не снял кадры
+
+--- остановка сервера ---
+ERROR/Exception: 1, кадров клиента: 0
+tools/ew/live_pack.sh: line 80: build/evidence/boot-live-tail.txt: No such file or directory
+tools/ew/live_pack.sh: line 91: build/evidence/live-summary.txt: No such file or directory
+cat: build/evidence/live-summary.txt: No such file or directory
