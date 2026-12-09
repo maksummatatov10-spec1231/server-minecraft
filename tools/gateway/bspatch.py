@@ -44,12 +44,14 @@ def main():
 
     ctrl = bz2.decompress(patch[hdr:hdr + ctrl_len])
     diff = bz2.decompress(patch[hdr + ctrl_len:hdr + ctrl_len + diff_len])
+    # BSDIFF40: третий блок "extra" — остаток файла после diff, из него берётся copy
+    extra = bz2.decompress(patch[hdr + ctrl_len + diff_len:])
 
     with open(old_path, "rb") as f:
         old = f.read()
 
     out = bytearray()
-    oldpos = ci = di = 0
+    oldpos = ci = di = ei = 0
     while len(out) < new_size:
         if ci + 24 > len(ctrl):
             print(f"control block exhausted at {len(out)}/{new_size}")
@@ -70,8 +72,8 @@ def main():
         out += chunk
         oldpos += add_len
         if copy_len:
-            out += diff[di:di + copy_len]
-            di += copy_len
+            out += extra[ei:ei + copy_len]
+            ei += copy_len
             oldpos += copy_len
         oldpos += seek
 
