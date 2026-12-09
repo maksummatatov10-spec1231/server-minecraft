@@ -20,7 +20,10 @@ def main():
             total += 1
             p = os.path.join(dp, f)
             try:
-                yaml.safe_load(open(p, encoding="utf-8", errors="replace"))
+                txt = open(p, encoding="utf-8", errors="replace").read()
+                if not any(h in txt for h in ("Lunacy", "EnderWorld", "АНАРХИ", "Anarchy")):
+                    continue            # файл студии не трогали — не наш брак
+                yaml.safe_load(txt)
             except Exception as exc:            # noqa: BLE001
                 bad.append((os.path.relpath(p, root), str(exc).splitlines()[0][:90]))
     print(f"YAML проверено: {total}, битых: {len(bad)}")

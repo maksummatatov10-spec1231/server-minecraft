@@ -303,7 +303,7 @@ def patch_sb_animations(root, log):
         return
     text = open(anim, encoding="utf-8", errors="replace").read()
     frames = "".join(
-        '  - "<gray>' + gradient_hash(BRAND, i / 30) + '</gray>\n'
+        '  - "<gray>' + gradient_hash(BRAND, i / 30) + '</gray>"\n'
         for i in range(30))
     block = "store:\n  Update_Interval_MS: 120\n  Texts:\n" + frames
     text = replace_block(text, "store", block)
