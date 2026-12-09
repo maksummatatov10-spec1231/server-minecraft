@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   issues: write
 
 concurrency:
@@ -41,7 +41,8 @@ jobs:
           if [ -d gateway-out/confs ]; then
             rsync -a --delete gateway-out/confs/ server-config/
           fi
-          du -sh server-config || true
+          echo "files: $(find server-config -type f | wc -l)  size: $(du -sh server-config | cut -f1)"
+          ls server-config | head -10
           git config user.name "arena-gateway"
           git config user.email "gateway@arena.local"
           git add -A server-config
