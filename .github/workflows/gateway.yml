@@ -1,16 +1,12 @@
 name: gateway
 
-# Runs the archive audit on a runner with full internet access.
-# Reports are posted as an issue comment (readable via API) and as a job summary.
+# Audit/export runs on a runner with full internet. Reports go to issue #1 and
+# to an artifact; small configs are uploaded as an artifact too (never committed).
 on:
   push:
     paths:
-      - 'tools/gateway/task.sh'
-      - 'tools/gateway/audit.py'
-      - 'tools/gateway/obtain.sh'
-      - 'tools/gateway/run.sh'
-      - 'tools/gateway/hashes.sh'
-      - 'tools/gateway/trigger'
+      - 'tools/gateway/**'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -35,3 +31,25 @@ jobs:
       - uses: actions/checkout@v4
       - name: Obtain + audit
         run: bash tools/gateway/run.sh
+      - name: Upload configs artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-confs
+          path: gateway-out/confs
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Upload audit files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-files
+          path: |
+            gateway-out/AUDIT.md
+            gateway-out/CORE.md
+            gateway-out/jars.tsv
+            gateway-out/findings.tsv
+            gateway-out/config-index.txt
+            gateway-out/task.log
+          if-no-files-found: ignore
+          retention-days: 7

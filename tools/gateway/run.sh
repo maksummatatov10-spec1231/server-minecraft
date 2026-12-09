@@ -15,13 +15,17 @@ if [ $OBTAIN -ne 0 ]; then
 else
   bash "$DIR/task.sh" > "$OUT/task.log" 2>&1 || true
   SRV=$(ls -d .gateway-work/extracted/*/ 2>/dev/null | head -1)
-  [ -n "$SRV" ] && bash "$DIR/hashes.sh" "$SRV" "$OUT" >> "$OUT/task.log" 2>&1 || true
+  if [ -n "$SRV" ]; then
+    bash "$DIR/core.sh" "$SRV" "$OUT" >> "$OUT/task.log" 2>&1 || true
+    python3 "$DIR/export_confs.py" "$SRV" "$OUT/confs" >> "$OUT/task.log" 2>&1 || true
+  fi
   {
     echo "### Отчёт аудита"
     echo
-    head -c 42000 "$OUT/AUDIT.md" 2>/dev/null || echo "AUDIT.md не создан"
+    head -c 30000 "$OUT/AUDIT.md" 2>/dev/null || echo "AUDIT.md не создан"
     echo
-    cat "$OUT/HASHES.md" 2>/dev/null || true
+    echo
+    head -c 6000 "$OUT/CORE.md" 2>/dev/null || true
     echo
     echo '```'
     echo "--- журнал ---"
