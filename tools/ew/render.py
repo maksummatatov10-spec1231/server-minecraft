@@ -277,7 +277,7 @@ def main():
     # --- приветствие + ClearLag
     gr = read(os.path.join(root, "plugins", "SunLight", "modules", "greetings",
                            "settings.yml"))
-    join = re.search(r"Message:\s*'([^']*)'", gr)
+    join = re.search(r"Join:\n(?:.*\n)*?\s*Message: '([^']*)'", gr)
     cl = read(os.path.join(root, "plugins", "ClearLag", "messages.yml"))
     auto = cl.split("autoclear:")[1] if "autoclear:" in cl else cl
     countdown = re.search(r"^\s*countdown:\s*'([^']*)'", auto, re.M)

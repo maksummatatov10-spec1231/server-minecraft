@@ -434,6 +434,8 @@ def main():
     purge_foreign_remap(root, log)
     declare_worlds(root, log)
     patch_multiverse(root, log)
+    clean_multiverse_worlds(root, log)
+    fix_airdrops(root, log)
     patch_tab(root, log)
     patch_scoreboard(root, log)
     patch_scoreboard_anim(root, log)
@@ -596,10 +598,6 @@ worlds:
     generator: null
   pvp:
     generator: null
-  world_nether:
-    generator: null
-  world_the_end:
-    generator: null
 """
         if re.search(r"^worlds:", t, re.M):
             t = re.sub(r"^worlds:\n(?:[ \t]+.*\n|[ \t]*\n)*", worlds.lstrip("\n"),
@@ -607,8 +605,28 @@ worlds:
         else:
             t = t.rstrip("\n") + "\n" + worlds
         open(extra, "w", encoding="utf-8").write(t)
-    log.append("миры: level-name=spawn, в bukkit.yml прописаны spawn/pvp/"
-               "world_nether/world_the_end")
+    log.append("миры: level-name=spawn, в bukkit.yml прописаны только "
+               "существующие spawn и pvp")
+
+
+def clean_multiverse_worlds(root, log):
+    """В worlds.yml остались мёртвые записи world/world_nether/world_the_end:
+    папок нет, Multiverse ругается WORLD_FOLDER_INVALID. Убираем их, чтобы
+    сервер сам создал ванильные миры по bukkit.yml, а мы их импортировали."""
+    path = os.path.join(root, "plugins", "Multiverse-Core", "worlds.yml")
+    if not os.path.exists(path):
+        return
+    text = open(path, encoding="utf-8", errors="replace").read()
+    removed = []
+    for world in ("world", "world_nether", "world_the_end"):
+        rx = re.compile(rf"^{world}:\n(?:[ \t]+.*\n|[ \t]*\n)*", re.M)
+        if rx.search(text):
+            text = rx.sub("", text, count=1)
+            removed.append(world)
+    if removed:
+        open(path, "w", encoding="utf-8").write(text)
+        log.append("Multiverse worlds.yml: убраны записи без папок ("
+                   + ", ".join(removed) + ") — они создаются заново")
 
 
 def patch_multiverse(root, log):
@@ -701,6 +719,28 @@ def worldguard_compat(root, log):
         return
     log.append("ProtectionStones: зависимость WorldEdit/WorldGuard закрывается "
                "FastAsyncWorldEdit + WorldGuard из сборки (проверяется при запуске)")
+
+
+def fix_airdrops(root, log):
+    """В airdrops/*.yml есть static-location.world: world, а такого мира нет —
+    при старте LunaAirDrop пишет ошибку на каждый дроп. Переводим на spawn."""
+    base = os.path.join(root, "plugins", "LunaAirDrop", "airdrops")
+    if not os.path.isdir(base):
+        return
+    fixed = []
+    for name in sorted(os.listdir(base)):
+        if not name.endswith((".yml", ".yaml")):
+            continue
+        path = os.path.join(base, name)
+        text = open(path, encoding="utf-8", errors="replace").read()
+        new = re.sub(r"(static-location:[ \t]*\r?\n[ \t]+world:[ \t]*)(\S+)",
+                     lambda m: m.group(1) + "spawn", text)
+        if new != text:
+            open(path, "w", encoding="utf-8").write(new)
+            fixed.append(name)
+    if fixed:
+        log.append(f"LunaAirDrop: static-location переведена на spawn "
+                   f"({len(fixed)} дропов)")
 
 
 if __name__ == "__main__":
