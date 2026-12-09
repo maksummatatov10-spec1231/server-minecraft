@@ -134,7 +134,12 @@ jobs:
         continue-on-error: true
         run: |
           if [ ! -d work/BRUH ]; then echo "нечего упаковывать"; exit 0; fi
-          python3 tools/ew/pack.py work/BRUH build/BRUHSTUDIO-patched.zip | tee build/pack-zip.log
+          # архив — всегда корень BRUH: в прошлых прогонах в него попадала
+          # вложенная пустая копия с одним server.properties
+          ROOTDIR=$(find work/BRUH -maxdepth 2 -name plugins -type d -not -path "*/_backup/*" | head -1)
+          if [ -n "$ROOTDIR" ]; then ROOTDIR=$(dirname "$ROOTDIR"); else ROOTDIR=work/BRUH; fi
+          echo "упаковываю: $ROOTDIR"
+          python3 tools/ew/pack.py "$ROOTDIR" build/BRUHSTUDIO-patched.zip | tee build/pack-zip.log
 
       - name: Сохранить отчёт
         if: always()
@@ -167,14 +172,22 @@ jobs:
           EW_SERVER_JAVA: ${{ env.JAVA_HOME_21_X64 }}/bin/java
         run: |
           if [ ! -d work/BRUH ]; then echo "сборки нет"; exit 0; fi
-          PROPS=$(find work/BRUH -maxdepth 4 -name server.properties | head -1)
-          if [ -z "$PROPS" ]; then echo "server.properties не найден"; find work/BRUH -maxdepth 3 -type d | head -20; exit 0; fi
-          SRV=$(dirname "$PROPS")
+          # корень — где лежат И server.properties, И непустая папка plugins:
+          # в архиве есть вложенные пустые копии (EnderWorld/EnderWorld/...),
+          # и find брал первую из них — живой тест шёл не по той сборке
+          SRV=""
+          while IFS= read -r p; do
+            d=$(dirname "$p")
+            if [ -d "$d/plugins" ] && [ -n "$(ls -A "$d/plugins" 2>/dev/null)" ]; then SRV="$d"; break; fi
+          done < <(find work/BRUH -name server.properties -not -path "*/_backup/*" | sort)
+          if [ -z "$SRV" ]; then echo "корень сборки не найден"; find work/BRUH -maxdepth 3 -type d | head -20; exit 0; fi
+          SRV="$(cd "$SRV" && pwd)"
+          echo "корень сборки: $SRV"; ls "$SRV" | head -10
           # отчёт о правках — заново перед живым прогоном: файл в ветке мог остаться
           # от прошлого прогона, и по нему нельзя судить, что применено сейчас
           python3 tools/ew/fix_bruh.py "$SRV" --apply --out build/evidence/config-fixes.md \
             | tee build/evidence/config-fixes.log
-          MC_CACHE=work/mc-client bash tools/ew/live_pack.sh "$SRV" build/evidence 2>&1 | tee build/live.log
+          MC_CACHE="$GITHUB_WORKSPACE/work/mc-client" bash tools/ew/live_pack.sh "$SRV" build/evidence 2>&1 | tee build/live.log
           {
             if [ -f build/evidence/live-summary.txt ]; then cat build/evidence/live-summary.txt; fi
             echo
