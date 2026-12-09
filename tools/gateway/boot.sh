@@ -37,6 +37,9 @@ say "apply bsdiff patch"
 python3 tools/gateway/bspatch.py .boot/vanilla.jar .boot/purpur-server.jar .boot/purpur.patch
 ls -l .boot/
 
+say "verify hashes against patches.list"
+python3 tools/gateway/verify_core.py server-config/_core/purpur-1.21.11-2568.jar .boot/vanilla.jar .boot/purpur-server.jar || true
+
 say "prepare a test instance"
 rm -rf .boot/run && mkdir -p .boot/run
 cp -r server-config/. .boot/run/ 2>/dev/null || true
