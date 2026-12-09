@@ -36,26 +36,38 @@ log "3/8 обновления плагинов (с проверкой sha256)"
 python3 "$ROOT/tools/ew/fetch_updates.py" "$SRV/plugins" --report "$OUT/evidence/updates.tsv"
 echo "код: $? (опциональные плагины могут отсутствовать)"
 
+log "3b/8 библиотеки, которые плагины Beast* тянут из сети"
+mkdir -p "$OUT/_libs"
+# BeastLib качает adventure-api с repo.codemc.org; в CI хост отдаёт ошибку.
+# Берём те же артефакты с Maven Central (путь может быть разным — перебираем).
+fetch_lib() {
+  local artifact="$1" version="$2"
+  local dest="$OUT/_libs/$artifact-$version.jar"
+  [ -s "$dest" ] && return 0
+  for group in net/kyori net/kyori/adventure; do
+    for host in repo1.maven.org/maven2 repo.maven.apache.org/maven2; do
+      url="https://$host/$group/$artifact/$version/$artifact-$version.jar"
+      if curl -fsSL --retry 2 --retry-delay 3 --max-time 60 -o "$dest" "$url"; then
+        echo "ok $artifact $version <- $url"
+        return 0
+      fi
+    done
+  done
+  rm -f "$dest"
+  echo "не удалось скачать $artifact:$version"
+}
+fetch_lib adventure-api 4.17.0
+fetch_lib adventure-text-minimessage 4.17.0
+fetch_lib adventure-key 4.17.0
+fetch_lib examination-api 1.3.0
+fetch_lib examination-string 1.3.0
+ls -l "$OUT/_libs" || true
+export GITHUB_EW_LIBS="$OUT/_libs"
+
 log "4/8 брендинг, гигиена, миры, замена ядра"
 python3 "$ROOT/tools/ew/enderworld.py" "$SRV" --report "$OUT/evidence/branding.md"
 grep -q "ядро заменено" "$OUT/evidence/branding.md" || {
   echo "ЯДРО НЕ ЗАМЕНЕНО — стоп"; exit 1; }
-
-log "4b/8 библиотеки, которые плагины тянут из сети"
-mkdir -p "$OUT/_libs"
-for spec in "net.kyori:adventure-api:4.17.0" "net.kyori:adventure-text-minimessage:4.17.0" \
-            "net.kyori:adventure-key:4.17.0" "net.kyori:examination-api:1.3.0" \
-            "net.kyori:examination-string:1.3.0"; do
-  IFS=: read -r g a v <<< "$spec"
-  gp=$(echo "$g" | tr '.' '/')
-  f="$OUT/_libs/$(echo "$g" | cut -d. -f2)-$a-$v.jar"
-  f="$OUT/_libs/$a-$v.jar"
-  [ -f "$f" ] && continue
-  curl -fsSL --retry 3 --max-time 120 -o "$f" \
-    "https://repo1.maven.org/maven2/$gp/$a/$v/$a-$v.jar" || rm -f "$f"
-done
-ls -l "$OUT/_libs" || true
-export GITHUB_EW_LIBS="$OUT/_libs"
 
 log "5/8 проверка конфигов"
 python3 "$ROOT/tools/ew/check_yaml.py" "$SRV" "$OUT/evidence/yaml.txt"
