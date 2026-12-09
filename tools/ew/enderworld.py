@@ -104,6 +104,33 @@ RENAME = [
     (re.compile(r"\bLunacy\b"), "Эндер"),
     (re.compile(r"Набор Эндер"), "Набор Эндер"),
 ]
+# ── валюта: «Лунары» ☽ -> «Эндеры» ✦ (эндер-палитра вместо лунно-жёлтой)
+CURRENCY = [
+    (re.compile(r"Лунары"), "Эндеры"),
+    (re.compile(r"Лунаров"), "Эндеров"),
+    (re.compile(r"Лунарам"), "Эндерам"),
+    (re.compile(r"Лунарами"), "Эндерами"),
+    (re.compile(r"Лунарах"), "Эндерах"),
+    (re.compile(r"Лунар"), "Эндеров"),
+    (re.compile(r"лунары"), "эндеры"),
+    (re.compile(r"лунаров"), "эндеров"),
+    (re.compile(r"лунар"), "эндеров"),
+    (re.compile(r"☽"), "✦"),
+    (re.compile(r"🌙"), "✦"),
+]
+# лунно-жёлтая подсветка валюты -> неоновая эндер
+MOON_COLORS = [
+    (re.compile(r"&#FFE7A3"), "&#C79FFF"),
+    (re.compile(r"&e(?=\S*%playerpoints_points%)"), "&#C79FFF"),
+]
+
+
+def patch_currency(text: str) -> str:
+    for rx, rep in CURRENCY:
+        text = rx.sub(rep, text)
+    return text
+
+
 # «ВашСервер» + его оранжевый градиент
 ORANGE_GRADIENT = re.compile(
     r"<gradient:#FFAA00:#FF8833:#FF5500>(.*?)</gradient>", re.I)
@@ -189,6 +216,7 @@ def rewrite_text_file(path):
             new = rx.sub(rep, new)
         new = ORANGE_GRADIENT.sub(lambda m: mm_gradient(m.group(1).strip() or BRAND), new)
         new = PLACEHOLDER_NAME.sub(BRAND, new)
+        new = patch_currency(new)
         if new != line:
             changed += 1
         out.append(new)
@@ -208,7 +236,7 @@ def patch_tab(root, log):
             '\n'.join(f"      - '{gradient_hash(BRAND, i / 18)}'"
                       for i in range(1)) +
             "\n      - '&8&m                                        '\n"
-            "      - '&#C79FFFАнимированный эндер-градиент · &#E8D5FF%online% &fигроков'\n"
+            "      - '&#A855F7⚡ &fTPS &7%server_tps_1_colored% &8· &#A855F7⏱ &fПинг &7%player_ping%ms &8· &f%online%&7/&f%max_players%'\n"
             "      - '&8&m                                        '\n")
         footer = ("      - ''\n"
                   "      - '&#A855F7✦ &fСайт: &#E8D5FFenderworld.ru&f · "
@@ -233,6 +261,40 @@ def patch_tab(root, log):
                    f"× {len(frames(1, 'hash'))} кадров")
 
 
+SB_LINES = [
+    "&7%localtime_timezone_Europe/Moscow,dd/MM/yyyy% &8• &f%localtime_timezone_Europe/Moscow,HH:mm% &7MSK",
+    "",
+    "<#A855F7>▎ <gray>Игрок: <white>%player_name%",
+    "<#A855F7>▎ <gray>Ранг: <white>%luckperms_prefix%",
+    "<#A855F7>▎ <gray>Гильдия: <white>%clan_tag%",
+    "",
+    "<#C79FFF>✦ <gray>Эндеры: <#E8D5FF>%playerpoints_points%",
+    "<#6E6E96>◆ <gray>Золото: <white>%vault_eco_balance% $",
+    "",
+    "<#7B0FE0>▎ <gray>Убийств: <white>%statistic_player_kills%",
+    "<#7B0FE0>▎ <gray>Смертей: <white>%statistic_deaths%",
+    "",
+    "<#A855F7>⚡ <gray>TPS: <white>%server_tps_1_colored% <#6E6E96>· <#A855F7>⏱ <gray>Пинг: <white>%player_ping%ms",
+    "",
+    "%animation:store%",
+]
+
+
+def patch_tab_scoreboard(root, log):
+    """TAB рисует скорборд поверх SunLight: переписываем строки на TPS/пинг
+    и валюту «Эндеры» (значок ☽ заменён на ✦)."""
+    cfg = os.path.join(root, "plugins", "TAB", "config.yml")
+    if not os.path.exists(cfg):
+        return
+    text = open(cfg, encoding="utf-8", errors="replace").read()
+    block = "      lines:\n" + "".join(f"      - '{ln}'\n" for ln in SB_LINES)
+    rx = re.compile(r"(?m)^      lines:\n(?:      - [^\n]*\n(?:        [^\n]*\n)*)+")
+    text, n = rx.subn(block, text)
+    if n:
+        open(cfg, "w", encoding="utf-8").write(text)
+        log.append(f"TAB: скорборд переписан ({n} варианта) — TPS + пинг, валюта «Эндеры»")
+
+
 def patch_scoreboard(root, log):
     """SunLight scoreboard + tab: заголовок/шапка на градиент."""
     sb = os.path.join(root, "plugins", "SunLight", "modules", "scoreboard",
@@ -248,10 +310,13 @@ def patch_scoreboard(root, log):
         "    - ' '",
         "    - '<#A855F7>▎ <gray>Игрок: <white>%player_name%'",
         "    - '<#A855F7>▎ <gray>Ранг: <white>%vault_rank%'",
-        "    - '<#A855F7>▎ <gray>Баланс: <#E8D5FF>$%vault_eco_balance_formatted%'",
+        "    - '<#C79FFF>✦ <gray>Эндеры: <#E8D5FF>%playerpoints_points%'",
+        "    - '<#6E6E96>◆ <gray>Золото: <white>$%vault_eco_balance_formatted%'",
         "    - ' '",
         "    - '<#7B0FE0>▎ <gray>Убийств: <white>%statistic_player_kills%'",
         "    - '<#7B0FE0>▎ <gray>Смертей: <white>%statistic_deaths%'",
+        "    - ' '",
+        "    - '<#A855F7>⚡ <gray>TPS: <white>%server_tps_1_colored% <#6E6E96>· <#A855F7>⏱ <gray>Пинг: <white>%player_ping%ms'",
         "    - ' '",
         "    - '%animation:store%'",
     ]
@@ -442,6 +507,7 @@ def main():
     preinstall_libs(root, log)
     patch_tab(root, log)
     patch_scoreboard(root, log)
+    patch_tab_scoreboard(root, log)
     patch_scoreboard_anim(root, log)
     patch_sb_animations(root, log)
     patch_clearlag(root, log)
