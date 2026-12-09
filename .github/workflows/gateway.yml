@@ -62,6 +62,7 @@ jobs:
           set -e
           mkdir -p server-config
           if [ -d gateway-out/confs ]; then
+            python3 tools/gateway/rebrand.py gateway-out/confs || echo "rebrand failed"
             rsync -a gateway-out/confs/ server-config/
           fi
           echo "files: $(find server-config -type f | wc -l)  size: $(du -sh server-config | cut -f1)"
