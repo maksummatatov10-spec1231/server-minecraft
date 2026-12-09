@@ -2,7 +2,7 @@
 
 ## Сервер поднялся
 
-- Done (61.125s)
+- Done (52.371s)
 - ядро: `Purpur 1.21.11-2568-HEAD@f57bd86 (2026-04-04T22:25:54Z) for Minecraft 1.21.11`
 - `Starting minecraft server version 1.21.11`
 - версия по ping: **Purpur 1.21.11**, protocol `774`
@@ -75,10 +75,30 @@ ARM-TnT  AdvancedPortals  AutoMine  AxShulkers  BeastLib  BeastWithdraw  BetterT
 
 ## Архив
 
-`e6a0c6b0e1586a574b910a52de87a68624b579d967624a388283ac35ba0f7199  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
+`44ecb669fd6649ef70bcc946438c6db307b8464dcd84a93d6ed03ef83ca36b50  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
 
 
 ## Скриншоты
 
-![превью](evidence/screenshot.png)
+Настоящий клиент Minecraft (Xvfb + llvmpipe), зашёл на сервер:
+
+- `evidence/client-01-spawn.png`
+
+
+![client-01-spawn.png](evidence/client-01-spawn.png)
+
+- `evidence/client-02-tab.png`
+
+
+![client-02-tab.png](evidence/client-02-tab.png)
+
+- `evidence/client-03-clean.png`
+
+
+![client-03-clean.png](evidence/client-03-clean.png)
+
+- `evidence/client-04-player.png`
+
+
+![client-04-player.png](evidence/client-04-player.png)
 
