@@ -1,35 +1,35 @@
-[01:46:13 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.locationGenerator.CGenerator.getLocation(CGenerator.java:31)
-[01:46:13 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.CAirDrop$4.run(CAirDrop.java:1007)
-[01:46:13 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)
-[01:46:13 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftAsyncTask.run(CraftAsyncTask.java:57)
-[01:46:13 WARN]: 	at com.destroystokyo.paper.ServerSchedulerReportingWrapper.run(ServerSchedulerReportingWrapper.java:22)
-[01:46:13 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
-[01:46:13 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
-[01:46:13 WARN]: 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[01:46:14 WARN]: java.lang.NullPointerException: Cannot invoke "org.bukkit.World.getEnvironment()" because "this.world" is null
-[01:46:14 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.locationGenerator.CGenerator.getLocation(CGenerator.java:31)
-[01:46:14 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.CAirDrop$4.run(CAirDrop.java:1007)
-[01:46:14 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)
-[01:46:14 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftAsyncTask.run(CraftAsyncTask.java:57)
-[01:46:14 WARN]: 	at com.destroystokyo.paper.ServerSchedulerReportingWrapper.run(ServerSchedulerReportingWrapper.java:22)
-[01:46:14 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
-[01:46:14 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
-[01:46:14 WARN]: 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[01:46:14 WARN]: java.lang.NullPointerException: Cannot invoke "org.bukkit.World.getEnvironment()" because "this.world" is null
-[01:46:14 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.locationGenerator.CGenerator.getLocation(CGenerator.java:31)
-[01:46:14 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.CAirDrop$4.run(CAirDrop.java:1007)
-[01:46:14 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)
-[01:46:14 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftAsyncTask.run(CraftAsyncTask.java:57)
-[01:46:14 WARN]: 	at com.destroystokyo.paper.ServerSchedulerReportingWrapper.run(ServerSchedulerReportingWrapper.java:22)
-[01:46:14 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
-[01:46:14 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
-[01:46:14 WARN]: 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[01:46:14 WARN]: java.lang.NullPointerException: Cannot invoke "org.bukkit.World.getEnvironment()" because "this.world" is null
-[01:46:14 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.locationGenerator.CGenerator.getLocation(CGenerator.java:31)
-[01:46:14 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.CAirDrop$4.run(CAirDrop.java:1007)
-[01:46:14 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)
-[01:46:14 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftAsyncTask.run(CraftAsyncTask.java:57)
-[01:46:14 WARN]: 	at com.destroystokyo.paper.ServerSchedulerReportingWrapper.run(ServerSchedulerReportingWrapper.java:22)
-[01:46:14 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
-[01:46:14 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
-[01:46:14 WARN]: 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[01:50:51 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.SkinConfigMenu
+[01:50:51 INFO]: [0m[37m[Craftorithm] Converted listener: listener.AuctionListener
+[01:50:51 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
+[01:50:51 INFO]: [0m[37m[Craftorithm] Converted listener: su.nightexpress.excellentenchants.manager.listener.AnvilListener
+[01:50:51 INFO]: [0m[37m[Craftorithm] Converted listener: su.nightexpress.sunlight.module.extras.listener.ExtrasGenericListener
+[01:50:51 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
+[01:50:51 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
+[01:50:51 INFO]: [UltraCosmetics] You are running the latest stable version available on Modrinth for this server version.
+[01:50:51 INFO]: ------------------------------
+[01:50:51 INFO]: *  - FREE UPDATE AVAILABLE
+[01:50:51 INFO]:  A newer free build is available on Modrinth.
+[01:50:51 INFO]:  
+[01:50:51 INFO]: * FREE
+[01:50:51 INFO]:  > Current: 2.5.7
+[01:50:51 INFO]:  > Latest: 2.5.8
+[01:50:51 INFO]:  
+[01:50:51 INFO]: + BeastWithdrawPlus
+[01:50:51 INFO]:  > Latest: 2.5.9 fix (Premium)
+[01:50:51 INFO]:  > Includes: premium updates + premium support
+[01:50:51 INFO]:  
+[01:50:51 INFO]: > LINKS
+[01:50:51 INFO]:  - Free: https://modrinth.com/plugin/beastwithdraw
+[01:50:51 INFO]:  - Premium: https://www.spigotmc.org/resources/beastwithdraw-plus-multy-withdraw.130867/
+[01:50:51 INFO]: ------------------------------
+[01:50:51 INFO]: [0m[37m[Craftorithm] Migrated 1 custom fuel(s) to the new 'fuels' list format
+[01:50:51 INFO]: [0m[37m[Craftorithm] Loaded 0 trigger(s) in 0ms
+[01:50:51 INFO]: [0m[37m[Craftorithm] Loaded menu: example_recipe_list
+[01:50:51 INFO]: [0m[37m[Craftorithm] Loaded 1 menu(s) in 3ms
+[01:50:51 INFO]: [0m[37m[Craftorithm] Parsed 22 recipes in 3ms
+[01:50:51 INFO]: [0m[37m[Craftorithm] Registered 22 recipes in 8ms
+[01:50:52 INFO]: New GrimAC version found! Version 2.3.75-b8fbfd7 is available to be downloaded here: https://modrinth.com/plugin/grimac
+[01:50:52 INFO]: [Craftorithm] Plugin reload!
+[01:50:53 INFO]: [GreatCombat] (GreatCombat) INFO Вы используете устаревшую версию плагина
+[01:50:53 INFO]: [GreatCombat] (GreatCombat) INFO Скачайте новую версию здесь - https://spigotmc.ru/resources/greatcombat.3495/
+[01:50:53 INFO]: [GreatCombat] (GreatCombat) INFO Или используйте /combat update

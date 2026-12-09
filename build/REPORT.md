@@ -67,14 +67,14 @@ ARM-TnT  AdvancedPortals  AutoMine  AxShulkers  BeastLib  BeastWithdraw  BetterT
 ## Ошибки при загрузке
 
 ```
-[01:46:05 ERROR]: [org.bukkit.configuration.serialization.ConfigurationSerialization] Could not call method 'public static org.bukkit.Location org.bukkit.Location.deserialize(java.util.Map)' of class org.bukkit.Location for deserialization
-[01:46:05 ERROR]: [org.bukkit.configuration.serialization.ConfigurationSerialization] Could not call method 'public static org.bukkit.Location org.bukkit.Location.deserialize(java.util.Map)' of class org.bukkit.Location for deserialization
-[01:46:05 ERROR]: [org.bukkit.configuration.serialization.ConfigurationSerialization] Could not call method 'public static org.bukkit.Location org.bukkit.Location.deserialize(java.util.Map)' of class org.bukkit.Location for deserialization
+[01:50:32 ERROR]: [com.fastasyncworldedit.core.util.UpdateNotification] Failed to check for latest release
+Caused by: com.fastasyncworldedit.core.util.UpdateNotification$UpdateCheckException: Failed to check for update: GitHub returned status code 403
+Caused by: java.io.IOException: Server returned HTTP response code: 403 for URL: https://api.github.com/repos/retrooper/packetevents/releases/latest
 ```
 
 ## Архив
 
-`270a1e2ca886d622d0d2d471340f429ca476d308c4292d96a8b62f130e861d22  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
+`ed3c0fdcb54ba41dd1353bdea8169143b30af11ff5ef6003b263d9da86ded3cb  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
 
 
 ## Скриншот
