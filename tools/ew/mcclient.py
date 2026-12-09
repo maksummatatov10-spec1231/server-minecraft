@@ -432,6 +432,8 @@ def main(argv=None):
                 print(f"  + {name}", flush=True)
 
         snap("client-01-spawn.png")                    # чат приветствия, скорборд, хотбар
+        time.sleep(22)                                 # автоанонс каждые ~20-30 с
+        snap("client-05-announce.png")                 # объявление в чате
         subprocess.run(["xdotool", "keydown", "Tab"], env=env, capture_output=True)
         snap("client-02-tab.png", 1.2)                 # таб-лист с шапкой/подвалом
         subprocess.run(["xdotool", "keyup", "Tab"], env=env, capture_output=True)

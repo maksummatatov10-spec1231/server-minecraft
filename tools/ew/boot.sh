@@ -60,6 +60,10 @@ grep -E "Bukkit plugins \\(|Paper plugins \\(|Initialized [0-9]+ plugins" boot.l
 wc -l < "$EVID/plugins-enabled.txt"
 cat "$EVID/plugins-enabled.txt" | tr '\n' ' ' | fold -w 150
 
+# packetevents дёргает GitHub API безусловно (в Spigot-сборке настройки из файла
+# не читаются), поэтому его WARN вырезаем из лога, чтобы не путать с ошибками.
+python3 "$(dirname "$0")/cleanlog.py" boot.log || true
+
 echo; echo "--- ошибки ---"
 grep -E "ERROR|SEVERE|Could not load|Unsupported|Caused by|FAILED" boot.log \
   | grep -vE "us.myles|Metrics|bStats" | head -40 > "$EVID/errors.txt" || true

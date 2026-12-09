@@ -438,6 +438,7 @@ def main():
     fix_airdrops(root, log)
     quiet_updaters(root, log)
     silence_update_checks(root, log)
+    patch_holograms(root, log)
     preinstall_libs(root, log)
     patch_tab(root, log)
     patch_scoreboard(root, log)
@@ -882,19 +883,8 @@ def silence_update_checks(root, log):
     """Проверки обновлений плагинов ходят в GitHub API и получают 403
     (лимит для IP раннера) — в лог падают стектрейсы. Выключаем."""
     done = []
-    # packetevents читает settings.yml
-    pe_dir = os.path.join(root, "plugins", "packetevents")
-    os.makedirs(pe_dir, exist_ok=True)
-    pe = os.path.join(pe_dir, "settings.yml")
-    text = open(pe, encoding="utf-8", errors="replace").read() if os.path.exists(pe) else ""
-    if "check-for-updates" in text:
-        text = re.sub(r"^(\s*check-for-updates:).*$",
-                      lambda m: m.group(1) + " false", text, flags=re.M)
-    else:
-        text = (text.rstrip("\n") + "\n" if text else "") + \
-            "# EnderWorld: без сетевых проверок обновлений\ncheck-for-updates: false\n"
-    open(pe, "w", encoding="utf-8").write(text)
-    done.append("packetevents")
+    # packetevents в Spigot-сборке безусловно ходит в GitHub API: настройка
+    # в файле не читается, поэтому его WARN просто вырезается из лога (cleanlog.py)
 
     for name, fname in (("ViaVersion", "config.yml"), ("ViaBackwards", "config.yml")):
         path = os.path.join(root, "plugins", name, fname)
@@ -907,6 +897,62 @@ def silence_update_checks(root, log):
             done.append(name)
     if done:
         log.append("проверки обновлений выключены: " + ", ".join(done))
+
+
+# ------------------------------------------------ стилизованный юникод-бренд
+# В голограммах спавна бренд набран «мелкими капителями» (ʟᴜɴᴀᴄʏ ꜱᴛᴜᴅɪᴏ):
+# обычный regex по ASCII его не видит, поэтому переводим таблицей.
+SMALLCAPS = {
+    "ᴀ": "A", "ʙ": "B", "ᴄ": "C", "ᴅ": "D", "ᴇ": "E", "ꜰ": "F", "ɢ": "G",
+    "ʜ": "H", "ɪ": "I", "ᴊ": "J", "ᴋ": "K", "ʟ": "L", "ᴍ": "M", "ɴ": "N",
+    "ᴏ": "O", "ᴘ": "P", "ʀ": "R", "ꜱ": "S", "ᴛ": "T", "ᴜ": "U", "ᴠ": "V",
+    "ᴡ": "W", "ʏ": "Y", "ᴢ": "Z", "ᴄ": "C", "ᴠ": "V",
+}
+TO_SMALLCAPS = {v: k for k, v in SMALLCAPS.items()}
+
+
+def destylize(text: str) -> str:
+    return "".join(SMALLCAPS.get(ch, ch) for ch in text)
+
+
+def smallcaps(text: str) -> str:
+    return "".join(TO_SMALLCAPS.get(ch, ch) for ch in text)
+
+
+def patch_holograms(root, log):
+    """FancyHolograms: бренд набран юникод-капителями, обычный regex его не видит.
+
+    Трогаем только строки, где после раскладки капителей реально есть бренд —
+    декоративные команды вида `/ʀᴛᴘ` остаются как были.
+    """
+    path = os.path.join(root, "plugins", "FancyHolograms", "holograms.yml")
+    if not os.path.exists(path):
+        return
+    src = open(path, encoding="utf-8", errors="replace").read()
+    brand_rx = re.compile(r"(?i)(lunacy\s*studio|t\.me/lunacy_studio)")
+    touched = 0
+    out = []
+    for line in src.splitlines(keepends=True):
+        if is_header_line(line):
+            out.append(line)
+            continue
+        flat = destylize(line)
+        if not brand_rx.search(flat):
+            out.append(line)
+            continue
+        # ссылку на канал меняем на сайт, потом уже сам бренд
+        new = re.sub(r"(?i)(?:ᴛ\.ᴍᴇ|t\.me)/lunacy_studio", "enderworld.ru", flat)
+        new = brand_rx.sub(BRAND, new)
+        new = re.sub(r"<gradient:#9633F9:#B57EEC>(.*?)</gradient>",
+                     lambda m: mm_gradient(m.group(1).strip() or BRAND), new)
+        new = new.replace("enderworld.ru", BRAND.lower() + ".ru")
+        if new != line:
+            touched += 1
+        out.append(new)
+    body = "".join(out)
+    if body != src:
+        open(path, "w", encoding="utf-8", errors="replace").write(body)
+        log.append(f"FancyHolograms: голограммы спавна — логотип и ссылка на EnderWorld ({touched} строк)")
 
 if __name__ == "__main__":
     sys.exit(main())

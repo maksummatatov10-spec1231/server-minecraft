@@ -78,7 +78,7 @@ def main():
     w("\n## Архив\n")
     w(f"`{archive}`\n")
     w("\n## Скриншоты\n")
-    frames = sorted(f for f in os.listdir(E) if f.startswith("client-0") and f.endswith(".png")) \
+    frames = sorted(f for f in os.listdir(E) if f.startswith("client-") and f.endswith(".png")) \
         if os.path.isdir(E) else []
     if frames:
         w("Настоящий клиент Minecraft (Xvfb + llvmpipe), зашёл на сервер:\n")
