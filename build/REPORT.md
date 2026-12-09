@@ -2,7 +2,9 @@
 
 ## Сервер поднялся
 
-- строка Done не найдена
+- Done (52.325s)
+- ядро: `Purpur 1.21.11-2568-HEAD@f57bd86 (2026-04-04T22:25:54Z) for Minecraft 1.21.11`
+- `Starting minecraft server version 1.21.11`
 - версия по ping: **Purpur 1.21.11**, protocol `774`
 - слоты: 0 / 100
 - MOTD: `&x&7&B&0&F&E&0E&x&8&F&2&E&E&An&x&A&3&4&D&F&4d&x&B&2&6&E&F&Ae&x&C&0&8&F&F&Dr&x&C&E&A&B&F&FW&x&D&D&C&3&F&Fo&x&D&C&B&F&F&Cr&x&A&B&6&7&E&El&x&7&B&0&F&E&0d &8✦ &#C79`
@@ -67,11 +69,17 @@ ARM-TnT  AdvancedPortals  AutoMine  AxShulkers  BeastLib  BeastWithdraw  BetterT
 
 ## Ошибки при загрузке
 
-ошибок в консоли нет
+```
+Caused by: java.io.IOException: Server returned HTTP response code: 403 for URL: https://api.github.com/repos/retrooper/packetevents/releases/latest
+[01:57:32 ERROR]: Error occurred while enabling BeastLib v1.6.22 (Is it up to date?)
+[01:57:32 ERROR]: Error occurred while disabling BeastLib v1.6.22
+[01:57:37 ERROR]: Error occurred while enabling BeastWithdraw v2.5.7 (Is it up to date?)
+Caused by: java.lang.ClassNotFoundException: me.mraxetv.beastlib.commands.builder.ShortCommand
+```
 
 ## Архив
 
-`cae28b90b6e45ca17948aa95f084feb60d063189592d005432fde74b3432f95d  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
+`52f3e1aaf037a4ca2450a3fe80f57be07621db1986f218efcf189ab213df021a  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
 
 
 ## Скриншот
