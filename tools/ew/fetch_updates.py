@@ -50,19 +50,24 @@ def api(url):
 def modrinth_file(slug, version):
     """Найти файл нужной версии на Modrinth по slug проекта."""
     project = api(f"https://api.modrinth.com/v2/project/{slug}")
-    versions = api(f"https://api.modrinth.com/v2/project/{project['id']}/version"
-                   f"?game_versions=%5B%221.21.11%22%5D")
-    for v in versions:
-        if v.get("version_number") == version or v.get("name") == version:
-            for f in v["files"]:
-                if f.get("primary") or f["filename"].endswith(".jar"):
-                    return f["url"], f["hashes"].get("sha256")
-    # если точной версии нет — берём свежайшую под 1.21.11
-    if versions:
-        v = versions[0]
-        f = next(x for x in v["files"] if x.get("primary"))
-        return f["url"], f["hashes"].get("sha256")
-    raise LookupError(f"modrinth: нет версии {version} для 1.21.11")
+    tries = [
+        f"https://api.modrinth.com/v2/project/{project['id']}/version"
+        f"?game_versions=%5B%221.21.11%22%5D",
+        f"https://api.modrinth.com/v2/project/{project['id']}/version",
+    ]
+    for url in tries:
+        try:
+            versions = api(url)
+        except Exception:                             # noqa: BLE001
+            continue
+        for v in versions:
+            if v.get("version_number") != version and v.get("name") != version:
+                continue
+            jars = [x for x in v["files"] if x["filename"].endswith(".jar")]
+            pick = next((x for x in jars if x.get("primary")), jars[0] if jars else None)
+            if pick:
+                return pick["url"], pick["hashes"].get("sha256")
+    raise LookupError(f"modrinth: нет версии {version}")
 
 
 def parseline(line):

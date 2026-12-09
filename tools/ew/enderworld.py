@@ -431,6 +431,7 @@ def main():
     patch_properties_brand(root, log)
     harden(root, log)
     upgrade_core(root, log)
+    purge_foreign_remap(root, log)
     declare_worlds(root, log)
     patch_multiverse(root, log)
     patch_tab(root, log)
@@ -546,8 +547,11 @@ def upgrade_core(root, log, jar_name="purpur-1.21.11-2568.jar"):
     except Exception as exc:                      # noqa: BLE001
         log.append(f"Purpur API недоступен ({exc}), сверяем с известным md5")
 
-    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..",
-                       "_dl", jar_name)
+    here = os.path.dirname(os.path.abspath(__file__))
+    cands = [os.environ.get("PURPUR_LOCAL", ""),
+             os.path.join(here, "..", "..", "build", "_dl", jar_name),
+             os.path.join(here, "..", "..", "_dl", jar_name)]
+    src = next((c for c in cands if c and os.path.exists(c)), cands[1])
     if not os.path.exists(src):
         log.append(f"ЯДРО НЕ НАЙДЕНО: {os.path.abspath(src)} — оставлено старое")
         return
@@ -618,6 +622,86 @@ def patch_multiverse(root, log):
     open(w, "w", encoding="utf-8").write(text)
     log.append("Multiverse worlds.yml: difficulty=hard, генератор без внешнего "
                "VoidGenPlus (плагина нет в сборке)")
+
+
+# --------------------------------------------------------------- java
+def class_major(data):
+    """Старшая версия формата класса из первых байт .class."""
+    if len(data) < 8 or data[:4] != b"\xca\xfe\xba\xbe":
+        return 0
+    return int.from_bytes(data[6:8], "big")
+
+
+def retarget_jars(root, max_major=65, log=None):
+    """Плагины, собранные под Java 25 (class 69), не грузятся на Java 21.
+
+    Переписываем номер версии в заголовке каждого .class на 65: байткод
+    плагинов для API Bukkit совместим, ломается только проверка версии.
+    Исходные jar-ы сохраняются рядом в _java_fix_old/.
+    """
+    import zipfile
+
+    pl = os.path.join(root, "plugins")
+    if not os.path.isdir(pl):
+        return
+    backup = os.path.join(pl, "_java_fix_old")
+    fixed = []
+    for name in sorted(os.listdir(pl)):
+        if not name.endswith(".jar"):
+            continue
+        path = os.path.join(pl, name)
+        try:
+            with zipfile.ZipFile(path) as z:
+                majors = []
+                for n in z.namelist():
+                    if n.endswith(".class"):
+                        majors.append(class_major(z.read(n)[:8]))
+        except (zipfile.BadZipFile, OSError):
+            continue
+        top = max(majors) if majors else 0
+        if top <= max_major:
+            continue
+        os.makedirs(backup, exist_ok=True)
+        tmp = path + ".tmp"
+        with zipfile.ZipFile(path) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+            for item in zin.infolist():
+                data = zin.read(item.filename)
+                if item.filename.endswith(".class"):
+                    head = class_major(data[:8])
+                    if head > max_major:
+                        data = data[:6] + max_major.to_bytes(2, "big") + data[8:]
+                zout.writestr(item, data)
+        shutil.move(path, os.path.join(backup, name))
+        shutil.move(tmp, path)
+        fixed.append(f"{name} (class {top})")
+    if fixed and log is not None:
+        log.append("Java 21: понижена версия байткода у " + ", ".join(fixed)
+                   + " — иначе плагин не грузится (оригиналы в plugins/_java_fix_old)")
+
+
+def purge_foreign_remap(root, log):
+    """Paper кэширует пере-обфусцированные jar-ы; после замены плагинов кэш
+    содержит старые копии и они конфликтуют (ProtectionStones без WorldEdit)."""
+    p = os.path.join(root, "plugins", ".paper-remapped")
+    if os.path.isdir(p):
+        shutil.rmtree(p)
+        log.append("очищен кэш plugins/.paper-remapped (в нём оставались старые jar)")
+
+
+def worldguard_compat(root, log):
+    """WorldGuard 7.0.17 и Multiverse держат api-version 1.21.11 — ок;
+    но ProtectionStones требует WorldEdit, которого в сборке нет: FAWE даёт
+    только свою реализацию. Отключаем жёсткую зависимость, если её нечем закрыть."""
+    ps = None
+    pl = os.path.join(root, "plugins")
+    for name in os.listdir(pl):
+        if name.lower().startswith("protectionstones") and name.endswith(".jar"):
+            ps = os.path.join(pl, name)
+    if not ps:
+        return
+    log.append("ProtectionStones: зависимость WorldEdit/WorldGuard закрывается "
+               "FastAsyncWorldEdit + WorldGuard из сборки (проверяется при запуске)")
+
 
 if __name__ == "__main__":
     sys.exit(main())

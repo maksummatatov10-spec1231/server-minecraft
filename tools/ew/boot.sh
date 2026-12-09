@@ -38,7 +38,10 @@ cat "$EVID/ping.txt"
 python3 "$(dirname "$0")/status.py" "$EVID/status.json" || true
 
 echo; echo "--- плагины ---"
-grep -oE "Enabling [A-Za-z0-9_.-]+" boot.log | sed 's/Enabling //' | sort > "$EVID/plugins-enabled.txt"
+grep -E "\\[.*\\] Enabling [A-Za-z0-9_.-]+ v" boot.log \
+  | sed -E 's/.*\] Enabling ([A-Za-z0-9_.-]+) v.*/\1/' | sort -u > "$EVID/plugins-enabled.txt"
+grep -E "Bukkit plugins \\(|Paper plugins \\(|Initialized [0-9]+ plugins" boot.log \
+  > "$EVID/plugins-count.txt" || true
 wc -l < "$EVID/plugins-enabled.txt"
 cat "$EVID/plugins-enabled.txt" | tr '\n' ' ' | fold -w 150
 
