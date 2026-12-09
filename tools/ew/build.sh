@@ -77,7 +77,7 @@ python3 "$ROOT/tools/ew/check_yaml.py" "$SRV" "$OUT/evidence/yaml.txt"
 log "6/8 запуск сервера (Purpur) + ping"
 bash "$ROOT/tools/ew/boot.sh" "$SRV" "$OUT" || echo "boot завершился с ошибкой"
 
-if [ "${EW_KEEP_ALIVE:-0}" = "1" ]; then
+if [ -f "$OUT/evidence/.server-alive" ] && command -v Xvfb >/dev/null 2>&1; then
   log "6b/8 живой клиент Minecraft на виртуальном экране"
   # Настоящий клиент Mojang в Xvfb + llvmpipe: то, что видит игрок.
   python3 "$ROOT/tools/ew/mcclient.py" --cache "$WORK/mc-client" --out "$OUT/evidence" \
@@ -89,6 +89,7 @@ if [ "${EW_KEEP_ALIVE:-0}" = "1" ]; then
     kill -9 "$SRV_PID" 2>/dev/null || true
   fi
   cp "$SRV/boot.log" "$OUT/evidence/boot-server.log" 2>/dev/null || true
+  rm -f "$OUT/evidence/.server-alive"
 fi
 
 log "7/8 превью клиента"

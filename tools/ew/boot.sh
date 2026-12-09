@@ -14,12 +14,13 @@ sed -i 's/^max-players=.*/max-players=100/' server.properties || true
 sed -i 's/^enable-rcon=.*/enable-rcon=false/' server.properties || true
 grep -E "^(motd|level-name|online-mode|server-port|max-players)=" server.properties | cut -c1-120
 
+JAVA_BIN="${EW_SERVER_JAVA:-java}"
 echo; echo "--- java ---"
-java -version 2>&1 | head -3
+"$JAVA_BIN" -version 2>&1 | head -3
 
 echo; echo "--- старт ---"
 # shellcheck disable=SC2086
-nohup java -Xms3G -Xmx5G -XX:+UseG1GC -XX:MaxGCPauseMillis=150 \
+nohup "$JAVA_BIN" -Xms3G -Xmx5G -XX:+UseG1GC -XX:MaxGCPauseMillis=150 \
   -jar server.jar --nogui > boot.log 2>&1 &
 PID=$!
 echo "$PID" > pid.txt
@@ -38,8 +39,10 @@ cat "$EVID/ping.txt"
 python3 "$(dirname "$0")/status.py" "$EVID/status.json" || true
 
 # live-режим: сервер остаётся работать, чтобы к нему подключился настоящий клиент
-if [ "${EW_KEEP_ALIVE:-0}" = "1" ]; then
-  echo "EW_KEEP_ALIVE=1 — сервер оставлен работать (pid $PID)"
+if [ "${EW_KEEP_ALIVE:-auto}" != "0" ] && command -v Xvfb >/dev/null 2>&1 \
+   && command -v ffmpeg >/dev/null 2>&1; then
+  touch "$EVID/.server-alive"
+  echo "сервер оставлен работать (pid $PID) — к нему подключится живой клиент"
   grep -E "Enabling [A-Za-z0-9_.-]+ v" boot.log \
     | sed -E 's/.*\] Enabling ([A-Za-z0-9_.-]+) v.*/\1/' | sort -u > "$EVID/plugins-enabled.txt"
   cp boot.log "$EVID/boot-server.log" 2>/dev/null || true
@@ -66,6 +69,7 @@ cat "$EVID/errors.txt"
 echo; echo "--- хвост консоли ---"
 tail -35 boot.log | tee "$EVID/boot-tail.txt"
 
+rm -f "$EVID/.server-alive"
 kill "$PID" 2>/dev/null || true
 sleep 6
 kill -9 "$PID" 2>/dev/null || true

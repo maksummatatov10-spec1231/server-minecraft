@@ -293,12 +293,21 @@ FAILED = re.compile(r"(Couldn't connect|Failed to connect|Connection refused|Los
 
 
 def client_java():
+    """Клиенту 1.21.11 нужна Java 21: на раннере основной JDK — 25."""
     for var in ("EW_CLIENT_JAVA", "JAVA_HOME_21_X64", "JAVA_HOME_21"):
-        home = os.environ.get(var)
-        if home:
-            path = os.path.join(home, "bin", "java")
-            if os.path.exists(path):
-                return path
+        val = (os.environ.get(var) or "").strip()
+        if not val:
+            continue
+        path = val if val.endswith("java") and os.path.exists(val) else os.path.join(val, "bin", "java")
+        if os.path.exists(path):
+            return path
+    for cand in ("/usr/lib/jvm",):
+        if os.path.isdir(cand):
+            for d in sorted(os.listdir(cand)):
+                if "21" in d:
+                    p = os.path.join(cand, d, "bin", "java")
+                    if os.path.exists(p):
+                        return p
     return shutil.which("java") or "java"
 
 

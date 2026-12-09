@@ -39,14 +39,12 @@ jobs:
           java-version: '25'
 
       - name: Java 21 (второй JDK — ровно тот, что требует клиент Mojang)
-        if: ${{ inputs.live_client }}
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
 
-      - name: Xvfb + Mesa (только для живого клиента)
-        if: ${{ inputs.live_client }}
+      - name: Xvfb + Mesa (виртуальный экран для настоящего клиента)
         run: |
           sudo apt-get update -qq
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
@@ -61,14 +59,14 @@ jobs:
 
       - name: Сборка
         env:
-          EW_KEEP_ALIVE: ${{ inputs.live_client == true && '1' || '0' }}
-          EW_LIVE_DEBUG: '1'
+          EW_SERVER_JAVA: ${{ env.JAVA_HOME_25_X64 }}/bin/java
+          EW_CLIENT_JAVA: ${{ env.JAVA_HOME_21_X64 }}
           EW_CLIENT_JAVA: ${{ env.JAVA_HOME }}
         run: |
           mkdir -p build
           set -o pipefail
-          echo "live_client input: [${{ inputs.live_client }}] -> EW_KEEP_ALIVE=$EW_KEEP_ALIVE event=${{ github.event_name }}"
-          env | grep -E '^(GITHUB_EVENT|EW_)' | sed 's/=.*/=<set>/' || true
+          echo "сервер: $EW_SERVER_JAVA"; "$EW_SERVER_JAVA" -version 2>&1 | head -1
+          echo "клиент: $EW_CLIENT_JAVA/bin/java"; "$EW_CLIENT_JAVA/bin/java" -version 2>&1 | head -1
           bash tools/ew/build.sh 2>&1 | tee build/build.log
 
       - name: Отчёт
