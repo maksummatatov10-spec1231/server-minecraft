@@ -80,7 +80,8 @@ bash "$ROOT/tools/ew/boot.sh" "$SRV" "$OUT" || echo "boot завершился �
 if [ -f "$OUT/evidence/.server-alive" ] && command -v Xvfb >/dev/null 2>&1; then
   log "6b/8 живой клиент Minecraft на виртуальном экране"
   # Настоящий клиент Mojang в Xvfb + llvmpipe: то, что видит игрок.
-  python3 "$ROOT/tools/ew/mcclient.py" --cache "$WORK/mc-client" --out "$OUT/evidence" \
+  mkdir -p "$OUT/evidence-ew"
+  python3 "$ROOT/tools/ew/mcclient.py" --cache "$WORK/mc-client" --out "$OUT/evidence-ew" \
     --host 127.0.0.1 --port 25565 --heap 1500M || echo "живой клиент не снял кадры"
   SRV_PID="$(cat "$SRV/pid.txt" 2>/dev/null || true)"
   if [ -n "$SRV_PID" ]; then
@@ -88,13 +89,13 @@ if [ -f "$OUT/evidence/.server-alive" ] && command -v Xvfb >/dev/null 2>&1; then
     sleep 6
     kill -9 "$SRV_PID" 2>/dev/null || true
   fi
-  cp "$SRV/boot.log" "$OUT/evidence/boot-server.log" 2>/dev/null || true
+  cp "$SRV/boot.log" "$OUT/evidence-ew/boot-server.log" 2>/dev/null || true
   rm -f "$OUT/evidence/.server-alive"
 fi
 
 log "7/8 превью клиента"
-if [ -f "$OUT/evidence/client-01-spawn.png" ]; then
-  cp "$OUT/evidence/client-01-spawn.png" "$OUT/evidence/screenshot.png"
+if [ -f "$OUT/evidence-ew/client-01-spawn.png" ]; then
+  cp "$OUT/evidence-ew/client-01-spawn.png" "$OUT/evidence/screenshot.png"
   echo "превью — настоящий кадр из игры"
 else
   python3 "$ROOT/tools/ew/render.py" "$SRV" "$OUT/evidence/screenshot.png" \

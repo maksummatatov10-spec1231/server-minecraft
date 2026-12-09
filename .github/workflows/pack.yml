@@ -147,7 +147,7 @@ jobs:
             build/bruh-yaml.txt
             build/pack.sha256
             build/live.log
-            build/evidence/**
+            build/evidence-pack/**
           if-no-files-found: warn
           retention-days: 30
 
@@ -238,9 +238,11 @@ jobs:
           [ -f build/bruh/INVENTORY.md ] || echo "INVENTORY.md не создан" > build/bruh/INVENTORY.md
           git config user.name "arena-ew"; git config user.email "ew@arena.local"
           git add -f build/bruh build/bruh.log build/bruh-audit.log build/bruh-patch.log build/bruh-logfix.log build/bruh-jarfix.log build/bruh-yaml.txt build/pack.sha256 build/boot.log build/live.log 2>/dev/null || true
-          # скриншоты настоящего клиента и доказательства живого запуска
-          mkdir -p build/evidence
-          git add -f build/evidence/*.png build/evidence/*.txt build/evidence/*.sha256 2>/dev/null || true
+          # доказательства живого прогона кладём отдельно: каталог build/evidence
+          # делят два workflow, и кадры одного затирали лог другого
+          mkdir -p build/evidence-pack
+          cp -a build/evidence/. build/evidence-pack/ 2>/dev/null || true
+          git add -f build/evidence-pack 2>/dev/null || true
           if git diff --cached --quiet; then echo "нечего коммитить"; exit 0; fi
           git commit -m "ci(pack): разбор второй сборки [skip ci]" || true
           for k in 1 2 3; do

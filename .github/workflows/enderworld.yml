@@ -80,7 +80,7 @@ jobs:
           path: |
             build/REPORT.md
             build/build.log
-            build/evidence/**
+            build/evidence-ew/**
             build/EnderWorld-1.21.11.zip
           if-no-files-found: warn
           retention-days: 14
@@ -92,7 +92,7 @@ jobs:
           mkdir -p build/evidence
           git config user.name "arena-ew"
           git config user.email "ew@arena.local"
-          git add -f build/build.log build/REPORT.md build/evidence 2>/dev/null || true
+          git add -f build/build.log build/REPORT.md build/evidence build/evidence-ew 2>/dev/null || true
           if git diff --cached --quiet; then echo "нечего коммитить"; exit 0; fi
           git commit -m "ci(ew): лог сборки [skip ci]" || true
           for k in 1 2 3; do

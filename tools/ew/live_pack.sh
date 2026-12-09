@@ -10,9 +10,9 @@ mkdir -p "$OUT"
 EVID="$(cd "$OUT" && pwd)"                              # абсолютный: после cd он не поедет
 # каталог мог приехать из репозитория с кадрами прошлого прогона —
 # иначе «кадров клиента» считает чужие файлы и доказательство становится ложным
-rm -f "$EVID"/client-*.png "$EVID"/screenshot*.png "$EVID"/client.log \
+rm -f "$EVID"/client-*.png "$EVID"/client-*.txt "$EVID"/screenshot*.png "$EVID"/client.log \
       "$EVID"/live-summary.txt "$EVID"/ping.txt "$EVID"/boot-live-server.log \
-      "$EVID"/client-joined.txt "$EVID"/client-fail*.log "$EVID"/client-attempt*.log
+      "$EVID"/boot-live-tail.txt "$EVID"/props.txt "$EVID"/core.sha256
 ls "$EVID"/client-*.png 2>/dev/null && { echo "старые кадры не удалились — стоп"; exit 1; } || true
 cd "$SRV" || exit 1
 
@@ -105,6 +105,8 @@ cp boot-live.log "$EVID/boot-live-server.log" 2>/dev/null || true
 # счётчики: grep -c всегда печатает ровно одно число (иначе в сводку попадали
 # многозначные «0\n0» от `|| echo 0` и доказательство становилось нечитаемым)
 cnt() { local f="$1"; shift; if [ -f "$f" ]; then grep -cE "$@" "$f" 2>/dev/null | head -1; else echo 0; fi; }
+[ -f "$EVID/client-fail.png" ] && mv "$EVID/client-fail.png" "$EVID/client-fail-final.png"
+SUCCESS_SHOTS=$(ls "$EVID"/client-0*.png 2>/dev/null | wc -l | tr -d ' ')
 ERRORS=$(cnt boot-live.log "ERROR|SEVERE|Exception")
 SHOTS=$(ls "$EVID"/client-*.png 2>/dev/null | wc -l | tr -d ' ')
 WATCHDOG=$(cnt boot-live.log "Thread dump")

@@ -33,7 +33,9 @@ OS_NAME, ARCH = "linux", "x86_64"
 FEATURES = {
     "is_demo_user": False,
     "has_custom_resolution": True,
-    "has_quick_plays_support": False,
+    # 1.20.2+ подключается к серверу только через quickPlay: ключи --server/--port
+    # клиент молча игнорирует («Completely ignored arguments»), и вход не происходит
+    "has_quick_plays_support": True,
     "is_quick_play_singleplayer": False,
     "is_quick_play_multiplayer": True,
     "is_quick_play_realms": False,
@@ -259,8 +261,11 @@ def build_command(meta, java, user, game_dir, size, host, port, heap="2G"):
     cmd = [java, f"-Xmx{heap}", "-Duser.home=" + os.path.join(meta["cache"], "home")]
     cmd += _expand(meta["jvm"], values)
     cmd += [meta["mainClass"]]
-    cmd += _expand(meta["game"], values)
-    cmd += ["--server", host, "--port", str(port)]
+    game = _expand(meta["game"], values)
+    if not any("quickPlayMultiplayer" in a or "127.0.0.1" in a for a in game):
+        # на всякий случай: если у версии нет quickPlay-аргумента
+        game += ["--quickPlayMultiplayer", f"{host}:{port}"]
+    cmd += game
     return cmd
 
 
@@ -427,6 +432,10 @@ def main(argv=None):
                 m = FAILED.search(text)
                 if m:
                     reason = m.group(0)
+                    break
+                if "Completely ignored arguments" in text and "127.0.0.1" in text:
+                    reason = ("клиент проигнорировал адрес сервера: нужен quickPlay, "
+                              "а не --server/--port")
                     break
             time.sleep(2)
 
