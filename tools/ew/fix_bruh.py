@@ -25,6 +25,9 @@ WANTED = {
     # Ресурспак обязателен и лежит на Dropbox: при недоступности ссылки игрока просто
     # не пускает в мир (в логе — вход и следом «lost connection: Disconnected»)
     "require-resource-pack": ("false", "обязательный ресурспак с внешнего хостинга блокирует вход"),
+    # сама ссылка на Dropbox-ресурспак мертва: клиент зависает на её загрузке
+    # (в живом прогоне вход доходил до сервера и обрывался по таймауту)
+    "resource-pack": ("", "ссылка на ресурспак с Dropbox недоступна — клиент висит на входе"),
 }
 
 # модуль BruhFunUtils, которому нужна отсутствующая в сборке библиотека
@@ -156,7 +159,8 @@ def main(argv=None) -> int:
             continue
         log.append(f"- `{rel}` {key}: {cur or '(пусто)'} → {key}: {val} — {why}")
         if a.apply:
-            text = text[:m.start()] + f"{indent}{key}: {val}" + text[m.end():]
+            # пустое значение — это ключ без значения (resource-pack=), не «key: »
+            text = text[:m.start()] + (f"{indent}{key}: {val}" if val else f"{indent}{key}:") + text[m.end():]
             open(p, "w", encoding="utf-8", newline="").write(text)
 
     for rel, section, key, val, why in SECTION_PATCH:
