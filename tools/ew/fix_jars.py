@@ -408,8 +408,9 @@ def bundle_from_plugin(plug: str, source_jar: str, old: str, new: str, target: s
     if not (os.path.exists(src) and os.path.exists(dst)):
         log.append(f"- нет `{source_jar}` или `{target}` — пропускаю")
         return 0
+    old = old.replace(".", "/")
+    new = new.replace(".", "/")
     old_b, new_b = old.encode(), new.encode()
-    new_ns = new.replace(".", "/")
     with zipfile.ZipFile(dst) as zd:
         have = set(zd.namelist())
     copy: dict[str, bytes] = {}
@@ -417,7 +418,7 @@ def bundle_from_plugin(plug: str, source_jar: str, old: str, new: str, target: s
         names = set(zs.namelist())
         for n in names:
             if n.startswith(old + "/") and n.endswith(".class"):
-                copy[new_ns + n[len(old):]] = rewrite_class(zs.read(n), old_b, new_b)
+                copy[new + n[len(old):]] = rewrite_class(zs.read(n), old_b, new_b)
         if not copy:
             log.append(f"- `{source_jar}`: пакета `{old}` нет — пропускаю")
             return 0
@@ -524,6 +525,7 @@ def main(argv=None) -> int:
         os.makedirs(backup, exist_ok=True)
         if not os.path.exists(os.path.join(backup, target)):
             shutil.copy2(dst, os.path.join(backup, target))
+        old_pkg = old.replace(".", "/")
         new_pkg = new.replace(".", "/")
         n = 0
         tmp = dst + ".tmp"
@@ -538,7 +540,7 @@ def main(argv=None) -> int:
                     new_name = new_pkg + name[len(old):]
                     if new_name in have:
                         continue
-                    zout.writestr(new_name, rewrite_class(zl.read(name), old.encode(), new_pkg.encode()))
+                    zout.writestr(new_name, rewrite_class(zl.read(name), old_pkg.encode(), new_pkg.encode()))
                     n += 1
         os.replace(tmp, dst)
         prelog.append(f"- `{target}`: добавлено {n} классов из `{os.path.basename(libjar)}` "
