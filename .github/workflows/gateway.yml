@@ -22,6 +22,8 @@ jobs:
     timeout-minutes: 60
     env:
       SRV_CORE: '1'
+      PART1_ID: '1Uu4nQtKGZi8o6iznzdw9Fakfw2SNRisj'
+      PART2_ID: '1JvIN3hLaOxM9EH9rKwukTNKZF9b7lSt7'
       ARCHIVE_URL: https://github.com/maksummatatov10-spec1231/server-minecraft/releases/download/arhive/Anarchy.by.Lunacy.1.21.11.zip
       ARCHIVE_MD5: 831dab1ecf6ff6284a3d3ba8ff297b6c
       TASK: audit
@@ -32,6 +34,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Fetch parts by id
+        if: true
+        run: |
+          export PART1_SHA256="1ec8a98b8db7d982ede761f7a459f5d6162d58082cf96b46f5aca6c3896e0e20"
+          export PART2_SHA256="a18bb54aefd13416319c5e91eedad8d44db723387d8ad34b048dbd30bc29852c"
+          export SOURCE_SHA256="1d6b7724a50caafa579e503b6e5283770d8dc889cd65607a4cb446dec1b22a87"
+          bash tools/gateway/fetch_parts.sh
       - name: Probe Drive folder
         continue-on-error: true
         run: |
