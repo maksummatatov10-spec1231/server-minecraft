@@ -2,7 +2,7 @@
 
 ## Сервер поднялся
 
-- Done (57.221s)
+- Done (61.125s)
 - ядро: `Purpur 1.21.11-2568-HEAD@f57bd86 (2026-04-04T22:25:54Z) for Minecraft 1.21.11`
 - `Starting minecraft server version 1.21.11`
 - версия по ping: **Purpur 1.21.11**, protocol `774`
@@ -71,13 +71,11 @@ ARM-TnT  AdvancedPortals  AutoMine  AxShulkers  BeastLib  BeastWithdraw  BetterT
 
 ## Ошибки при загрузке
 
-```
-Caused by: java.io.IOException: Server returned HTTP response code: 403 for URL: https://api.github.com/repos/retrooper/packetevents/releases/latest
-```
+ошибок в консоли нет
 
 ## Архив
 
-`f8e96e459999238479f79c4579d8dc735b6e3bc79bb695a80ca0dcda465ce6e2  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
+`e6a0c6b0e1586a574b910a52de87a68624b579d967624a388283ac35ba0f7199  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
 
 
 ## Скриншоты
