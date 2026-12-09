@@ -422,6 +422,9 @@ def main(argv=None) -> int:
     ap.add_argument("root")
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--add-lib", action="append", default=[],
+                    metavar="OLD:NEW:JAR:TARGET",
+                    help="перенести пакет OLD→NEW из внешнего JAR внутрь TARGET")
     ap.add_argument("--report-missing", action="store_true",
                     help="показать классы, которых не хватает починенным jar'ам")
     a = ap.parse_args(argv)
@@ -437,6 +440,43 @@ def main(argv=None) -> int:
             if miss:
                 print(f"{f}: нет {len(miss)} классов, первый — {miss[0][0]}")
         return 0
+    plug = plugins_dir(a.root)
+    for spec in a.add_lib:
+        try:
+            old, new, libjar, target = spec.split(":")
+        except ValueError:
+            print(f"плохой --add-lib: {spec}", file=sys.stderr)
+            continue
+        if not (plug and os.path.exists(libjar)):
+            print(f"нет файла {libjar}", file=sys.stderr)
+            continue
+        dst = os.path.join(plug, target)
+        if not os.path.exists(dst):
+            print(f"нет плагина {target}", file=sys.stderr)
+            continue
+        backup = os.path.join(plug, BACKUP)
+        os.makedirs(backup, exist_ok=True)
+        if not os.path.exists(os.path.join(backup, target)):
+            shutil.copy2(dst, os.path.join(backup, target))
+        new_pkg = new.replace(".", "/")
+        n = 0
+        tmp = dst + ".tmp"
+        with zipfile.ZipFile(dst) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+            have = set(zin.namelist())
+            for it in zin.infolist():
+                zout.writestr(it, zin.read(it.filename))
+            with zipfile.ZipFile(libjar) as zl:
+                for name in zl.namelist():
+                    if not name.startswith(old + "/") or not name.endswith(".class"):
+                        continue
+                    new_name = new_pkg + name[len(old):]
+                    if new_name in have:
+                        continue
+                    zout.writestr(new_name, rewrite_class(zl.read(name), old.encode(), new_pkg.encode()))
+                    n += 1
+        os.replace(tmp, dst)
+        print(f"в {target} добавлено {n} классов из {os.path.basename(libjar)} ({old} → {new_pkg})")
+
     log = repair(a.root, a.apply)
     head = "# Ремонт jar'ов" + ("" if a.apply else " (пробный прогон, без записи)")
     text = head + "\n\n" + ("\n".join(log) if log else "- всё в порядке: битых `libraries` нет")

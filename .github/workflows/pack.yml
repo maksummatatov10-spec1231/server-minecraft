@@ -89,7 +89,13 @@ jobs:
           if [ ! -d work/BRUH ]; then exit 0; fi
           python3 tools/ew/patch_bruh.py work/BRUH --apply --out build/bruh/config-patches.md | tee build/bruh-patch.log
           python3 tools/ew/fix_bruh.py work/BRUH --apply --out build/bruh/log-fixes.md | tee build/bruh-logfix.log
-          python3 tools/ew/fix_jars.py work/BRUH --apply --out build/bruh/jar-fixes.md | tee build/bruh-jarfix.log
+          # HikariCP нужна модулю «тайник удачи» в BruhFunUtils, в сборке её нет
+          curl -fsSL --retry 3 -o work/HikariCP.jar \
+            https://repo1.maven.org/maven2/com/zaxxer/HikariCP/5.1.0/HikariCP-5.1.0.jar || \
+            curl -fsSL --retry 3 -o work/HikariCP.jar \
+              https://repo.maven.apache.org/maven2/com/zaxxer/HikariCP/5.1.0/HikariCP-5.1.0.jar || true
+          python3 tools/ew/fix_jars.py work/BRUH --add-lib \
+            "com/zaxxer/hikari:/tmp:t.me.bruhstudio.bruhfunutils.stashfortune.libs.hikari:work/HikariCP.jar:BruhFunUtils.jar" --apply --out build/bruh/jar-fixes.md | tee build/bruh-jarfix.log
           python3 tools/ew/fix_jars.py work/BRUH --report-missing > build/bruh/missing-classes.txt 2>&1 || true
           python3 tools/ew/audit_pack.py work/BRUH --out build/bruh >/dev/null || true
 
