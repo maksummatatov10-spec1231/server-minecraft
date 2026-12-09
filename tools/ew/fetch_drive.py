@@ -99,7 +99,13 @@ def main(argv=None) -> int:
         spec = json.load(f)
     key = None
     if a.key and os.path.exists(a.key):
-        key = open(a.key, encoding="utf-8").read().strip() or None
+        raw = open(a.key, encoding="utf-8").read().strip()
+        # ключ сессии загрузки — это НЕ токен доступа: с ним Drive ответит 401,
+        # поэтому шлём его, только если похож на OAuth-токен
+        if raw.startswith(("ya29.", "eyJ")):
+            key = raw
+        else:
+            print("ключ в файле не похож на OAuth-токен — иду без заголовка Authorization")
 
     os.makedirs(a.dir, exist_ok=True)
     print(f"частей в описи: {len(spec['parts'])}, всего {spec['size']} байт")

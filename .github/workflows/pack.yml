@@ -51,7 +51,7 @@ jobs:
           mkdir -p work build
           if [ -f packs/bruh.json ]; then
             echo "опись частей: packs/bruh.json"
-            python3 tools/ew/fetch_drive.py --spec packs/bruh.json --key packs/bruh.upload --dir work/parts
+            python3 tools/ew/fetch_drive.py --spec packs/bruh.json --key packs/bruh.upload --dir work/parts 2>&1 | tee build/fetch.log
             mv "work/parts/BRUHSTUDIO V3.1 PRO.zip" work/pack.zip 2>/dev/null || true
           elif [ -n "${URL:-}" ]; then
             echo "качаю по прямой ссылке"
@@ -89,6 +89,25 @@ jobs:
             build/pack.sha256
           if-no-files-found: warn
           retention-days: 30
+
+      - name: Лог скачивания в ветку (если что-то пошло не так)
+        if: always()
+        continue-on-error: true
+        run: |
+          if [ -f build/fetch.log ]; then
+            git config user.name "arena-ew"; git config user.email "ew@arena.local"
+            mkdir -p build && cp build/fetch.log build/fetch.log || true
+            tail -c 20000 build/fetch.log > build/fetch-tail.log || true
+            git add -f build/fetch-tail.log 2>/dev/null || true
+            git diff --cached --quiet && exit 0
+            git commit -m "ci(pack): лог скачивания [skip ci]" || true
+            for k in 1 2 3; do
+              git fetch origin ${GITHUB_REF_NAME} || true
+              git rebase origin/${GITHUB_REF_NAME} || { git rebase --abort || true; }
+              git push origin HEAD:${GITHUB_REF_NAME} && break
+              sleep 3
+            done
+          fi
 
       - name: Отчёт в issue
         if: always()
