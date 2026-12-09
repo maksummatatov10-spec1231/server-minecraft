@@ -21,6 +21,9 @@ import shutil
 import sys
 import zipfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from relocate import rewrite_class  # noqa: E402
+
 BACKUP = "_backup"
 SIGN = ("META-INF/MANIFEST.MF",)
 
@@ -235,6 +238,21 @@ def repair(root: str, apply: bool) -> list[str]:
         os.replace(tmp, src)
         log.append(f"  дополнено классов: {len(need)} из `{found[0][1][0]}`")
 
+    # чужие библиотеки под нужное имя: плагин ждёт их в своём пакете
+    for item in info:
+        f = item["file"]
+        try:
+            missing = hunt_missing(plug, f)
+        except (zipfile.BadZipFile, OSError):
+            continue
+        for path, _owners in found_relocations(plug, f, missing):
+            log.append(f"- `{f}`: `{path}` найден под чужим пакетом — переношу под нужное имя")
+        if not missing:
+            continue
+        added = relocate_into(plug, f, missing, log, apply)
+        if added and apply:
+            log.append(f"  добавлено после переноса: {added} классов")
+
     # версии-заглушки в plugin.yml (${project.version}) ломают отчёты и PlaceholderAPI
     for item in info:
         ver = str(item["meta"].get("version", ""))
@@ -313,6 +331,73 @@ def missing_classes(plug: str, target: str, providers: list[str], pkg: str) -> d
     return out
 
 
+def find_class(plug: str, simple: str) -> tuple[str, str] | None:
+    """Ищет класс по имени файла во всех jar: возвращает (jar, путь внутри jar)."""
+    for f in sorted(os.listdir(plug)):
+        if not f.endswith(".jar"):
+            continue
+        try:
+            with zipfile.ZipFile(os.path.join(plug, f)) as z:
+                for name in z.namelist():
+                    if name.endswith("/" + simple) or name == simple:
+                        return f, name
+        except (zipfile.BadZipFile, OSError):
+            continue
+    return None
+
+
+def found_relocations(plug: str, target: str, missing: list[str]) -> list[tuple[str, tuple[str, str]]]:
+    out = []
+    for path in missing:
+        simple = path.rsplit("/", 1)[-1]
+        hit = find_class(plug, simple)
+        if hit:
+            out.append((path, hit))
+    return out
+
+
+def relocate_into(plug: str, target: str, missing: list[str], log: list[str], apply: bool) -> int:
+    """Переносит найденные под чужими пакетами классы под ожидаемые имена."""
+    pairs = found_relocations(plug, target, missing)
+    if not pairs:
+        return 0
+    if not apply:
+        return 0
+    src = os.path.join(plug, target)
+    # собираем: старый пакет → новый пакет
+    plans: dict[tuple[str, str, str], None] = {}
+    for path, (src_jar, src_path) in pairs:
+        old_pkg = src_path.rsplit("/", 1)[0]
+        new_pkg = path.rsplit("/", 1)[0]
+        plans[(src_jar, old_pkg, new_pkg)] = None
+    added = 0
+    tmp = src + ".tmp"
+    copies: dict[str, bytes] = {}
+    for (src_jar, old_pkg, new_pkg) in plans:
+        try:
+            with zipfile.ZipFile(os.path.join(plug, src_jar)) as zp:
+                for name in zp.namelist():
+                    if not name.startswith(old_pkg + "/"):
+                        continue
+                    data = zp.read(name)
+                    if name.endswith(".class"):
+                        data = rewrite_class(data, old_pkg.encode(), new_pkg.encode())
+                    copies[new_pkg + name[len(old_pkg):]] = data
+                    added += 1
+        except (zipfile.BadZipFile, OSError):
+            continue
+        log.append(f"  `{old_pkg}` → `{new_pkg}` (из `{src_jar}`)")
+    with zipfile.ZipFile(src) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+        have = set(zin.namelist())
+        for it in zin.infolist():
+            zout.writestr(it, zin.read(it.filename))
+        for name, data in copies.items():
+            if name not in have:
+                zout.writestr(name, data)
+    os.replace(tmp, src)
+    return added
+
+
 def strip_libraries(yml: str) -> str:
     """Убирает ключ libraries: из plugin.yml, не трогая остальное."""
     lines = yml.splitlines()
@@ -335,7 +420,21 @@ def main(argv=None) -> int:
     ap.add_argument("root")
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--report-missing", action="store_true",
+                    help="показать классы, которых не хватает починенным jar'ам")
     a = ap.parse_args(argv)
+    if a.report_missing:
+        plug = plugins_dir(a.root)
+        for f in sorted(os.listdir(plug or ".")):
+            if not f.endswith(".jar"):
+                continue
+            try:
+                miss = hunt_missing(plug, f)
+            except (zipfile.BadZipFile, OSError):
+                continue
+            if miss:
+                print(f"{f}: нет {len(miss)} классов, первый — {miss[0][0]}")
+        return 0
     log = repair(a.root, a.apply)
     head = "# Ремонт jar'ов" + ("" if a.apply else " (пробный прогон, без записи)")
     text = head + "\n\n" + ("\n".join(log) if log else "- всё в порядке: битых `libraries` нет")

@@ -90,6 +90,7 @@ jobs:
           python3 tools/ew/patch_bruh.py work/BRUH --apply --out build/bruh/config-patches.md | tee build/bruh-patch.log
           python3 tools/ew/fix_bruh.py work/BRUH --apply --out build/bruh/log-fixes.md | tee build/bruh-logfix.log
           python3 tools/ew/fix_jars.py work/BRUH --apply --out build/bruh/jar-fixes.md | tee build/bruh-jarfix.log
+          python3 tools/ew/fix_jars.py work/BRUH --report-missing > build/bruh/missing-classes.txt 2>&1 || true
           python3 tools/ew/audit_pack.py work/BRUH --out build/bruh >/dev/null || true
 
       - name: Собрать архив исправленной сборки
