@@ -1,3 +1,8 @@
 google_drive/
 *.zip
 !tools/**/*.zip
+_dl/
+work/
+build/
+!build/REPORT.md
+__pycache__/

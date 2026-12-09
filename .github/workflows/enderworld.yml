@@ -1,0 +1,80 @@
+name: enderworld
+
+# Полная сборка: архив из Drive -> Purpur 1.21.11 -> свежие плагины ->
+# брендинг EnderWorld -> запуск сервера -> архив в релиз.
+on:
+  push:
+    paths:
+      - 'tools/ew/**'
+      - '.github/workflows/enderworld.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: enderworld
+  cancel-in-progress: false
+
+env:
+  PART1_ID: '1Uu4nQtKGZi8o6iznzdw9Fakfw2SNRisj'
+  PART2_ID: '1JvIN3hLaOxM9EH9rKwukTNKZF9b7lSt7'
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Java 21 (Purpur 1.21.11 требует Java 21+)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Python-зависимости для проверки YAML и рендера
+        run: |
+          python3 -m pip install --quiet --break-system-packages pyyaml pillow
+
+      - name: Сборка
+        run: bash tools/ew/build.sh
+
+      - name: Отчёт
+        if: always()
+        run: python3 tools/ew/report.py build || true
+
+      - name: Сохранить доказательства и отчёт
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: enderworld-evidence
+          path: |
+            build/REPORT.md
+            build/evidence/**
+            build/EnderWorld-1.21.11.zip
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Отчёт в issue
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo "### EnderWorld build";
+            echo;
+            head -c 60000 build/REPORT.md 2>/dev/null || echo "нет отчёта"; } > /tmp/comment.md
+          gh issue comment 1 --body-file /tmp/comment.md || true
+
+      - name: Выложить архив в релиз
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f build/EnderWorld-1.21.11.zip ]; then echo "архива нет"; exit 0; fi
+          gh release view enderworld >/dev/null 2>&1 || \
+            gh release create enderworld --title "EnderWorld 1.21.11" \
+              --notes "Purpur 1.21.11, свежие плагины, брендинг EnderWorld."
+          gh release upload enderworld build/EnderWorld-1.21.11.zip --clobber

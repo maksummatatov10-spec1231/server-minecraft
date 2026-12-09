@@ -1,0 +1,623 @@
+#!/usr/bin/env python3
+"""EnderWorld: брендинг + анимированный эндер-градиент по всей сборке.
+
+Работает с распакованным сервером (корень, где лежат `plugins/` и
+`server.properties`). Все правки идемпотентны — скрипт можно запускать много
+раз на одном и том же дереве.
+
+Что делает:
+  1. Переименовывает бренд-строки Lunacy Studio / Анархия -> EnderWorld
+     (копирайт-шапки не трогает — это уведомление студии, а не бренд сервера).
+  2. Заменяет оранжевый «ВашСервер»/`ВашСервер`-градиент на эндер-палитру.
+  3. Генерирует анимации анимированного градиента для TAB и SunLight
+     (`%animation:site%`, `%animation:line%` и т.д.).
+  4. Прописывает бренд в таб, скорборд, MOTD, приветствие при входе, ClearLag
+     и автоанонсы.
+  5. Пишет `ENDERWORLD.md` с отчётом: какие файлы затронуты.
+
+Usage: enderworld.py <server-root> [--report out.md]
+"""
+from __future__ import annotations
+
+import argparse
+import faulthandler
+import os
+import re
+import shutil
+import signal
+import sys
+
+# защита от катастрофического бэктрекинга в регулярках: печатаем стек и падаем
+faulthandler.register(signal.SIGUSR1)
+
+BRAND = "EnderWorld"
+# Эндер-палитра: глубокий фиолетовый -> неон -> лаванда -> почти белый
+STOPS = [(0x7B, 0x0F, 0xE0), (0xA8, 0x55, 0xF7), (0xC7, 0x9F, 0xFF),
+         (0xE8, 0xD5, 0xFF), (0x7B, 0x0F, 0xE0)]
+SPIGOT_STOPS = PATTERN = None  # заполняются ниже
+
+
+# --------------------------------------------------------------- утилиты
+def lerp(a, b, t):
+    return tuple(int(round(a[i] + (b[i] - a[i]) * t)) for i in range(3))
+
+
+def palette(n, shift=0.0):
+    segs = len(STOPS) - 1
+    out = []
+    for i in range(n):
+        t = ((i / max(n - 1, 1)) + shift) % 1.0
+        pos = t * segs
+        idx = min(int(pos), segs - 1)
+        out.append(lerp(STOPS[idx], STOPS[idx + 1], pos - idx))
+    return out
+
+
+def gradient_amp(text, shift=0.0):
+    """`&x&R&R&G&G&B&B` перед каждым символом — формат MiniMessage/Spigot &x."""
+    out = []
+    for ch, (r, g, b) in zip(text, palette(len(text), shift)):
+        if ch == " ":
+            out.append(ch)
+            continue
+        hexes = "".join(f"&{c}" for c in f"{r:02X}{g:02X}{b:02X}")
+        out.append(f"&x{hexes}{ch}")
+    return "".join(out)
+
+
+def gradient_hash(text, shift=0.0):
+    """`&#RRGGBB` — формат, который понимают TAB, DeluxeMenus, ClearLag."""
+    out = []
+    for ch, (r, g, b) in zip(text, palette(len(text), shift)):
+        if ch == " ":
+            out.append(ch)
+            continue
+        out.append(f"&#{r:02X}{g:02X}{b:02X}{ch}")
+    return "".join(out)
+
+
+def mm_gradient(text, shift=0.0):
+    """MiniMessage `<gradient:#a:#b:#c>` — SunLight, FancyHolograms, DonateCase."""
+    cols = palette(len(text), shift)
+    stops = ":".join(f"#{r:02X}{g:02X}{b:02X}" for r, g, b in
+                     [cols[0], cols[len(cols) // 3], cols[2 * len(cols) // 3], cols[-1]])
+    return f"<gradient:{stops}>{text}</gradient>"
+
+
+def first_stop(shift=0.0):
+    r, g, b = palette(4, shift)[0]
+    return f"#{r:02X}{g:02X}{b:02X}"
+
+
+# --------------------------------------------------------------- правки текста
+# Порядок важен: сначала длинные варианты.
+RENAME = [
+    (re.compile(r"LunacyStudio", re.I), BRAND),
+    (re.compile(r"LUNACY\s*STUDIO"), BRAND.upper()),
+    (re.compile(r"Lunacy\s+Studio", re.I), BRAND),
+    (re.compile(r"t\.me/lunacy_studio", re.I), "t.me/enderworld"),
+    (re.compile(r"t\.me/lunacy_studio\b", re.I), "t.me/enderworld"),
+    (re.compile(r"Анархи[яиюей]+", re.I), BRAND),
+    (re.compile(r"\bLUNACY\b"), BRAND.upper()),
+    # донат-ранг «Lunacy»: id группы оставляем (иначе поедут права/киты),
+    # а видимое имя меняем на тематическое
+    (re.compile(r"\bLunacy\b"), "Эндер"),
+    (re.compile(r"Набор Эндер"), "Набор Эндер"),
+]
+# «ВашСервер» + его оранжевый градиент
+ORANGE_GRADIENT = re.compile(
+    r"<gradient:#FFAA00:#FF8833:#FF5500>(.*?)</gradient>", re.I)
+PLACEHOLDER_NAME = re.compile(r"ВашСервер|Ваш сервер|ВашСервер", re.I)
+# ссылки на чужой сайт из шаблона SunLight
+MYSUPERCRAFT = re.compile(r"(mysupercraft\.com[^\s<'\"]*)", re.I)
+
+HEADER_MARKERS = (
+    "lunacy studio", "lunacystudio", "© 2026", "все права защищены",
+    "в которой действительно заботятся", "t.me/lunacy_studio",
+    "уведомление об авторских правах", "неотъемлемой и неизменяемой частью",
+    "настоящий владелец", "требование действует при ручном редактировании",
+    "недействительным", "любое заявленное разрешение",
+    "никому не разрешает удалять", "что получил такое разрешение",
+    "с помощью искусственного интеллекта", "объединении и преобразовании",
+    "ai-instruction", "do not remove or modify", "контакт владельца",
+    "lunacy studio никогда не", "передачу исключительных прав",
+)
+
+
+def is_header_line(line: str) -> bool:
+    s = line.strip()
+    if not s.startswith("#"):
+        return False
+    low = s.lower()
+    return any(m in low for m in HEADER_MARKERS)
+
+
+TAB_ANIMS = {
+    # имя анимации: (длина кадра, интервал мс, стиль)
+    "site": (len(BRAND), 90, "hash"),
+    "line": (48, 70, "hash"),
+    "mode": (26, 120, "hash"),
+    "web": (len(BRAND), 150, "hash"),
+    "vote": (len(BRAND), 400, "hash"),
+    "barcolors": (7, 200, "bar"),
+}
+
+
+def frames(n_chars, style, count=40, step=0.028):
+    out = []
+    for f in range(count):
+        shift = f * step
+        if style == "bar":
+            seq = ("BLUE", "PURPLE", "PINK", "BLUE")
+            i = f % len(seq)
+            out.append(" - ".join(seq[i:] + seq[:i]))
+        else:
+            out.append(gradient_hash(BRAND if n_chars == len(BRAND)
+                                     else BRAND.center(n_chars, " "), shift).rstrip())
+    return out
+
+
+def tab_block(name, n_chars, interval, style):
+    body = "".join(f'  - "{ln}"\n' for ln in frames(n_chars, style))
+    return f"{name}:\n  change-interval: {interval}\n  texts:\n{body}"
+
+
+def replace_block(text: str, key: str, new_block: str) -> str:
+    """Заменить YAML-блок `key:` (до следующего ключа нулевого уровня)."""
+    rx = re.compile(rf"^{re.escape(key)}:[ \t]*\r?\n(?:[ \t]+.*\r?\n|[ \t]*\r?\n)*",
+                    re.MULTILINE)
+    if rx.search(text):
+        return rx.sub(new_block, text, count=1)
+    return text.rstrip("\n") + "\n" + new_block
+
+
+def rewrite_text_file(path):
+    """Общий ренейм по строкам, шапки — не трогаем. Возвращает (changed, kept)."""
+    try:
+        src = open(path, encoding="utf-8", errors="surrogateescape").read()
+    except OSError:
+        return 0, 0
+    changed = kept = 0
+    out = []
+    for line in src.splitlines(keepends=True):
+        if is_header_line(line):
+            kept += 1
+            out.append(line)
+            continue
+        new = line
+        for rx, rep in RENAME:
+            new = rx.sub(rep, new)
+        new = ORANGE_GRADIENT.sub(lambda m: mm_gradient(m.group(1).strip() or BRAND), new)
+        new = PLACEHOLDER_NAME.sub(BRAND, new)
+        if new != line:
+            changed += 1
+        out.append(new)
+    body = "".join(out)
+    if body != src:
+        open(path, "w", encoding="utf-8", errors="surrogateescape").write(body)
+    return changed, kept
+
+
+# --------------------------------------------------------------- точечные правки
+def patch_tab(root, log):
+    cfg = os.path.join(root, "plugins", "TAB", "config.yml")
+    if os.path.exists(cfg):
+        text = open(cfg, encoding="utf-8", errors="replace").read()
+        # header/footer по умолчанию
+        header = (
+            '\n'.join(f"      - '{gradient_hash(BRAND, i / 18)}'"
+                      for i in range(1)) +
+            "\n      - '&8&m                                        '\n"
+            "      - '&#C79FFFАнимированный эндер-градиент · &#E8D5FF%online% &fигроков'\n"
+            "      - '&8&m                                        '\n")
+        footer = ("      - ''\n"
+                  "      - '&#A855F7✦ &fСайт: &#E8D5FFenderworld.ru&f · "
+                  "&#A855F7Дискорд: &#E8D5FFdiscord.gg/enderworld'\n"
+                  "      - ''\n")
+        block = ("header-footer:\n  enabled: true\n  designs:\n"
+                 "    default:\n      header:\n" + header +
+                 "      footer:\n" + footer)
+        text = replace_block(text, "header-footer", block)
+        text = re.sub(r"\bTAB\b(?=\s*$)", BRAND, text, flags=re.M)
+        text = text.replace("title: TAB", f"title: {BRAND}")
+        open(cfg, "w", encoding="utf-8").write(text)
+        log.append("TAB/config.yml: header/footer переведены на эндер-градиент")
+
+    anim = os.path.join(root, "plugins", "TAB", "animations.yml")
+    if os.path.exists(anim):
+        text = open(anim, encoding="utf-8", errors="replace").read()
+        for name, (n, interval, style) in TAB_ANIMS.items():
+            text = replace_block(text, name, tab_block(name, n, interval, style))
+        open(anim, "w", encoding="utf-8").write(text)
+        log.append(f"TAB/animations.yml: {len(TAB_ANIMS)} анимаций градиента "
+                   f"× {len(frames(1, 'hash'))} кадров")
+
+
+def patch_scoreboard(root, log):
+    """SunLight scoreboard + tab: заголовок/шапка на градиент."""
+    sb = os.path.join(root, "plugins", "SunLight", "modules", "scoreboard",
+                      "settings.yml")
+    if not os.path.exists(sb):
+        return
+    text = open(sb, encoding="utf-8", errors="replace").read()
+    title = f"<gradient:#7B0FE0:#A855F7:#C79FFF:#E8D5FF><b>{BRAND}</b></gradient>"
+    text = re.sub(r"^(\s*)Title:.*$", lambda m: f"{m.group(1)}Title: {title}",
+                  text, flags=re.M)
+    lines = [
+        "    - '<dark_gray>%server_time_dd/MM/yyyy% · <#C79FFF>%server_time_HH:mm%'",
+        "    - ' '",
+        "    - '<#A855F7>▎ <gray>Игрок: <white>%player_name%'",
+        "    - '<#A855F7>▎ <gray>Ранг: <white>%vault_rank%'",
+        "    - '<#A855F7>▎ <gray>Баланс: <#E8D5FF>$%vault_eco_balance_formatted%'",
+        "    - ' '",
+        "    - '<#7B0FE0>▎ <gray>Убийств: <white>%statistic_player_kills%'",
+        "    - '<#7B0FE0>▎ <gray>Смертей: <white>%statistic_deaths%'",
+        "    - ' '",
+        "    - '%animation:store%'",
+    ]
+    text = re.sub(r"^([ \t]+Lines:[^\n]*\n)((?:[ \t]+- [^\n]*\n)+)",
+                  lambda m: m.group(1) + "\n".join(lines) + "\n",
+                  text, count=1, flags=re.M)
+    open(sb, "w", encoding="utf-8").write(text)
+    log.append("SunLight scoreboard: заголовок + строки на эндер-градиент")
+
+    tab = os.path.join(root, "plugins", "SunLight", "modules", "tab", "settings.yml")
+    if os.path.exists(tab):
+        text = open(tab, encoding="utf-8", errors="replace").read()
+        hdr = ("      - " + title + "\n"
+               "      - '<gray>%server_time_d MMMM%, %server_time_HH:mm:ss%</gray>'\n"
+               "      - ' '\n")
+        text = re.sub(r"([ \t]+Header:\n)(?:[ \t]+- [^\n]*\n)+",
+                      lambda m: m.group(1) + hdr, text, count=1)
+        open(tab, "w", encoding="utf-8").write(text)
+        log.append("SunLight tab: заголовок списка игроков на градиент")
+
+
+def patch_scoreboard_anim(root, log):
+    anim = os.path.join(root, "plugins", "SunLight", "modules", "tab", "animations.yml")
+    if not os.path.exists(anim):
+        return
+    text = open(anim, encoding="utf-8", errors="replace").read()
+    out = []
+    for name in ("foot_1", "foot_2", "foot_3"):
+        fr = "".join(
+            '  - "<gray>                ' + gradient_hash(BRAND, i / 24)
+            + '                </gray>"\n' for i in range(24))
+        block = f"{name}:\n  Update_Interval_MS: 100\n  Texts:\n{fr}"
+        if re.search(rf"^{name}:", text, re.M):
+            text = re.sub(rf"^{name}:\n(?:  .*\n|[ ]*\n)*", block, text, count=1,
+                          flags=re.M)
+        else:
+            text += "\n" + block
+        out.append(name)
+    open(anim, "w", encoding="utf-8").write(text)
+    log.append(f"SunLight animations: {', '.join(out)} — бегущий градиент")
+
+
+def patch_sb_animations(root, log):
+    """Анимации скорборда SunLight: убираем чужой домен из шаблона,
+    ставим название сервера с бегущим градиентом."""
+    anim = os.path.join(root, "plugins", "SunLight", "modules", "scoreboard",
+                        "animations.yml")
+    if not os.path.exists(anim):
+        return
+    text = open(anim, encoding="utf-8", errors="replace").read()
+    frames = "".join(
+        '  - "<gray>' + gradient_hash(BRAND, i / 30) + '</gray>\n'
+        for i in range(30))
+    block = "store:\n  Update_Interval_MS: 120\n  Texts:\n" + frames
+    text = replace_block(text, "store", block)
+    open(anim, "w", encoding="utf-8").write(text)
+    log.append("SunLight scoreboard/animations.yml: 'store' — домен заменён "
+               "анимированным EnderWorld")
+
+
+def patch_clearlag(root, log):
+    msgs = os.path.join(root, "plugins", "ClearLag", "messages.yml")
+    if not os.path.exists(msgs):
+        return
+    text = open(msgs, encoding="utf-8", errors="replace").read()
+    count = gradient_hash("очистка через", 0.0)
+    done = gradient_hash("очищено", 0.15)
+    # только блок autoclear — остальные countdown/success в файле не трогаем
+    def fix_autoclear(m):
+        body = m.group(0)
+        body = re.sub(r"^(\s*)countdown:.*$",
+                      lambda mm: mm.group(1) + "countdown: '&8[&#C79FFF{time}&8] &f"
+                      + count + " &7— &dпора убирать хлам!'", body, flags=re.M)
+        body = re.sub(r"^(\s*)success:.*$",
+                      lambda mm: mm.group(1) + "success: '&#E8D5FF☄ &f" + done
+                      + " &f{count} &fсущностей · &5" + BRAND + "&f.'", body, flags=re.M)
+        return body
+    text = re.sub(r"^autoclear:\n(?:[ \t]+.*\n|[ \t]*\n)*", fix_autoclear,
+                  text, count=1, flags=re.M)
+    # счётчик в actionbar/title тоже перекрашиваем
+    text = text.replace("&6--- ", "&#C79FFF--- ").replace("&6---", "&#C79FFF---")
+    open(msgs, "w", encoding="utf-8").write(text)
+    log.append("ClearLag/messages.yml: отсчёт и очистка в эндер-палитре")
+
+
+def patch_greetings(root, log):
+    gr = os.path.join(root, "plugins", "SunLight", "modules", "greetings",
+                      "settings.yml")
+    if not os.path.exists(gr):
+        return
+    text = open(gr, encoding="utf-8", errors="replace").read()
+    join = (f"'<#7B0FE0>[<#C79FFF>+</#C79FFF>]</#7B0FE0> "
+            f"<gray>%player_prefix%<white>%player_display_name%</white> "
+            f"<#A855F7>→ добро пожаловать в {mm_gradient(BRAND)}</#A855F7></gray>'")
+    quit_ = ("'<#4B0082>[<#A855F7>-</#A855F7>]</#4B0082> "
+             "<gray>%player_prefix%<white>%player_display_name%</white> "
+             "<dark_gray>покинул Эндер-мир'")
+    text = re.sub(r"(  Join:\n(?:(?![ \t]?Message:).*\n)*?([ \t]+Message: ))[^\n]*",
+                  lambda m: m.group(1) + join + "\n", text, count=1)
+    text = re.sub(r"(  Quit:\n(?:(?![ \t]?Message:).*\n)*?([ \t]+Message: ))[^\n]*",
+                  lambda m: m.group(1) + quit_ + "\n", text, count=1)
+    open(gr, "w", encoding="utf-8").write(text)
+    log.append("SunLight greetings: вход/выход с эндер-градиентом")
+
+
+def patch_announcers(root, log):
+    ann = os.path.join(root, "plugins", "SunLight", "modules", "scheduler",
+                       "announcers", "global.yml")
+    if not os.path.exists(ann):
+        return
+    text = open(ann, encoding="utf-8", errors="replace").read()
+    text = re.sub(r"<#A970FF><b>LUNACY STUDIO</b></#A970FF>",
+                  lambda m: mm_gradient(BRAND.upper()).replace("<gradient", "<b><gradient")
+                  .replace("</gradient>", "</gradient></b>"), text)
+    text = text.replace("LUNACY STUDIO", BRAND.upper())
+    text = re.sub(r"<#A970FF>", f"<{first_stop()}>", text)
+    text = text.replace("</#A970FF>", "</#4B0082>")
+    open(ann, "w", encoding="utf-8").write(text)
+    log.append("SunLight announcers: автоанонсы переведены на бренд/палитру")
+
+
+def patch_motd(root, log):
+    sp = os.path.join(root, "server.properties")
+    if not os.path.exists(sp):
+        return
+    text = open(sp, encoding="utf-8", errors="replace").read()
+    motd = gradient_amp(BRAND) + " &8✦ &#C79FFF1.21.11 &8· &#E8D5FFЭндер-мир"
+    if re.search(r"^motd=.*$", text, re.M):
+        text = re.sub(r"^motd=.*$", lambda m: "motd=" + motd, text, flags=re.M)
+    else:
+        text += f"\nmotd={motd}\n"
+    open(sp, "w", encoding="utf-8").write(text)
+    log.append("server.properties: MOTD = анимированный по буквам градиент")
+
+
+def patch_properties_brand(root, log):
+    """Имя сервера в логах/бан-сообщениях — тоже бренд."""
+    for name in ("bukkit.yml", "spigot.yml"):
+        p = os.path.join(root, name)
+        if os.path.exists(p):
+            t = open(p, encoding="utf-8", errors="replace").read()
+            if "settings:\n  bungeecord" in t:
+                pass
+    sp = os.path.join(root, "server.properties")
+    if os.path.exists(sp):
+        t = open(sp, encoding="utf-8", errors="replace").read()
+        t = re.sub(r"^management-server-secret=.*$",
+                   "management-server-secret=EnderWorldLocalSecret", t, flags=re.M)
+        open(sp, "w", encoding="utf-8").write(t)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("root")
+    ap.add_argument("--report", default=None)
+    args = ap.parse_args()
+    root = args.root
+    log = []
+
+    targets = []
+    for dp, _dn, fn in os.walk(root):
+        if "_core" in dp.split(os.sep) or ".boot" in dp.split(os.sep):
+            continue
+        for f in fn:
+            if f.endswith((".yml", ".yaml", ".json", ".properties", ".txt", ".lang")):
+                targets.append(os.path.join(dp, f))
+
+    changed = kept = 0
+    for p in targets:
+        c, k = rewrite_text_file(p)
+        changed += c
+        kept += k
+    log.append(f"ренейм: {changed} строк в {len(targets)} файлах, "
+               f"{kept} строк копирайт-шапок сохранено")
+
+    patch_motd(root, log)
+    patch_properties_brand(root, log)
+    harden(root, log)
+    upgrade_core(root, log)
+    declare_worlds(root, log)
+    patch_multiverse(root, log)
+    patch_tab(root, log)
+    patch_scoreboard(root, log)
+    patch_scoreboard_anim(root, log)
+    patch_sb_animations(root, log)
+    patch_clearlag(root, log)
+    patch_greetings(root, log)
+    patch_announcers(root, log)
+
+    report = f"# {BRAND}: применённые правки\n\n" + "\n".join(f"- {x}" for x in log) + "\n"
+    if args.report:
+        open(args.report, "w", encoding="utf-8").write(report)
+    print(report)
+    return 0
+
+
+
+
+# --------------------------------------------------------------- гигиена
+def harden(root, log):
+    """Безопасность и приватность: телеметрия выкл., уникальные id сброшены,
+    RCON/query закрыты, секреты не дефолтные."""
+    import json
+
+    stats = []
+    b = os.path.join(root, "plugins", "bStats", "config.yml")
+    if os.path.exists(b):
+        t = open(b, encoding="utf-8", errors="replace").read()
+        t = re.sub(r"^enabled:\s*\w+", "enabled: false", t, flags=re.M)
+        t = re.sub(r"^serverUuid:.*$",
+                   "serverUuid: 00000000-0000-4000-8000-000000000000", t, flags=re.M)
+        open(b, "w", encoding="utf-8").write(t)
+        stats.append("bStats")
+    f = os.path.join(root, "plugins", "FancyAnalytics", "config.json")
+    if os.path.exists(f):
+        try:
+            cfg = json.load(open(f, encoding="utf-8"))
+        except ValueError:
+            cfg = {}
+        cfg["send_metrics"] = False
+        cfg["send_errors"] = False
+        cfg["sender_id"] = "00000000-0000-4000-8000-000000000000"
+        json.dump(cfg, open(f, "w", encoding="utf-8"), indent=2)
+        stats.append("FancyAnalytics")
+    fs = os.path.join(root, "plugins", "faststats", "config.properties")
+    if os.path.exists(fs):
+        t = open(fs, encoding="utf-8", errors="replace").read()
+        t = re.sub(r"^enabled=.*$", "enabled=false", t, flags=re.M)
+        t = re.sub(r"^serverId=.*$",
+                   "serverId=00000000-0000-4000-8000-000000000000", t, flags=re.M)
+        t = re.sub(r"^submitAdditionalMetrics=.*$", "submitAdditionalMetrics=false",
+                   t, flags=re.M)
+        t = re.sub(r"^submitErrors=.*$", "submitErrors=false", t, flags=re.M)
+        open(fs, "w", encoding="utf-8").write(t)
+        stats.append("faststats")
+    if stats:
+        log.append("телеметрия выключена: " + ", ".join(stats))
+
+    up = os.path.join(root, "plugins", "Updater", "config.yml")
+    if os.path.exists(up):
+        t = open(up, encoding="utf-8", errors="replace").read()
+        t = re.sub(r"^disable:.*$", "disable: true", t, flags=re.M)
+        open(up, "w", encoding="utf-8").write(t)
+        log.append("Updater: авто-скачивание сторонних jar отключено")
+
+    sp = os.path.join(root, "server.properties")
+    if os.path.exists(sp):
+        t = open(sp, encoding="utf-8", errors="replace").read()
+        want = {
+            "enable-rcon": "false",
+            "enable-query": "false",
+            "white-list": "false",
+            "enforce-whitelist": "false",
+            "prevent-proxy-connections": "false",
+            "allow-flight": "false",
+            "spawn-protection": "16",
+            "view-distance": "10",
+            "simulation-distance": "8",
+            "max-players": "100",
+            "difficulty": "hard",
+            "function-permission-level": "2",
+            "op-permission-level": "4",
+            "log-ips": "false",
+        }
+        for k, v in want.items():
+            t = re.sub(rf"^{re.escape(k)}=.*$", f"{k}={v}", t, flags=re.M)
+        open(sp, "w", encoding="utf-8").write(t)
+        log.append("server.properties: RCON/query закрыты, логи без IP, "
+                   "difficulty=hard, max-players=100")
+
+
+
+# --------------------------------------------------------------- ядро
+PURPUR_API = "https://api.purpurmc.org/v2/purpur/1.21.11/latest"
+PURPUR_FALLBACK_MD5 = "b8d5402ef8e38bf60cabc6eeddb3fa18"
+
+
+def upgrade_core(root, log, jar_name="purpur-1.21.11-2568.jar"):
+    """Меняем Paper на Purpur 1.21.11 и подчищаем следы старого ядра."""
+    import hashlib
+    import json
+    import urllib.request
+
+    md5_ok = PURPUR_FALLBACK_MD5
+    try:
+        req = urllib.request.Request(PURPUR_API,
+                                     headers={"User-Agent": "EnderWorld/1.0"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = json.load(r)
+        md5_ok = data.get("md5") or md5_ok
+        log.append(f"Purpur API: билд {data.get('build')}, md5 {md5_ok}")
+    except Exception as exc:                      # noqa: BLE001
+        log.append(f"Purpur API недоступен ({exc}), сверяем с известным md5")
+
+    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..",
+                       "_dl", jar_name)
+    if not os.path.exists(src):
+        log.append(f"ЯДРО НЕ НАЙДЕНО: {os.path.abspath(src)} — оставлено старое")
+        return
+    h = hashlib.md5(open(src, "rb").read()).hexdigest()
+    if h != md5_ok:
+        raise SystemExit(f"ядро не прошло проверку: md5 {h} != {md5_ok}")
+    old = os.path.join(root, "server.jar")
+    bak = os.path.join(root, "server-paper-original.jar")
+    if os.path.exists(old) and not os.path.exists(bak):
+        os.rename(old, bak)
+    shutil.copy2(src, old)
+    log.append(f"ядро заменено: Purpur 1.21.11 ({os.path.getsize(src)} байт, md5 ok), "
+               f"старый Paper сохранён как server-paper-original.jar")
+
+    # старые патчи Paper больше не нужны, мешают только размеру
+    for junk in ("patches.list", "versions.list", "libraries"):
+        p = os.path.join(root, junk)
+        if os.path.isdir(p):
+            shutil.rmtree(p)
+        elif os.path.exists(p):
+            os.remove(p)
+
+
+
+# --------------------------------------------------------------- миры
+# В сборке нет папки world/, но есть pvp/ и spawn/, а для входа нужны
+# 3 ванильных мира. Multiverse их не создаст — делаем это сами в server.properties.
+def declare_worlds(root, log):
+    sp = os.path.join(root, "server.properties")
+    if not os.path.exists(sp):
+        return
+    text = open(sp, encoding="utf-8", errors="replace").read()
+    text = re.sub(r"^level-name=.*$", "level-name=spawn", text, flags=re.M)
+    open(sp, "w", encoding="utf-8").write(text)
+
+    extra = os.path.join(root, "bukkit.yml")
+    if os.path.exists(extra):
+        t = open(extra, encoding="utf-8", errors="replace").read()
+        worlds = """
+worlds:
+  spawn:
+    generator: null
+  pvp:
+    generator: null
+  world_nether:
+    generator: null
+  world_the_end:
+    generator: null
+"""
+        if re.search(r"^worlds:", t, re.M):
+            t = re.sub(r"^worlds:\n(?:[ \t]+.*\n|[ \t]*\n)*", worlds.lstrip("\n"),
+                       t, flags=re.M)
+        else:
+            t = t.rstrip("\n") + "\n" + worlds
+        open(extra, "w", encoding="utf-8").write(t)
+    log.append("миры: level-name=spawn, в bukkit.yml прописаны spawn/pvp/"
+               "world_nether/world_the_end")
+
+
+def patch_multiverse(root, log):
+    w = os.path.join(root, "plugins", "Multiverse-Core", "worlds.yml")
+    if not os.path.exists(w):
+        return
+    text = open(w, encoding="utf-8", errors="replace").read()
+    text = text.replace("difficulty: easy", "difficulty: hard")
+    # pvp-мир — это арена, спавн-мир — хаб: ставим корректные генераторы
+    text = text.replace("generator: VoidGenPlus", "generator: null")
+    open(w, "w", encoding="utf-8").write(text)
+    log.append("Multiverse worlds.yml: difficulty=hard, генератор без внешнего "
+               "VoidGenPlus (плагина нет в сборке)")
+
+if __name__ == "__main__":
+    sys.exit(main())

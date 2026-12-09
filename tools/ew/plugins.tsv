@@ -1,0 +1,23 @@
+# EnderWorld: обновления плагинов для 1.21.11
+# Формат (TAB): source  target_name  replaces_glob  url  sha256  [optional]
+# source=github  -> прямая ссылка на ассет релиза
+# source=modrinth-> url = slug проекта, версия и файл ищутся через API
+# source=hangar  -> url = "author/project", аналогично
+# sha256 проверяется после скачивания. Пустой sha256 = только размер.
+github	TAB.v6.2.1.jar	TAB.v6.0.2*.jar	https://github.com/NEZNAMY/TAB/releases/download/6.2.1/TAB.v6.2.1.jar	0b6a21af6fd3b113c05821daaed00ff92234a84ca94b29b3aec0ef1bd313b8a9
+github	CrazyCrates-5.2.0.jar	CrazyCrates-5.0.0*.jar	https://github.com/Crazy-Crew/CrazyCrates/releases/download/v5.2.0/CrazyCrates-5.2.0.jar	11e7560a39b31901244409cb501606f54cdab2c1cfed7d4bd9e5bb84caf89e43
+github	multiverse-core-5.8.2.jar	multiverse-core-5.6.2*.jar	https://github.com/Multiverse/Multiverse-Core/releases/download/5.8.2/multiverse-core-5.8.2.jar	792252b6bbcf17c94ab8385e595281c830d7a40c946aea1832d8a010702bb630
+github	FastAsyncWorldEdit-Paper-2.16.3.jar	FastAsyncWorldEdit-Paper-2.15.1.jar	https://github.com/IntellectualSites/FastAsyncWorldEdit/releases/download/2.16.3/FastAsyncWorldEdit-Paper-2.16.3.jar	ee8c30a18bfc0909cb708f45a6d33c64c3e47b48b5b10d98673987b2cbdc3bce
+github	SkinsRestorer.jar	SkinsRestorer*.jar	https://github.com/SkinsRestorer/SkinsRestorer/releases/download/15.12.6/SkinsRestorer.jar	a85b4a370f988741c9a38f4d0498262edacbf3220314790ac1c127461996359c
+github	ViaVersion-5.12.3.jar	ViaVersion*.jar	https://github.com/ViaVersion/ViaVersion/releases/download/5.12.3/ViaVersion-5.12.3.jar	f7ee2e4f5bc9fd3fa93f4f5ae7e8a2292eb8adf8a0fbdbffbf880833bb4d7259
+github	ViaBackwards-5.12.3.jar	ViaBackwards*.jar	https://github.com/ViaVersion/ViaBackwards/releases/download/5.12.3/ViaBackwards-5.12.3.jar	181f3aadbd172ddc1819e2114d0c2aeccc640f2f1adf6d92144bfbedf1a96e83
+github	PlaceholderAPI-2.12.3.jar	PlaceholderAPI*.jar	https://github.com/PlaceholderAPI/PlaceholderAPI/releases/download/2.12.3/PlaceholderAPI-2.12.3.jar	fde03259f5af6938f3c33eeb4d814000a1adabf1d2304ce14970be81f609a437
+github	UltraCosmetics-3.16-RELEASE.jar	UltraCosmetics*.jar	https://github.com/UltraCosmetics/UltraCosmetics/releases/download/3.16-RELEASE/UltraCosmetics-3.16-RELEASE.jar	f3e9a98665ba8499916223f36dca671b9eeb31c02e8d31ef522c88a42a3cca31
+github	Craftorithm-1.16.8.0.jar	Craftorithm-1.10*.jar	https://github.com/YufiriaMazenta/Craftorithm/releases/download/1.16.8.0/Craftorithm-1.16.8.0.jar	78df6a772d579e0982d6a3c151a86a22f0780c4b2e64e12bd971412f3f695b94
+github	ConsoleSpamFixReborn-2.1.0.jar	ConsoleSpamFixReborn-1.12.0.jar	https://github.com/At87668/ConsoleSpamFixReborn/releases/download/2.1.0/ConsoleSpamFixReborn-2.1.0.jar	8823f2ba3d184cf9a1e8ec5d8329334006b70a14eb3bbf7c42e989d8c84349f5
+github	DecentHolograms-2.10.2.jar	DecentHolograms-2.9*.jar	https://github.com/DecentSoftware-eu/DecentHolograms/releases/download/2.10.2/DecentHolograms-2.10.2.jar	99bc2b7b0af7846cc45d5800ea0acfae6846d479e048b8e5995c5afa53df27be
+github	AxShulkers-1.24.0.jar	AxShulkers-1.23*.jar	https://github.com/Artillex-Studios/AxShulkers/releases/download/1.24.0/AxShulkers-1.24.0.jar	ce53478f169d2099e827aa5c4dda4a75c280a4ee12664fce46479587521f6dfb
+github	packetevents-spigot-2.15.0.jar	packetevents-spigot*.jar	https://github.com/retrooper/packetevents/releases/download/v2.15.0/packetevents-spigot-2.15.0.jar	dbb8c7220f8ba5ef693e1d3c2296d42845d6a6d707a39ad5ab8599cceee92295
+github	commandtimer-java8.jar	commandtimer-java8*.jar	https://github.com/titivermeesch/CommandTimer/releases/download/8.20.0/commandtimer-java8.jar	ceff1dc770f0c64c053a9ff7b910e58ad41d7e0cff65c9d748445016fdbbf732
+modrinth	nbtapi-2.16.2.jar	item-nbt-api-plugin*.jar	nbtapi		2.16.2	optional
+modrinth	ProtectionStones-2.10.7.jar	ProtectionStones-2.10.6*.jar	protectionstones		2.10.7	optional
