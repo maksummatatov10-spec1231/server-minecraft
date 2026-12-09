@@ -126,6 +126,31 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
+      - name: Проверить, что сервер стартует
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -d work/BRUH ]; then echo "сборки нет"; exit 0; fi
+          ROOT=$(cd work/BRUH && ls -d */ 2>/dev/null | head -1)
+          SRV="work/BRUH/${ROOT:-}"
+          cd "$SRV"
+          echo "корень: $(pwd)"
+          [ -f eula.txt ] || echo "eula=true" > eula.txt
+          ls server*.jar 2>/dev/null | head -3
+          CORE=$(ls server*.jar 2>/dev/null | head -1)
+          if [ -z "$CORE" ]; then echo "ядро не найдено"; exit 0; fi
+          timeout 420 java -Xms2G -Xmx4G -jar "$CORE" nogui </dev/null > /tmp/boot.log 2>&1 || true
+          echo "строк в логе: $(wc -l < /tmp/boot.log)"
+          echo "ERROR/Exception строк: $(grep -cE 'ERROR|Exception' /tmp/boot.log || echo 0)"
+          echo "Done: $(grep -c 'Done (' /tmp/boot.log || echo 0)"
+          { echo "### Проверка запуска (Leaf, 300 c)"; echo; echo '```';
+            grep -E "Done \(|ERROR|Exception|Caused by|Could not load plugin|not responded" /tmp/boot.log | head -80;
+            echo '```'; } > /tmp/boot-body.md
+          gh issue comment 1 --body-file /tmp/boot-body.md || true
+          tail -c 60000 /tmp/boot.log > build/boot.log
+
       - name: Отчёт разбора в ветку
         if: always()
         continue-on-error: true
@@ -142,30 +167,6 @@ jobs:
             if git push origin HEAD:${GITHUB_REF_NAME}; then echo PUSH_OK; break; fi
             sleep 3
           done
-
-      - name: Проверить, что сервер стартует
-        if: always()
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if [ ! -d work/BRUH ]; then echo "сборки нет"; exit 0; fi
-          ROOT=$(cd work/BRUH && ls -d */ 2>/dev/null | head -1)
-          SRV="work/BRUH/${ROOT:-}"
-          cd "$SRV"
-          echo "корень: $(pwd)"
-          [ -f eula.txt ] || echo "eula=true" > eula.txt
-          ls server*.jar 2>/dev/null | head -3
-          CORE=$(ls server*.jar 2>/dev/null | head -1)
-          if [ -z "$CORE" ]; then echo "ядро не найдено"; exit 0; fi
-          timeout 300 java -Xms2G -Xmx4G -jar "$CORE" nogui </dev/null > /tmp/boot.log 2>&1 || true
-          echo "строк в логе: $(wc -l < /tmp/boot.log)"
-          grep -cE "ERROR|Exception" /tmp/boot.log || true
-          { echo "### Проверка запуска (Leaf, 300 c)"; echo; echo '```';
-            grep -E "Done \(|ERROR|Exception|Caused by|Could not load plugin|not responded" /tmp/boot.log | head -80;
-            echo '```'; } > /tmp/boot-body.md
-          gh issue comment 1 --body-file /tmp/boot-body.md || true
-          tail -c 60000 /tmp/boot.log > build/boot.log
 
       - name: Лог скачивания в ветку (если что-то пошло не так)
         if: always()
