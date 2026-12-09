@@ -1,4 +1,157 @@
 
 ===== 1/8 архив из Drive =====
-скачиваю часть 1 (1Uu4nQtKGZi8o6iznzdw9Fakfw2SNRisj) …
-не удалось скачать 1Uu4nQtKGZi8o6iznzdw9Fakfw2SNRisj: <HTTPError 404: 'Not Found'>
+скачиваю архив из релиза: https://github.com/maksummatatov10-spec1231/server-minecraft/releases/download/arhive/Anarchy.by.Lunacy.1.21.11.zip
+  архив: 187180303 байт, sha256 1d6b7724a50caafa579e503b6e5283770d8dc889cd65607a4cb446dec1b22a87
+архив проверен: 187180303 байт
+распаковано в /home/runner/work/server-minecraft/server-minecraft/work/raw
+корень сервера: server · jar-ов: 52
+
+===== 2/8 ядро Purpur 1.21.11 =====
+последний билд Purpur: 2568
+-rw-r--r-- 1 runner runner 57705084 Dec  9 01:31 /home/runner/work/server-minecraft/server-minecraft/build/_dl/purpur-1.21.11-2568.jar
+b8d5402ef8e38bf60cabc6eeddb3fa18  /home/runner/work/server-minecraft/server-minecraft/build/_dl/purpur-1.21.11-2568.jar
+
+===== 3/8 обновления плагинов (с проверкой sha256) =====
+OK   TAB.v6.2.1.jar                           0b6a21af6fd3…
+OK   CrazyCrates-5.2.0.jar                    11e7560a39b3…
+OK   multiverse-core-5.8.2.jar                792252b6bbcf…
+OK   FastAsyncWorldEdit-Paper-2.16.3.jar      ee8c30a18bfc…
+OK   SkinsRestorer.jar                        a85b4a370f98…
+OK   ViaVersion-5.12.3.jar                    f7ee2e4f5bc9…
+OK   ViaBackwards-5.12.3.jar                  181f3aadbd17…
+OK   PlaceholderAPI-2.12.3.jar                fde03259f5af…
+OK   UltraCosmetics-3.16-RELEASE.jar          f3e9a98665ba…
+OK   Craftorithm-1.16.8.0.jar                 78df6a772d57…
+OK   ConsoleSpamFixReborn-2.1.0.jar           8823f2ba3d18…
+OK   DecentHolograms-2.10.2.jar               99bc2b7b0af7…
+OK   AxShulkers-1.24.0.jar                    ce53478f169d…
+OK   packetevents-spigot-2.15.0.jar           dbb8c7220f8b…
+OK   commandtimer-java8.jar                   ceff1dc770f0…
+OK   nbtapi-2.16.2.jar                        5808e514107b…
+пропущен (опционально)   ProtectionStones-2.10.7.jar: modrinth: нет версии 2.10.7 для 1.21.11
+
+заменено jar-ов: 16
+   TAB.v6.0.2.-.Vanilla (1).jar -> TAB.v6.2.1.jar
+   CrazyCrates-5.0.0 (1).jar -> CrazyCrates-5.2.0.jar
+   multiverse-core-5.6.2 (1).jar -> multiverse-core-5.8.2.jar
+   FastAsyncWorldEdit-Paper-2.15.1.jar -> FastAsyncWorldEdit-Paper-2.16.3.jar
+   SkinsRestorer (3).jar -> SkinsRestorer.jar
+   ViaVersion-5.9.2-SNAPSHOT.jar -> ViaVersion-5.12.3.jar
+   ViaBackwards-5.9.2-SNAPSHOT.jar -> ViaBackwards-5.12.3.jar
+   PlaceholderAPI-2.12.2 (3).jar -> PlaceholderAPI-2.12.3.jar
+   UltraCosmetics-3.13.1-RELEASE.jar -> UltraCosmetics-3.16-RELEASE.jar
+   Craftorithm-1.10.26.jar -> Craftorithm-1.16.8.0.jar
+   ConsoleSpamFixReborn-1.12.0.jar -> ConsoleSpamFixReborn-2.1.0.jar
+   DecentHolograms-2.9.10 (1).jar -> DecentHolograms-2.10.2.jar
+   AxShulkers-1.23.0.jar -> AxShulkers-1.24.0.jar
+   packetevents-spigot-2.12.2.jar -> packetevents-spigot-2.15.0.jar
+   commandtimer-java8 (1).jar -> commandtimer-java8.jar
+   item-nbt-api-plugin-2.15.7 (1).jar -> nbtapi-2.16.2.jar
+код: 0 (опциональные плагины могут отсутствовать)
+
+===== 4/8 брендинг, гигиена, миры, ядро =====
+# EnderWorld: применённые правки
+
+- ренейм: 282 строк в 681 файлах, 9651 строк копирайт-шапок сохранено
+- server.properties: MOTD = анимированный по буквам градиент
+- телеметрия выключена: bStats, FancyAnalytics, faststats
+- Updater: авто-скачивание сторонних jar отключено
+- server.properties: RCON/query закрыты, логи без IP, difficulty=hard, max-players=100
+- Purpur API: билд 2568, md5 b8d5402ef8e38bf60cabc6eeddb3fa18
+- ЯДРО НЕ НАЙДЕНО: /home/runner/work/server-minecraft/server-minecraft/_dl/purpur-1.21.11-2568.jar — оставлено старое
+- миры: level-name=spawn, в bukkit.yml прописаны spawn/pvp/world_nether/world_the_end
+- Multiverse worlds.yml: difficulty=hard, генератор без внешнего VoidGenPlus (плагина нет в сборке)
+- TAB/config.yml: header/footer переведены на эндер-градиент
+- TAB/animations.yml: 6 анимаций градиента × 40 кадров
+- SunLight scoreboard: заголовок + строки на эндер-градиент
+- SunLight tab: заголовок списка игроков на градиент
+- SunLight animations: foot_1, foot_2, foot_3 — бегущий градиент
+- SunLight scoreboard/animations.yml: 'store' — домен заменён анимированным EnderWorld
+- ClearLag/messages.yml: отсчёт и очистка в эндер-палитре
+- SunLight greetings: вход/выход с эндер-градиентом
+- SunLight announcers: автоанонсы переведены на бренд/палитру
+
+
+===== 5/8 проверка конфигов =====
+битых YAML: 1
+   plugins/SunLight/modules/scoreboard/animations.yml | while parsing a block mapping
+Traceback (most recent call last):
+  File "<stdin>", line 15, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/server-minecraft/server-minecraft/work/evidence/yaml.txt'
+
+===== 6/8 запуск сервера (Purpur) + ping =====
+level-name=spawn
+max-players=100
+motd=&x&7&B&0&F&E&0E&x&8&F&2&E&E&An&x&A&3&4&D&F&4d&x&B&2&6&E&F&Ae&x&C&0&8&F&F&Dr&x&C&E&A&B&F&FW&x&D&D&C&3&F&Fo&x&D&C&B&F
+online-mode=false
+server-port=25565
+
+--- java ---
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)
+
+--- старт ---
+сервер поднялся за ~40с
+
+--- ping ---
+MOTD RAW : &x&7&B&0&F&E&0E&x&8&F&2&E&E&An&x&A&3&4&D&F&4d&x&B&2&6&E&F&Ae&x&C&0&8&F&F&Dr&x&C&E&A&B&F&FW&x&D&D&C&3&F&Fo&x&D&C&B&F&F&Cr&x&A&B&6&7&E&El&x&7&B&0&F&E&0d &8✦ &#C79FFF1.21.11 &8· &#E8D5FFЭндер-мир
+VERSION  : Paper 1.21.11 protocol 774
+PLAYERS  : 0 / 100
+SAMPLE   : []
+status -> /home/runner/work/server-minecraft/server-minecraft/build/evidence/status.json
+
+--- плагины ---
+1
+MyCommand 
+--- ошибки ---
+3
+[01:31:57 ERROR]: [EntrypointUtil] de/oliver/fancynpcs/loaders/FancyNpcsLoader has been compiled by a more recent version of the Java Runtime (class file version 69.0), this version of the Java Runtime only recognizes class file versions up to 65.0
+java.lang.UnsupportedClassVersionError: de/oliver/fancynpcs/loaders/FancyNpcsLoader has been compiled by a more recent version of the Java Runtime (class file version 69.0), this version of the Java Runtime only recognizes class file versions up to 65.0
+[01:32:05 ERROR]: [ModernPluginLoadingStrategy] Could not load 'plugins/.paper-remapped/ProtectionStones-2.10.6 (5).jar' in 'plugins/.paper-remapped'
+
+--- хвост консоли ---
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[?:?]
+[01:32:05 INFO]: [MyCommand] Loading server plugin MyCommand v5.7.4
+[01:32:05 INFO]: Server permissions file permissions.yml is empty, ignoring it
+[01:32:05 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[01:32:05 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[01:32:05 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[01:32:05 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[01:32:05 INFO]: Preparing level "spawn"
+[01:32:05 INFO]: [ca.spottedleaf.moonrise.common.util.MoonriseConstants] NUMA enable flag is not set; however there is NUMA interaction support for this OS.
+[01:32:05 INFO]: [ca.spottedleaf.moonrise.common.util.MoonriseConstants] Detected 1 NUMA nodes.
+[01:32:06 INFO]: Loading 0 persistent chunks for world 'minecraft:overworld'...
+[01:32:06 INFO]: Preparing spawn area: 100%
+[01:32:06 INFO]: Prepared spawn area in 1 ms
+[01:32:06 INFO]: Done preparing level "spawn" (0.232s)
+[01:32:06 INFO]: [MyCommand] Enabling MyCommand v5.7.4
+[01:32:06 INFO]: *-=-=-=-=-=-=-=-=-* MyCommand v.5.7.4*-=-=-=-=-=-=-=-=-=-*
+[01:32:06 INFO]: | Vault plugin not found. Using BukkitPermissions
+[01:32:06 INFO]: | No Economy support without Vault!
+[01:32:06 INFO]: | Command file(s) found : 1
+[01:32:06 INFO]: | Config : Ready.
+[01:32:06 INFO]: | ProtocolLib not found.
+[01:32:06 INFO]: | PlaceholderAPI: Not Found
+[01:32:06 INFO]: | Custom commands loaded : 3
+[01:32:06 INFO]: | You're running the latest version of MyCommand.
+[01:32:06 INFO]: |          by emmerrei a.k.a. ivanfromitaly.           
+[01:32:06 INFO]: *-=-=-=-=-=-=-=-=-=-*   Done!   *-=-=-=-=-=-=-=-=-=-=-*
+[01:32:06 INFO]: [spark] Starting background profiler...
+[01:32:07 INFO]: Running delayed init tasks
+[01:32:07 INFO]: Done (26.328s)! For help, type "help"
+[01:32:07 WARN]: *************************************************************************************
+[01:32:07 WARN]: You are running the latest build for your Minecraft version (1.21.11)
+[01:32:07 WARN]: However, you are 6 release(s) behind the latest stable release (26.3)!
+[01:32:07 WARN]: It is recommended that you update as soon as possible
+[01:32:07 WARN]: https://papermc.io/downloads/paper
+[01:32:07 WARN]: *************************************************************************************
+готово
+
+===== 7/8 превью клиента =====
+written /home/runner/work/server-minecraft/server-minecraft/build/evidence/screenshot.png (1280x800)
+
+===== 8/8 архив результата =====
+архив: /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip 360003495 байт
+7363c65031888623ec0954f48ee730866a27a2c03835d2058bdbd2b370586942  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip
+573M	/home/runner/work/server-minecraft/server-minecraft/work/server

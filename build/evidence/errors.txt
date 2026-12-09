@@ -1,0 +1,3 @@
+[01:31:57 ERROR]: [EntrypointUtil] de/oliver/fancynpcs/loaders/FancyNpcsLoader has been compiled by a more recent version of the Java Runtime (class file version 69.0), this version of the Java Runtime only recognizes class file versions up to 65.0
+java.lang.UnsupportedClassVersionError: de/oliver/fancynpcs/loaders/FancyNpcsLoader has been compiled by a more recent version of the Java Runtime (class file version 69.0), this version of the Java Runtime only recognizes class file versions up to 65.0
+[01:32:05 ERROR]: [ModernPluginLoadingStrategy] Could not load 'plugins/.paper-remapped/ProtectionStones-2.10.6 (5).jar' in 'plugins/.paper-remapped'
