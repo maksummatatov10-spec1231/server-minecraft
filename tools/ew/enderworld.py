@@ -437,7 +437,7 @@ def main():
     clean_multiverse_worlds(root, log)
     fix_airdrops(root, log)
     quiet_updaters(root, log)
-    silence_packetevents_check(root, log)
+    silence_update_checks(root, log)
     preinstall_libs(root, log)
     patch_tab(root, log)
     patch_scoreboard(root, log)
@@ -878,19 +878,35 @@ def write_handbook(root, report_path):
     open(report_path, "w", encoding="utf-8").write("\n".join(lines))
 
 
-def silence_packetevents_check(root, log):
-    """packetevents при старте спрашивает GitHub API и получает 403 —
-    в логе появляется стектрейс. Отключаем проверку обновлений."""
-    cfg_dir = os.path.join(root, "plugins", "packetevents")
-    os.makedirs(cfg_dir, exist_ok=True)
-    path = os.path.join(cfg_dir, "config.yml")
-    text = open(path, encoding="utf-8", errors="replace").read() if os.path.exists(path) else ""
+def silence_update_checks(root, log):
+    """Проверки обновлений плагинов ходят в GitHub API и получают 403
+    (лимит для IP раннера) — в лог падают стектрейсы. Выключаем."""
+    done = []
+    # packetevents читает settings.yml
+    pe_dir = os.path.join(root, "plugins", "packetevents")
+    os.makedirs(pe_dir, exist_ok=True)
+    pe = os.path.join(pe_dir, "settings.yml")
+    text = open(pe, encoding="utf-8", errors="replace").read() if os.path.exists(pe) else ""
     if "check-for-updates" in text:
         text = re.sub(r"^(\s*check-for-updates:).*$",
                       lambda m: m.group(1) + " false", text, flags=re.M)
-        open(path, "w", encoding="utf-8").write(text)
-        log.append("packetevents: проверка обновлений выключена (был 403 от GitHub API)")
+    else:
+        text = (text.rstrip("\n") + "\n" if text else "") + \
+            "# EnderWorld: без сетевых проверок обновлений\ncheck-for-updates: false\n"
+    open(pe, "w", encoding="utf-8").write(text)
+    done.append("packetevents")
 
+    for name, fname in (("ViaVersion", "config.yml"), ("ViaBackwards", "config.yml")):
+        path = os.path.join(root, "plugins", name, fname)
+        if not os.path.exists(path):
+            continue
+        t = open(path, encoding="utf-8", errors="replace").read()
+        if "check-for-updates" in t:
+            t = re.sub(r"^check-for-updates:.*$", "check-for-updates: false", t, flags=re.M)
+            open(path, "w", encoding="utf-8").write(t)
+            done.append(name)
+    if done:
+        log.append("проверки обновлений выключены: " + ", ".join(done))
 
 if __name__ == "__main__":
     sys.exit(main())
