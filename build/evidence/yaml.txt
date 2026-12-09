@@ -1,1 +1,1 @@
-plugins/SunLight/modules/scoreboard/animations.yml	while parsing a block mapping
+ok

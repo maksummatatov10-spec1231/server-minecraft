@@ -65,20 +65,20 @@ ARM-TnT  AdvancedPortals  AutoMine  AxShulkers  BeastLib  BeastWithdraw  BetterT
 ## Ошибки при загрузке
 
 ```
-[01:38:18 ERROR]: [Multiverse-Core] Failed to autoload world 'world': Failure{reason=WORLD_FOLDER_INVALID}: World 'world' folder contents does not seem to be a valid world! Make sure it contains the correct world structure of data and region folders.
-[01:38:18 ERROR]: [Multiverse-Core] Failed to autoload world 'world_nether': Failure{reason=WORLD_FOLDER_INVALID}: World 'world_nether' folder contents does not seem to be a valid world! Make sure it contains the correct world structure of data and region folders.
-[01:38:18 ERROR]: [Multiverse-Core] Failed to autoload world 'world_the_end': Failure{reason=WORLD_FOLDER_INVALID}: World 'world_the_end' folder contents does not seem to be a valid world! Make sure it contains the correct world structure of data and region folders.
-[01:38:30 ERROR]: [org.bukkit.configuration.serialization.ConfigurationSerialization] Could not call method 'public static org.bukkit.Location org.bukkit.Location.deserialize(java.util.Map)' of class org.bukkit.Location for deserialization
-[01:38:30 ERROR]: [org.bukkit.configuration.serialization.ConfigurationSerialization] Could not call method 'public static org.bukkit.Location org.bukkit.Location.deserialize(java.util.Map)' of class org.bukkit.Location for deserialization
-[01:38:30 ERROR]: [org.bukkit.configuration.serialization.ConfigurationSerialization] Could not call method 'public static org.bukkit.Location org.bukkit.Location.deserialize(java.util.Map)' of class org.bukkit.Location for deserialization
-[01:38:30 ERROR]: [LunaAirDrop] Ошибка мира в аирдропе altar статическая локация не загружена!
-[01:38:30 ERROR]: [LunaAirDrop] Ошибка мира в аирдропе bigtower статическая локация не загружена!
-[01:38:30 ERROR]: [LunaAirDrop] Ошибка мира в аирдропе mush статическая локация не загружена!
+[01:41:48 ERROR]: [Multiverse-Core] Failed to autoload world 'world': Failure{reason=WORLD_FOLDER_INVALID}: World 'world' folder contents does not seem to be a valid world! Make sure it contains the correct world structure of data and region folders.
+[01:41:48 ERROR]: [Multiverse-Core] Failed to autoload world 'world_nether': Failure{reason=WORLD_FOLDER_INVALID}: World 'world_nether' folder contents does not seem to be a valid world! Make sure it contains the correct world structure of data and region folders.
+[01:41:48 ERROR]: [Multiverse-Core] Failed to autoload world 'world_the_end': Failure{reason=WORLD_FOLDER_INVALID}: World 'world_the_end' folder contents does not seem to be a valid world! Make sure it contains the correct world structure of data and region folders.
+[01:41:59 ERROR]: [org.bukkit.configuration.serialization.ConfigurationSerialization] Could not call method 'public static org.bukkit.Location org.bukkit.Location.deserialize(java.util.Map)' of class org.bukkit.Location for deserialization
+[01:41:59 ERROR]: [org.bukkit.configuration.serialization.ConfigurationSerialization] Could not call method 'public static org.bukkit.Location org.bukkit.Location.deserialize(java.util.Map)' of class org.bukkit.Location for deserialization
+[01:41:59 ERROR]: [org.bukkit.configuration.serialization.ConfigurationSerialization] Could not call method 'public static org.bukkit.Location org.bukkit.Location.deserialize(java.util.Map)' of class org.bukkit.Location for deserialization
+[01:41:59 ERROR]: [LunaAirDrop] Ошибка мира в аирдропе altar статическая локация не загружена!
+[01:41:59 ERROR]: [LunaAirDrop] Ошибка мира в аирдропе bigtower статическая локация не загружена!
+[01:41:59 ERROR]: [LunaAirDrop] Ошибка мира в аирдропе mush статическая локация не загружена!
 ```
 
 ## Архив
 
-`4d75fdb0eaf4ed754136579adf3b953d5e37e352a0c3fb1f5c9f6d2e355c0fc3  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
+`48a7fc2af2ff3bf16fcb13b263710d9d8e47e9a44ae017b00fb8a1649bdff8b6  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
 
 
 ## Скриншот

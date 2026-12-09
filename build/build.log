@@ -8,7 +8,7 @@
 
 ===== 2/8 ядро Purpur 1.21.11 =====
 последний билд Purpur: 2568
--rw-r--r-- 1 runner runner 57705084 Dec  9 01:37 /home/runner/work/server-minecraft/server-minecraft/build/_dl/purpur-1.21.11-2568.jar
+-rw-r--r-- 1 runner runner 57705084 Dec  9 01:40 /home/runner/work/server-minecraft/server-minecraft/build/_dl/purpur-1.21.11-2568.jar
 b8d5402ef8e38bf60cabc6eeddb3fa18  /home/runner/work/server-minecraft/server-minecraft/build/_dl/purpur-1.21.11-2568.jar
 ядро md5: b8d5402ef8e38bf60cabc6eeddb3fa18 == эталон b8d5402ef8e38bf60cabc6eeddb3fa18
 
@@ -74,8 +74,7 @@ OK   nbtapi-2.16.2.jar                        5808e514107b…
 
 
 ===== 5/8 проверка конфигов =====
-YAML проверено: 527, битых: 1
-  plugins/SunLight/modules/scoreboard/animations.yml | while parsing a block mapping
+YAML проверено: 527, битых: 0
 
 ===== 6/8 запуск сервера (Purpur) + ping =====
 level-name=spawn
@@ -90,7 +89,7 @@ OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
 OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)
 
 --- старт ---
-сервер поднялся за ~72с
+сервер поднялся за ~68с
 
 --- ping ---
 MOTD RAW : &x&7&B&0&F&E&0E&x&8&F&2&E&E&An&x&A&3&4&D&F&4d&x&B&2&6&E&F&Ae&x&C&0&8&F&F&Dr&x&C&E&A&B&F&FW&x&D&D&C&3&F&Fo&x&D&C&B&F&F&Cr&x&A&B&6&7&E&El&x&7&B&0&F&E&0d &8✦ &#C79FFF1.21.11 &8· &#E8D5FFЭндер-мир
@@ -108,58 +107,58 @@ Lib SkinsRestorer StPvpRoom SunLight TAB TimeIsMoney TreexBuyer TreexClans Ultra
 rds nightcore packetevents 
 --- ошибки ---
 9
-[01:38:18 ERROR]: [Multiverse-Core] Failed to autoload world 'world': Failure{reason=WORLD_FOLDER_INVALID}: World 'world' folder contents does not seem to be a valid world! Make sure it contains the correct world structure of data and region folders.
-[01:38:18 ERROR]: [Multiverse-Core] Failed to autoload world 'world_nether': Failure{reason=WORLD_FOLDER_INVALID}: World 'world_nether' folder contents does not seem to be a valid world! Make sure it contains the correct world structure of data and region folders.
-[01:38:18 ERROR]: [Multiverse-Core] Failed to autoload world 'world_the_end': Failure{reason=WORLD_FOLDER_INVALID}: World 'world_the_end' folder contents does not seem to be a valid world! Make sure it contains the correct world structure of data and region folders.
-[01:38:30 ERROR]: [org.bukkit.configuration.serialization.ConfigurationSerialization] Could not call method 'public static org.bukkit.Location org.bukkit.Location.deserialize(java.util.Map)' of class org.bukkit.Location for deserialization
-[01:38:30 ERROR]: [org.bukkit.configuration.serialization.ConfigurationSerialization] Could not call method 'public static org.bukkit.Location org.bukkit.Location.deserialize(java.util.Map)' of class org.bukkit.Location for deserialization
-[01:38:30 ERROR]: [org.bukkit.configuration.serialization.ConfigurationSerialization] Could not call method 'public static org.bukkit.Location org.bukkit.Location.deserialize(java.util.Map)' of class org.bukkit.Location for deserialization
-[01:38:30 ERROR]: [LunaAirDrop] Ошибка мира в аирдропе altar статическая локация не загружена!
-[01:38:30 ERROR]: [LunaAirDrop] Ошибка мира в аирдропе bigtower статическая локация не загружена!
-[01:38:30 ERROR]: [LunaAirDrop] Ошибка мира в аирдропе mush статическая локация не загружена!
+[01:41:48 ERROR]: [Multiverse-Core] Failed to autoload world 'world': Failure{reason=WORLD_FOLDER_INVALID}: World 'world' folder contents does not seem to be a valid world! Make sure it contains the correct world structure of data and region folders.
+[01:41:48 ERROR]: [Multiverse-Core] Failed to autoload world 'world_nether': Failure{reason=WORLD_FOLDER_INVALID}: World 'world_nether' folder contents does not seem to be a valid world! Make sure it contains the correct world structure of data and region folders.
+[01:41:48 ERROR]: [Multiverse-Core] Failed to autoload world 'world_the_end': Failure{reason=WORLD_FOLDER_INVALID}: World 'world_the_end' folder contents does not seem to be a valid world! Make sure it contains the correct world structure of data and region folders.
+[01:41:59 ERROR]: [org.bukkit.configuration.serialization.ConfigurationSerialization] Could not call method 'public static org.bukkit.Location org.bukkit.Location.deserialize(java.util.Map)' of class org.bukkit.Location for deserialization
+[01:41:59 ERROR]: [org.bukkit.configuration.serialization.ConfigurationSerialization] Could not call method 'public static org.bukkit.Location org.bukkit.Location.deserialize(java.util.Map)' of class org.bukkit.Location for deserialization
+[01:41:59 ERROR]: [org.bukkit.configuration.serialization.ConfigurationSerialization] Could not call method 'public static org.bukkit.Location org.bukkit.Location.deserialize(java.util.Map)' of class org.bukkit.Location for deserialization
+[01:41:59 ERROR]: [LunaAirDrop] Ошибка мира в аирдропе altar статическая локация не загружена!
+[01:41:59 ERROR]: [LunaAirDrop] Ошибка мира в аирдропе bigtower статическая локация не загружена!
+[01:41:59 ERROR]: [LunaAirDrop] Ошибка мира в аирдропе mush статическая локация не загружена!
 
 --- хвост консоли ---
-[01:38:35 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftAsyncTask.run(CraftAsyncTask.java:57)
-[01:38:35 WARN]: 	at com.destroystokyo.paper.ServerSchedulerReportingWrapper.run(ServerSchedulerReportingWrapper.java:22)
-[01:38:35 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
-[01:38:35 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
-[01:38:35 WARN]: 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[01:38:36 INFO]: [GreatCombat] (GreatCombat) INFO Вы используете устаревшую версию плагина
-[01:38:36 INFO]: [GreatCombat] (GreatCombat) INFO Скачайте новую версию здесь - https://spigotmc.ru/resources/greatcombat.3495/
-[01:38:36 INFO]: [GreatCombat] (GreatCombat) INFO Или используйте /combat update
-[01:38:36 WARN]: java.lang.NullPointerException: Cannot invoke "org.bukkit.World.getEnvironment()" because "this.world" is null
-[01:38:36 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.locationGenerator.CGenerator.getLocation(CGenerator.java:31)
-[01:38:36 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.CAirDrop$4.run(CAirDrop.java:1007)
-[01:38:36 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)
-[01:38:36 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftAsyncTask.run(CraftAsyncTask.java:57)
-[01:38:36 WARN]: 	at com.destroystokyo.paper.ServerSchedulerReportingWrapper.run(ServerSchedulerReportingWrapper.java:22)
-[01:38:36 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
-[01:38:36 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
-[01:38:36 WARN]: 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[01:38:36 WARN]: java.lang.NullPointerException: Cannot invoke "org.bukkit.World.getEnvironment()" because "this.world" is null
-[01:38:36 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.locationGenerator.CGenerator.getLocation(CGenerator.java:31)
-[01:38:36 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.CAirDrop$4.run(CAirDrop.java:1007)
-[01:38:36 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)
-[01:38:36 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftAsyncTask.run(CraftAsyncTask.java:57)
-[01:38:36 WARN]: 	at com.destroystokyo.paper.ServerSchedulerReportingWrapper.run(ServerSchedulerReportingWrapper.java:22)
-[01:38:36 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
-[01:38:36 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
-[01:38:36 WARN]: 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[01:38:36 WARN]: java.lang.NullPointerException: Cannot invoke "org.bukkit.World.getEnvironment()" because "this.world" is null
-[01:38:36 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.locationGenerator.CGenerator.getLocation(CGenerator.java:31)
-[01:38:36 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.CAirDrop$4.run(CAirDrop.java:1007)
-[01:38:36 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)
-[01:38:36 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftAsyncTask.run(CraftAsyncTask.java:57)
-[01:38:36 WARN]: 	at com.destroystokyo.paper.ServerSchedulerReportingWrapper.run(ServerSchedulerReportingWrapper.java:22)
-[01:38:36 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
-[01:38:36 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
-[01:38:36 WARN]: 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[01:42:03 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftAsyncTask.run(CraftAsyncTask.java:57)
+[01:42:03 WARN]: 	at com.destroystokyo.paper.ServerSchedulerReportingWrapper.run(ServerSchedulerReportingWrapper.java:22)
+[01:42:03 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[01:42:03 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[01:42:03 WARN]: 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[01:42:04 INFO]: [GreatCombat] (GreatCombat) INFO Вы используете устаревшую версию плагина
+[01:42:04 INFO]: [GreatCombat] (GreatCombat) INFO Скачайте новую версию здесь - https://spigotmc.ru/resources/greatcombat.3495/
+[01:42:04 INFO]: [GreatCombat] (GreatCombat) INFO Или используйте /combat update
+[01:42:04 WARN]: java.lang.NullPointerException: Cannot invoke "org.bukkit.World.getEnvironment()" because "this.world" is null
+[01:42:04 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.locationGenerator.CGenerator.getLocation(CGenerator.java:31)
+[01:42:04 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.CAirDrop$4.run(CAirDrop.java:1007)
+[01:42:04 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)
+[01:42:04 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftAsyncTask.run(CraftAsyncTask.java:57)
+[01:42:04 WARN]: 	at com.destroystokyo.paper.ServerSchedulerReportingWrapper.run(ServerSchedulerReportingWrapper.java:22)
+[01:42:04 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[01:42:04 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[01:42:04 WARN]: 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[01:42:04 WARN]: java.lang.NullPointerException: Cannot invoke "org.bukkit.World.getEnvironment()" because "this.world" is null
+[01:42:04 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.locationGenerator.CGenerator.getLocation(CGenerator.java:31)
+[01:42:04 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.CAirDrop$4.run(CAirDrop.java:1007)
+[01:42:04 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)
+[01:42:04 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftAsyncTask.run(CraftAsyncTask.java:57)
+[01:42:04 WARN]: 	at com.destroystokyo.paper.ServerSchedulerReportingWrapper.run(ServerSchedulerReportingWrapper.java:22)
+[01:42:04 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[01:42:04 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[01:42:04 WARN]: 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[01:42:04 WARN]: java.lang.NullPointerException: Cannot invoke "org.bukkit.World.getEnvironment()" because "this.world" is null
+[01:42:04 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.locationGenerator.CGenerator.getLocation(CGenerator.java:31)
+[01:42:04 WARN]: 	at LunaAirDrop-1.0.2 (1).jar//org.by1337.bairdrop.CAirDrop$4.run(CAirDrop.java:1007)
+[01:42:04 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)
+[01:42:04 WARN]: 	at org.bukkit.craftbukkit.scheduler.CraftAsyncTask.run(CraftAsyncTask.java:57)
+[01:42:04 WARN]: 	at com.destroystokyo.paper.ServerSchedulerReportingWrapper.run(ServerSchedulerReportingWrapper.java:22)
+[01:42:04 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[01:42:04 WARN]: 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[01:42:04 WARN]: 	at java.base/java.lang.Thread.run(Thread.java:1474)
 готово
 
 ===== 7/8 превью клиента =====
 written /home/runner/work/server-minecraft/server-minecraft/build/evidence/screenshot.png (1280x800)
 
 ===== 8/8 архив результата =====
-архив: /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip · 418211060 байт · файлов 1552
-4d75fdb0eaf4ed754136579adf3b953d5e37e352a0c3fb1f5c9f6d2e355c0fc3  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip
+архив: /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip · 418210823 байт · файлов 1552
+48a7fc2af2ff3bf16fcb13b263710d9d8e47e9a44ae017b00fb8a1649bdff8b6  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip
 749M	/home/runner/work/server-minecraft/server-minecraft/work/server
