@@ -1,38 +1,38 @@
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.ConditionEditorMenu
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.listeners.EditorListener
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.ParticleEditorMenu
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.PatternSelectMenu
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.AnimationCreatorMenu
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.ColorPaletteMenu
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.TemplateImportMenu
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.PlateSkinCreationMenu
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: org.jetby.treexBuyer.functions.InventoryPrice
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: libs.com.ryderbelserion.fusion.paper.builders.gui.types.GuiListener
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: com.badbones69.crazycrates.paper.listeners.crates.types.CosmicCrateListener
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: com.badbones69.crazycrates.paper.listeners.crates.types.CosmicCrateListener
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: su.nightexpress.excellentenchants.manager.listener.EnchantListener
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: nl.nieuwjaar.itemcooldown.listener.EquipListener
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: nl.nieuwjaar.itemcooldown.listener.ContainerListener
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.SkinCreationMenu
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.SkinConfigMenu
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: listener.AuctionListener
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: su.nightexpress.excellentenchants.manager.listener.AnvilListener
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: su.nightexpress.sunlight.module.extras.listener.ExtrasGenericListener
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
-[02:12:49 INFO]: [ajLeaderboards] You are up to date! (2.11.0)
-[02:12:49 INFO]: [0m[37m[Craftorithm] Migrated 1 custom fuel(s) to the new 'fuels' list format
-[02:12:49 INFO]: [0m[37m[Craftorithm] Loaded 0 trigger(s) in 0ms
-[02:12:49 INFO]: [0m[37m[Craftorithm] Loaded menu: example_recipe_list
-[02:12:49 INFO]: [0m[37m[Craftorithm] Loaded 1 menu(s) in 4ms
-[02:12:49 INFO]: [0m[37m[Craftorithm] Parsed 22 recipes in 5ms
-[02:12:49 INFO]: [0m[37m[Craftorithm] Registered 22 recipes in 11ms
-[02:12:49 INFO]: New GrimAC version found! Version 2.3.75-b8fbfd7 is available to be downloaded here: https://modrinth.com/plugin/grimac
-[02:12:49 INFO]: [Craftorithm] Plugin reload!
-[02:12:50 INFO]: [GreatCombat] (GreatCombat) INFO Вы используете устаревшую версию плагина
-[02:12:50 INFO]: [GreatCombat] (GreatCombat) INFO Скачайте новую версию здесь - https://spigotmc.ru/resources/greatcombat.3495/
-[02:12:50 INFO]: [GreatCombat] (GreatCombat) INFO Или используйте /combat update
-[02:11:58 INFO]: [bootstrap] Loading Purpur 1.21.11-2568-HEAD@f57bd86 (2026-04-04T22:25:54Z) for Minecraft 1.21.11
-[02:12:15 INFO]: This server is running Purpur version 1.21.11-2568-HEAD@f57bd86 (2026-04-04T22:25:54Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
-[02:12:49 INFO]: Done (52.209s)! For help, type "help"
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.ParticleEditorMenu
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.PatternSelectMenu
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.AnimationCreatorMenu
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.ColorPaletteMenu
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.TemplateImportMenu
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.PlateSkinCreationMenu
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: org.jetby.treexBuyer.functions.InventoryPrice
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: libs.com.ryderbelserion.fusion.paper.builders.gui.types.GuiListener
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: com.badbones69.crazycrates.paper.listeners.crates.types.CosmicCrateListener
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: com.badbones69.crazycrates.paper.listeners.crates.types.CosmicCrateListener
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: me.mraxetv.beastwithdraw.listener.CancelCraftingListener
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: me.mraxetv.beastwithdraw.listener.CancelCraftingListener
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: me.mraxetv.beastwithdraw.listener.CancelCraftingListener
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: su.nightexpress.excellentenchants.manager.listener.EnchantListener
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: nl.nieuwjaar.itemcooldown.listener.EquipListener
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: nl.nieuwjaar.itemcooldown.listener.ContainerListener
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.SkinCreationMenu
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.SkinConfigMenu
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: listener.AuctionListener
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: su.nightexpress.excellentenchants.manager.listener.AnvilListener
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: su.nightexpress.sunlight.module.extras.listener.ExtrasGenericListener
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
+[02:15:42 INFO]: [0m[37m[Craftorithm] Migrated 1 custom fuel(s) to the new 'fuels' list format
+[02:15:42 INFO]: [0m[37m[Craftorithm] Loaded 0 trigger(s) in 0ms
+[02:15:42 INFO]: [0m[37m[Craftorithm] Loaded menu: example_recipe_list
+[02:15:42 INFO]: [0m[37m[Craftorithm] Loaded 1 menu(s) in 3ms
+[02:15:42 INFO]: [0m[37m[Craftorithm] Parsed 22 recipes in 4ms
+[02:15:42 INFO]: [0m[37m[Craftorithm] Registered 22 recipes in 12ms
+[02:15:42 INFO]: [Craftorithm] Plugin reload!
+[02:15:42 INFO]: New GrimAC version found! Version 2.3.75-b8fbfd7 is available to be downloaded here: https://modrinth.com/plugin/grimac
+[02:15:43 INFO]: [GreatCombat] (GreatCombat) INFO Вы используете устаревшую версию плагина
+[02:15:43 INFO]: [GreatCombat] (GreatCombat) INFO Скачайте новую версию здесь - https://spigotmc.ru/resources/greatcombat.3495/
+[02:15:43 INFO]: [GreatCombat] (GreatCombat) INFO Или используйте /combat update
+[02:14:47 INFO]: [bootstrap] Loading Purpur 1.21.11-2568-HEAD@f57bd86 (2026-04-04T22:25:54Z) for Minecraft 1.21.11
+[02:15:05 INFO]: This server is running Purpur version 1.21.11-2568-HEAD@f57bd86 (2026-04-04T22:25:54Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
+[02:15:42 INFO]: Done (56.201s)! For help, type "help"

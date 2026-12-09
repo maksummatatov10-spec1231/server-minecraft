@@ -2,7 +2,7 @@
 
 ## Сервер поднялся
 
-- Done (52.209s)
+- Done (56.201s)
 - ядро: `Purpur 1.21.11-2568-HEAD@f57bd86 (2026-04-04T22:25:54Z) for Minecraft 1.21.11`
 - `Starting minecraft server version 1.21.11`
 - версия по ping: **Purpur 1.21.11**, protocol `774`
@@ -56,6 +56,7 @@ ARM-TnT  AdvancedPortals  AutoMine  AxShulkers  BeastLib  BeastWithdraw  BetterT
 - Multiverse worlds.yml: убраны записи без папок (world, world_nether, world_the_end) — они создаются заново
 - LunaAirDrop: static-location переведена на spawn (3 дропов)
 - FastAsyncWorldEdit: проверка обновлений выключена
+- локальные библиотеки для BeastLib: net.kyori:adventure-api:4.17.0, net.kyori:adventure-key:4.17.0, net.kyori:adventure-text-minimessage:4.17.0, net.kyori:examination-api:1.3.0, net.kyori:examination-string:1.3.0
 - TAB/config.yml: header/footer переведены на эндер-градиент
 - TAB/animations.yml: 6 анимаций градиента × 40 кадров
 - SunLight scoreboard: заголовок + строки на эндер-градиент
@@ -70,15 +71,12 @@ ARM-TnT  AdvancedPortals  AutoMine  AxShulkers  BeastLib  BeastWithdraw  BetterT
 ## Ошибки при загрузке
 
 ```
-[02:12:42 ERROR]: Error occurred while enabling BeastLib v1.6.22 (Is it up to date?)
-[02:12:42 ERROR]: Error occurred while disabling BeastLib v1.6.22
-[02:12:48 ERROR]: Error occurred while enabling BeastWithdraw v2.5.7 (Is it up to date?)
-Caused by: java.lang.ClassNotFoundException: me.mraxetv.beastlib.commands.builder.ShortCommand
+Caused by: java.io.IOException: Server returned HTTP response code: 403 for URL: https://api.github.com/repos/retrooper/packetevents/releases/latest
 ```
 
 ## Архив
 
-`8a3045ec3385964613ebac5c4a86e47c3c54a58f07a3c19975f5ba1b0cc0b788  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
+`f8b6fd2ffe74b78dbb3982dcdcda1eaf8fcfeb883af18ee3abb9f07770964354  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
 
 
 ## Скриншот

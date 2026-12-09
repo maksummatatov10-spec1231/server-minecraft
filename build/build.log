@@ -8,7 +8,7 @@
 
 ===== 2/8 ядро Purpur 1.21.11 =====
 последний билд Purpur: 2568
--rw-r--r-- 1 runner runner 57705084 Dec  9 02:09 /home/runner/work/server-minecraft/server-minecraft/build/_dl/purpur-1.21.11-2568.jar
+-rw-r--r-- 1 runner runner 57705084 Dec  9 02:14 /home/runner/work/server-minecraft/server-minecraft/build/_dl/purpur-1.21.11-2568.jar
 b8d5402ef8e38bf60cabc6eeddb3fa18  /home/runner/work/server-minecraft/server-minecraft/build/_dl/purpur-1.21.11-2568.jar
 ядро md5: b8d5402ef8e38bf60cabc6eeddb3fa18 == эталон b8d5402ef8e38bf60cabc6eeddb3fa18
 
@@ -51,72 +51,17 @@ OK   nbtapi-2.16.2.jar                        5808e514107b…
 код: 0 (опциональные плагины могут отсутствовать)
 
 ===== 3b/8 библиотеки, которые плагины Beast* тянут из сети =====
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-не удалось скачать adventure-api:4.17.0
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-не удалось скачать adventure-text-minimessage:4.17.0
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-не удалось скачать adventure-key:4.17.0
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-не удалось скачать examination-api:1.3.0
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-curl: (22) The requested URL returned error: 429
-не удалось скачать examination-string:1.3.0
-total 0
+ok adventure-api 4.17.0 <- https://maven-central.storage-download.googleapis.com/maven2/net/kyori/adventure-api/4.17.0/adventure-api-4.17.0.jar
+ok adventure-text-minimessage 4.17.0 <- https://maven-central.storage-download.googleapis.com/maven2/net/kyori/adventure-text-minimessage/4.17.0/adventure-text-minimessage-4.17.0.jar
+ok adventure-key 4.17.0 <- https://maven-central.storage-download.googleapis.com/maven2/net/kyori/adventure-key/4.17.0/adventure-key-4.17.0.jar
+ok examination-api 1.3.0 <- https://maven-central.storage-download.googleapis.com/maven2/net/kyori/examination-api/1.3.0/examination-api-1.3.0.jar
+ok examination-string 1.3.0 <- https://maven-central.storage-download.googleapis.com/maven2/net/kyori/examination-string/1.3.0/examination-string-1.3.0.jar
+total 600
+-rw-r--r-- 1 runner runner 396512 Dec  9 02:14 adventure-api-4.17.0.jar
+-rw-r--r-- 1 runner runner  11158 Dec  9 02:14 adventure-key-4.17.0.jar
+-rw-r--r-- 1 runner runner 160889 Dec  9 02:14 adventure-text-minimessage-4.17.0.jar
+-rw-r--r-- 1 runner runner  23446 Dec  9 02:14 examination-api-1.3.0.jar
+-rw-r--r-- 1 runner runner  13135 Dec  9 02:14 examination-string-1.3.0.jar
 
 ===== 4/8 брендинг, гигиена, миры, замена ядра =====
 # EnderWorld: применённые правки
@@ -133,6 +78,7 @@ total 0
 - Multiverse worlds.yml: убраны записи без папок (world, world_nether, world_the_end) — они создаются заново
 - LunaAirDrop: static-location переведена на spawn (3 дропов)
 - FastAsyncWorldEdit: проверка обновлений выключена
+- локальные библиотеки для BeastLib: net.kyori:adventure-api:4.17.0, net.kyori:adventure-key:4.17.0, net.kyori:adventure-text-minimessage:4.17.0, net.kyori:examination-api:1.3.0, net.kyori:examination-string:1.3.0
 - TAB/config.yml: header/footer переведены на эндер-градиент
 - TAB/animations.yml: 6 анимаций градиента × 40 кадров
 - SunLight scoreboard: заголовок + строки на эндер-градиент
@@ -160,7 +106,7 @@ OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
 OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)
 
 --- старт ---
-сервер поднялся за ~64с
+сервер поднялся за ~68с
 
 --- ping ---
 MOTD RAW : &x&7&B&0&F&E&0E&x&8&F&2&E&E&An&x&A&3&4&D&F&4d&x&B&2&6&E&F&Ae&x&C&0&8&F&F&Dr&x&C&E&A&B&F&FW&x&D&D&C&3&F&Fo&x&D&C&B&F&F&Cr&x&A&B&6&7&E&El&x&7&B&0&F&E&0d &8✦ &#C79FFF1.21.11 &8· &#E8D5FFЭндер-мир
@@ -177,54 +123,51 @@ ItemEditor LWRespawn Libb LuckPerms LunaAirDrop Multiverse-Core MyCommand NBTAPI
 Lib SkinsRestorer StPvpRoom SunLight TAB TimeIsMoney TreexBuyer TreexClans UltraCosmetics Vault ViaBackwards ViaVersion VioTrap WorldGuard ajLeaderboa
 rds nightcore packetevents 
 --- ошибки ---
-4
-[02:12:42 ERROR]: Error occurred while enabling BeastLib v1.6.22 (Is it up to date?)
-[02:12:42 ERROR]: Error occurred while disabling BeastLib v1.6.22
-[02:12:48 ERROR]: Error occurred while enabling BeastWithdraw v2.5.7 (Is it up to date?)
-Caused by: java.lang.ClassNotFoundException: me.mraxetv.beastlib.commands.builder.ShortCommand
+1
+Caused by: java.io.IOException: Server returned HTTP response code: 403 for URL: https://api.github.com/repos/retrooper/packetevents/releases/latest
 
 --- хвост консоли ---
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.ConditionEditorMenu
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.listeners.EditorListener
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.ParticleEditorMenu
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.PatternSelectMenu
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.AnimationCreatorMenu
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.ColorPaletteMenu
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.TemplateImportMenu
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.PlateSkinCreationMenu
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: org.jetby.treexBuyer.functions.InventoryPrice
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: libs.com.ryderbelserion.fusion.paper.builders.gui.types.GuiListener
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: com.badbones69.crazycrates.paper.listeners.crates.types.CosmicCrateListener
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: com.badbones69.crazycrates.paper.listeners.crates.types.CosmicCrateListener
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: su.nightexpress.excellentenchants.manager.listener.EnchantListener
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: nl.nieuwjaar.itemcooldown.listener.EquipListener
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: nl.nieuwjaar.itemcooldown.listener.ContainerListener
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.SkinCreationMenu
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.SkinConfigMenu
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: listener.AuctionListener
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: su.nightexpress.excellentenchants.manager.listener.AnvilListener
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: su.nightexpress.sunlight.module.extras.listener.ExtrasGenericListener
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
-[02:12:49 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
-[02:12:49 INFO]: [ajLeaderboards] You are up to date! (2.11.0)
-[02:12:49 INFO]: [0m[37m[Craftorithm] Migrated 1 custom fuel(s) to the new 'fuels' list format
-[02:12:49 INFO]: [0m[37m[Craftorithm] Loaded 0 trigger(s) in 0ms
-[02:12:49 INFO]: [0m[37m[Craftorithm] Loaded menu: example_recipe_list
-[02:12:49 INFO]: [0m[37m[Craftorithm] Loaded 1 menu(s) in 4ms
-[02:12:49 INFO]: [0m[37m[Craftorithm] Parsed 22 recipes in 5ms
-[02:12:49 INFO]: [0m[37m[Craftorithm] Registered 22 recipes in 11ms
-[02:12:49 INFO]: New GrimAC version found! Version 2.3.75-b8fbfd7 is available to be downloaded here: https://modrinth.com/plugin/grimac
-[02:12:49 INFO]: [Craftorithm] Plugin reload!
-[02:12:50 INFO]: [GreatCombat] (GreatCombat) INFO Вы используете устаревшую версию плагина
-[02:12:50 INFO]: [GreatCombat] (GreatCombat) INFO Скачайте новую версию здесь - https://spigotmc.ru/resources/greatcombat.3495/
-[02:12:50 INFO]: [GreatCombat] (GreatCombat) INFO Или используйте /combat update
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.ParticleEditorMenu
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.PatternSelectMenu
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.AnimationCreatorMenu
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.ColorPaletteMenu
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.TemplateImportMenu
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.PlateSkinCreationMenu
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: org.jetby.treexBuyer.functions.InventoryPrice
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: libs.com.ryderbelserion.fusion.paper.builders.gui.types.GuiListener
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: com.badbones69.crazycrates.paper.listeners.crates.types.CosmicCrateListener
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: com.badbones69.crazycrates.paper.listeners.crates.types.CosmicCrateListener
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: me.mraxetv.beastwithdraw.listener.CancelCraftingListener
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: me.mraxetv.beastwithdraw.listener.CancelCraftingListener
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: me.mraxetv.beastwithdraw.listener.CancelCraftingListener
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: su.nightexpress.excellentenchants.manager.listener.EnchantListener
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: nl.nieuwjaar.itemcooldown.listener.EquipListener
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: nl.nieuwjaar.itemcooldown.listener.ContainerListener
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.SkinCreationMenu
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.SkinConfigMenu
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: listener.AuctionListener
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: su.nightexpress.excellentenchants.manager.listener.AnvilListener
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: su.nightexpress.sunlight.module.extras.listener.ExtrasGenericListener
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
+[02:15:42 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
+[02:15:42 INFO]: [0m[37m[Craftorithm] Migrated 1 custom fuel(s) to the new 'fuels' list format
+[02:15:42 INFO]: [0m[37m[Craftorithm] Loaded 0 trigger(s) in 0ms
+[02:15:42 INFO]: [0m[37m[Craftorithm] Loaded menu: example_recipe_list
+[02:15:42 INFO]: [0m[37m[Craftorithm] Loaded 1 menu(s) in 3ms
+[02:15:42 INFO]: [0m[37m[Craftorithm] Parsed 22 recipes in 4ms
+[02:15:42 INFO]: [0m[37m[Craftorithm] Registered 22 recipes in 12ms
+[02:15:42 INFO]: [Craftorithm] Plugin reload!
+[02:15:42 INFO]: New GrimAC version found! Version 2.3.75-b8fbfd7 is available to be downloaded here: https://modrinth.com/plugin/grimac
+[02:15:43 INFO]: [GreatCombat] (GreatCombat) INFO Вы используете устаревшую версию плагина
+[02:15:43 INFO]: [GreatCombat] (GreatCombat) INFO Скачайте новую версию здесь - https://spigotmc.ru/resources/greatcombat.3495/
+[02:15:43 INFO]: [GreatCombat] (GreatCombat) INFO Или используйте /combat update
 готово
 
 ===== 7/8 превью клиента =====
 written /home/runner/work/server-minecraft/server-minecraft/build/evidence/screenshot.png (1280x800)
 
 ===== 8/8 архив результата =====
-архив: /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip · 393574435 байт · файлов 1212
-8a3045ec3385964613ebac5c4a86e47c3c54a58f07a3c19975f5ba1b0cc0b788  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip
-740M	/home/runner/work/server-minecraft/server-minecraft/work/server
+архив: /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip · 418957538 байт · файлов 1578
+f8b6fd2ffe74b78dbb3982dcdcda1eaf8fcfeb883af18ee3abb9f07770964354  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip
+766M	/home/runner/work/server-minecraft/server-minecraft/work/server
