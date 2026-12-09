@@ -437,6 +437,7 @@ def main():
     clean_multiverse_worlds(root, log)
     fix_airdrops(root, log)
     quiet_updaters(root, log)
+    silence_packetevents_check(root, log)
     preinstall_libs(root, log)
     patch_tab(root, log)
     patch_scoreboard(root, log)
@@ -875,6 +876,20 @@ def write_handbook(root, report_path):
     lines += ["- " + q for q in quick]
     lines.append("")
     open(report_path, "w", encoding="utf-8").write("\n".join(lines))
+
+
+def silence_packetevents_check(root, log):
+    """packetevents при старте спрашивает GitHub API и получает 403 —
+    в логе появляется стектрейс. Отключаем проверку обновлений."""
+    cfg_dir = os.path.join(root, "plugins", "packetevents")
+    os.makedirs(cfg_dir, exist_ok=True)
+    path = os.path.join(cfg_dir, "config.yml")
+    text = open(path, encoding="utf-8", errors="replace").read() if os.path.exists(path) else ""
+    if "check-for-updates" in text:
+        text = re.sub(r"^(\s*check-for-updates:).*$",
+                      lambda m: m.group(1) + " false", text, flags=re.M)
+        open(path, "w", encoding="utf-8").write(text)
+        log.append("packetevents: проверка обновлений выключена (был 403 от GitHub API)")
 
 
 if __name__ == "__main__":
