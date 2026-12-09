@@ -61,11 +61,14 @@ jobs:
 
       - name: Сборка
         env:
-          EW_KEEP_ALIVE: ${{ github.event_name == 'workflow_dispatch' && inputs.live_client && '1' || '0' }}
+          EW_KEEP_ALIVE: ${{ inputs.live_client == true && '1' || '0' }}
+          EW_LIVE_DEBUG: '1'
           EW_CLIENT_JAVA: ${{ env.JAVA_HOME }}
         run: |
           mkdir -p build
           set -o pipefail
+          echo "live_client input: [${{ inputs.live_client }}] -> EW_KEEP_ALIVE=$EW_KEEP_ALIVE event=${{ github.event_name }}"
+          env | grep -E '^(GITHUB_EVENT|EW_)' | sed 's/=.*/=<set>/' || true
           bash tools/ew/build.sh 2>&1 | tee build/build.log
 
       - name: Отчёт
