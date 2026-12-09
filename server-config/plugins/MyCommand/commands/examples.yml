@@ -104,8 +104,8 @@ links:
   type: RUN_CONSOLE
   runcmd:
   - "$text$&x&F&F&5&5&0&0[☃] &fНаши сообщества"
-  - "$text$ &fВКонтакте: &bLunacyStudio"
-  - "$text$ &fТелеграм: &6t.me/lunacy_studio"    
-  - "$text$ &fДискорд: &9LunacyStudio"
-  - "$text$ &fСайт: &eLunacyStudio"
+  - "$text$ &fВКонтакте: &bEnderWorld"
+  - "$text$ &fТелеграм: &6t.me/enderworld_"    
+  - "$text$ &fДискорд: &9EnderWorld"
+  - "$text$ &fСайт: &eEnderWorld"
   register: true

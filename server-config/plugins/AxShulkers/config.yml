@@ -55,12 +55,12 @@
 # ==============================================================================
 
 # ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-# ┃                 LunacyStudio                ┃
-# ┃          Сборка создана LunacyStudio        ┃
+# ┃                 EnderWorld                ┃
+# ┃          Сборка создана EnderWorld        ┃
 # ┃        https://t.me/lunacy_studio           ┃
 # ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 
-prefix: '&#CC00FF&lLunacyStudio &7» '
+prefix: '&#CC00FF&lEnderWorld &7» '
 
 # this setting is not reloadable, you have to restart the server
 # how often should the plugin save shulker boxes from ram to the database?

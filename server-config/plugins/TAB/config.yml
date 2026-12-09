@@ -65,13 +65,7 @@ header-footer:
       - Test footer in world 'test'
     default:
       header:
-      - '%animation:line%'
-      - ''
-      - '%animation:site%'
-      - ''
-      - '&fПодпишись %animation:site%'
-      - ''
-      - '&fИгроки онлайн&7:'
+      - '&#6A00F4E&#801CF5n&#9639F6d&#A75EF1e&#B885EAr&#C79DECW&#D5A4F7o&#D89EFEr&#BA6FFAl&#6A00F4d'
       footer:
       - ''
       - '%animation:mode%'

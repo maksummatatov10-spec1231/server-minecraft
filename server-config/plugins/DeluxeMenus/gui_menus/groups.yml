@@ -54,9 +54,9 @@
 # 
 # ==============================================================================
 
-#Конфиг создан LunacyStudio.
+#Конфиг создан EnderWorld.
 #Если вы нашли баги или ошибки, свяжитесь с нами: https://t.me/lunacy_studio
-#С любовью, LunacyStudio <3
+#С любовью, EnderWorld <3
 menu_title: §x§9§2§0§0§F§B§lД§x§9§6§0§0§F§B§lо§x§9§9§0§0§F§B§lн§x§9§D§0§0§F§B§lа§x§A§1§0§0§F§B§lт §x§A§8§0§0§F§B§l(§x§A§C§0§0§F§B§lР§x§B§0§0§0§F§B§lа§x§B§3§0§0§F§B§lб§x§B§7§0§0§F§B§lо§x§B§B§0§0§F§B§lт§x§B§E§0§0§F§B§lа§x§C§2§0§0§F§B§lе§x§C§6§0§0§F§B§lт §x§C§D§0§0§F§B§lд§x§D§1§0§0§F§B§lо§x§D§5§0§0§F§B§lп§x§D§8§0§0§F§B§lл§x§D§C§0§0§F§B§lа§x§E§0§0§0§F§B§lт§x§E§3§0§0§F§B§lа§x§E§7§0§0§F§B§l)
 size: 54
 open_command: groups
@@ -140,7 +140,7 @@ items:
           deny_commands:
           - '[refresh]'
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -158,7 +158,7 @@ items:
           expression: '%playerpoints_points% >= 49'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -196,13 +196,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатины.'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -238,13 +238,13 @@ items:
     - '&#03c0ff&a✔ У Вас уже есть данная привилегия.'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -284,7 +284,7 @@ items:
           expression: '%playerpoints_points% >= 99'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -302,7 +302,7 @@ items:
           expression: '%playerpoints_points% >= 99'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -344,7 +344,7 @@ items:
           expression: '%playerpoints_points% >= 50'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -362,7 +362,7 @@ items:
           expression: '%playerpoints_points% >= 50'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -404,13 +404,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатину.'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -445,13 +445,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатину.'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -489,13 +489,13 @@ items:
     - '&#0fff39&a✔ У Вас уже есть данная привилегия.'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -537,7 +537,7 @@ items:
           expression: '%playerpoints_points% >= 149'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -555,7 +555,7 @@ items:
           expression: '%playerpoints_points% >= 149'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -599,7 +599,7 @@ items:
           expression: '%playerpoints_points% >= 50'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -617,7 +617,7 @@ items:
           expression: '%playerpoints_points% >= 50'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -666,7 +666,7 @@ items:
           expression: '%playerpoints_points% >= 100'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -684,7 +684,7 @@ items:
           expression: '%playerpoints_points% >= 100'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -728,13 +728,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатину.'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -771,13 +771,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатину.'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -817,13 +817,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатину.'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -863,13 +863,13 @@ items:
     - '&#fff200&a✔ У Вас уже есть данная привилегия.'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -908,7 +908,7 @@ items:
           expression: '%playerpoints_points% >= 299'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -926,7 +926,7 @@ items:
           expression: '%playerpoints_points% >= 299'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -967,7 +967,7 @@ items:
           expression: '%playerpoints_points% >= 150'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -985,7 +985,7 @@ items:
           expression: '%playerpoints_points% >= 150'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -1031,7 +1031,7 @@ items:
           expression: '%playerpoints_points% >= 200'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -1049,7 +1049,7 @@ items:
           expression: '%playerpoints_points% >= 200'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -1095,7 +1095,7 @@ items:
           expression: '%playerpoints_points% >= 250'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -1113,7 +1113,7 @@ items:
           expression: '%playerpoints_points% >= 250'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -1154,13 +1154,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатину.'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -1194,13 +1194,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатину.'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -1237,13 +1237,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатину.'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -1280,13 +1280,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатину.'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -1323,13 +1323,13 @@ items:
     - '&#ffb400&a✔ У Вас уже есть данная привилегия.'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -1367,7 +1367,7 @@ items:
           expression: '%playerpoints_points% >= 399'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -1385,7 +1385,7 @@ items:
           expression: '%playerpoints_points% >= 399'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -1425,7 +1425,7 @@ items:
           expression: '%playerpoints_points% >= 100'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -1443,7 +1443,7 @@ items:
           expression: '%playerpoints_points% >= 100'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -1488,7 +1488,7 @@ items:
           expression: '%playerpoints_points% >= 250'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -1506,7 +1506,7 @@ items:
           expression: '%playerpoints_points% >= 250'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -1551,7 +1551,7 @@ items:
           expression: '%playerpoints_points% >= 300'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -1569,7 +1569,7 @@ items:
           expression: '%playerpoints_points% >= 300'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -1614,7 +1614,7 @@ items:
           expression: '%playerpoints_points% >= 350'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -1632,7 +1632,7 @@ items:
           expression: '%playerpoints_points% >= 350'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -1672,13 +1672,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатину.'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -1711,13 +1711,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатину.'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -1753,13 +1753,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатину.'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -1795,13 +1795,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатину.'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -1837,13 +1837,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатины'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -1879,13 +1879,13 @@ items:
     - '&#ff00e6&a✔ У Вас уже есть данная привилегия.'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -1925,7 +1925,7 @@ items:
           expression: '%playerpoints_points% >= 699'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -1943,7 +1943,7 @@ items:
           expression: '%playerpoints_points% >= 699'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -1985,7 +1985,7 @@ items:
           expression: '%playerpoints_points% >= 300'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -2003,7 +2003,7 @@ items:
           expression: '%playerpoints_points% >= 300'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -2050,7 +2050,7 @@ items:
           expression: '%playerpoints_points% >= 400'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -2068,7 +2068,7 @@ items:
           expression: '%playerpoints_points% >= 400'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -2114,7 +2114,7 @@ items:
           expression: '%playerpoints_points% >= 550'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -2132,7 +2132,7 @@ items:
           expression: '%playerpoints_points% >= 550'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -2179,7 +2179,7 @@ items:
           expression: '%playerpoints_points% >= 600'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -2197,7 +2197,7 @@ items:
           expression: '%playerpoints_points% >= 600'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -2244,7 +2244,7 @@ items:
           expression: '%playerpoints_points% >= 650'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -2262,7 +2262,7 @@ items:
           expression: '%playerpoints_points% >= 650'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -2304,13 +2304,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатины'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -2345,13 +2345,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатины'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -2389,13 +2389,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатины'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -2433,13 +2433,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатины'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -2477,13 +2477,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатины'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -2521,13 +2521,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатины'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -2565,13 +2565,13 @@ items:
     - '&#ff146a&a✔ У Вас уже есть данная привилегия.'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -2612,7 +2612,7 @@ items:
           expression: '%playerpoints_points% >= 999'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -2630,7 +2630,7 @@ items:
           expression: '%playerpoints_points% >= 999'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -2673,7 +2673,7 @@ items:
           expression: '%playerpoints_points% >= 300'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -2691,7 +2691,7 @@ items:
           expression: '%playerpoints_points% >= 300'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -2739,7 +2739,7 @@ items:
           expression: '%playerpoints_points% >= 600'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -2757,7 +2757,7 @@ items:
           expression: '%playerpoints_points% >= 600'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -2805,7 +2805,7 @@ items:
           expression: '%playerpoints_points% >= 700'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -2823,7 +2823,7 @@ items:
           expression: '%playerpoints_points% >= 700'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -2871,7 +2871,7 @@ items:
           expression: '%playerpoints_points% >= 850'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -2889,7 +2889,7 @@ items:
           expression: '%playerpoints_points% >= 850'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -2937,7 +2937,7 @@ items:
           expression: '%playerpoints_points% >= 800'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -2955,7 +2955,7 @@ items:
           expression: '%playerpoints_points% >= 800'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -3002,7 +3002,7 @@ items:
           expression: '%playerpoints_points% >= 950'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -3020,7 +3020,7 @@ items:
           expression: '%playerpoints_points% >= 950'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -3063,13 +3063,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатины'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -3105,13 +3105,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатины'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -3150,13 +3150,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатины'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -3195,13 +3195,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатины'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -3240,13 +3240,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатины'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -3285,13 +3285,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатины'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -3330,13 +3330,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатины'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -3375,13 +3375,13 @@ items:
     - '&#fa1900&a✔ У Вас уже есть данная привилегия.'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -3418,7 +3418,7 @@ items:
           expression: '%playerpoints_points% >= 2499'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -3436,7 +3436,7 @@ items:
           expression: '%playerpoints_points% >= 2499'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -3475,7 +3475,7 @@ items:
           expression: '%playerpoints_points% >= 1500'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -3493,7 +3493,7 @@ items:
           expression: '%playerpoints_points% >= 1500'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -3537,7 +3537,7 @@ items:
           expression: '%playerpoints_points% >= 1800'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -3555,7 +3555,7 @@ items:
           expression: '%playerpoints_points% >= 1800'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -3599,7 +3599,7 @@ items:
           expression: '%playerpoints_points% >= 2100'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -3617,7 +3617,7 @@ items:
           expression: '%playerpoints_points% >= 2100'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -3661,7 +3661,7 @@ items:
           expression: '%playerpoints_points% >= 2200'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -3679,7 +3679,7 @@ items:
           expression: '%playerpoints_points% >= 2200'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -3723,7 +3723,7 @@ items:
           expression: '%playerpoints_points% >= 2350'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -3741,7 +3741,7 @@ items:
           expression: '%playerpoints_points% >= 2350'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -3785,7 +3785,7 @@ items:
           expression: '%playerpoints_points% >= 2400'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -3803,7 +3803,7 @@ items:
           expression: '%playerpoints_points% >= 2400'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -3847,7 +3847,7 @@ items:
           expression: '%playerpoints_points% >= 2450'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -3865,7 +3865,7 @@ items:
           expression: '%playerpoints_points% >= 2450'
           deny_commands:
           - '[message] &e'
-          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+          - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
           - '[message] &e'
           - '[sound] BLOCK_NOTE_BLOCK_PLING'
           - '[refresh]'
@@ -3904,13 +3904,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатины'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -3942,13 +3942,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатины'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -3983,13 +3983,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатины'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -4024,13 +4024,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатины'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -4065,13 +4065,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатины'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -4106,13 +4106,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатины'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -4147,13 +4147,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатины'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -4188,13 +4188,13 @@ items:
     - '&c✖ У Вас недостаточно &cПлатины'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
@@ -4229,13 +4229,13 @@ items:
     - '&#fa1900&a✔ У Вас уже есть данная привилегия.'
     left_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'
     right_click_commands:
     - '[message] &8'
-    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lLunacyStudio &7(Нажми)'
+    - '[message] &8▪ &fКупить &cЛунары на сайте &e&lEnderWorld &7(Нажми)'
     - '[message] &e'
     - '[sound] BLOCK_NOTE_BLOCK_PLING'
     - '[refresh]'

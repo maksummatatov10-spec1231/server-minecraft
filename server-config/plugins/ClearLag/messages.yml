@@ -92,7 +92,7 @@ commands:
   - '&e/clearlag snapshot &7- Вручную создает снимок производительности.'
   
   clear:
-    success: '&aУдалено {count} сущностей типа {type}.'
+    success: '&fОчищено &d{count} &fпредметов · &5EnderWorld'
   
   info:
     header: '&6--- Информация о ClearLag ---'
@@ -105,7 +105,7 @@ commands:
     status-no: '&cНет'
   
   killmobs:
-    success: '&aУбито {count} мобов типа {type}.'
+    success: '&fОчищено &d{count} &fпредметов · &5EnderWorld'
   
   nextclear:
     disabled: '&cАвтоочистка отключена.'
@@ -154,18 +154,18 @@ commands:
   
   unloadchunk:
     already-unloaded: '&eЧанк [&a{x}, {z}&e] в мире {world} уже выгружен.'
-    success: '&aЧанк [&a{x}, {z}&e] в мире {world} успешно выгружен.'
+    success: '&fОчищено &d{count} &fпредметов · &5EnderWorld'
     fail: '&cНе удалось выгрузить чанк. Возможно, он используется или является спавн-чанком.'
   
   nuke:
-    success: '&c&lЯДЕРНЫЙ УДАР! &aУдалено {count} сущностей в радиусе {radius} блоков.'
+    success: '&fОчищено &d{count} &fпредметов · &5EnderWorld'
   
   bossbar:
     enabled: '&aИндикатор производительности &lВКЛЮЧЕН&a.'
     disabled: '&aИндикатор производительности &lОТКЛЮЧЕН&a.'
   
   snapshot:
-    success: '&aСнимок производительности создан и записан в лог!'
+    success: '&fОчищено &d{count} &fпредметов · &5EnderWorld'
   validate:
     ok: '&aConfig validation passed. No problems found.'
     found: '&eConfig validation found &c{count} &eissue(s).'
@@ -173,8 +173,8 @@ commands:
 
 
 autoclear:
-  countdown: '&fЧерез &6{time} &fсекунд произойдет очистка!'
-  success: '&fБыло очищено &6{count} &fпредметов!'
+  countdown: '&fЧерез &d{time} &fсекунд — &#6A00F4о&#7A15F5ч&#8B2BF5и&#9B40F6с&#A75EF1т&#B47BECк&#C099E7а &#D5A4F7ч&#E0AAFFе&#C987FCр&#B263F9е&#6A00F4з!'
+  success: '&fОчищено &d{count} &fпредметов · &5EnderWorld'
 
 warnings:
   tps: '&c[ClearLag] TPS сервера упал до &e{tps}&c! Производительность критическая!'
