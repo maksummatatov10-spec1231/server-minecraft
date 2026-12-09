@@ -180,7 +180,66 @@ def cmd_verify(args) -> int:
     return 1 if bad else 0
 
 
+def find_archives(where="."):
+    """Все крупные архивы рядом со скриптом: их и предлагаем нарезать."""
+    out = []
+    for name in sorted(os.listdir(where)):
+        path = os.path.join(where, name)
+        if os.path.isfile(path) and name.lower().endswith((".zip", ".rar", ".7z", ".tar.gz")) \
+                and not name.endswith(".part001"):
+            out.append(path)
+    out.sort(key=lambda p: -os.path.getsize(p))
+    return out
+
+
+def interactive() -> int:
+    """Запуск без аргументов: скрипт сам спрашивает, что резать (и на сколько)."""
+    print("=" * 60)
+    print(" EnderWorld: нарезка большого архива на части")
+    print("=" * 60)
+    here = os.path.dirname(os.path.abspath(__file__))
+    found = find_archives(".") or find_archives(here)
+    if found:
+        print("\nНашёл архивы рядом:")
+        for i, path in enumerate(found, 1):
+            print(f"  {i}) {os.path.basename(path)}  —  {human(os.path.getsize(path))}")
+        print("  0) указать путь вручную")
+        choice = input("\nНомер архива (Enter = 1): ").strip() or "1"
+        if choice == "0":
+            src = input("Путь к архиву: ").strip().strip("'\"")
+        else:
+            try:
+                src = found[int(choice) - 1]
+            except (ValueError, IndexError):
+                print("нет такого номера"); return 1
+    else:
+        print("\nАрхивов рядом не видно.")
+        src = input("Путь к архиву: ").strip().strip("'\"")
+
+    src = os.path.expanduser(src)
+    if not os.path.exists(src):
+        print(f"нет файла: {src}")
+        return 1
+
+    size = os.path.getsize(src)
+    print(f"\nВыбран: {os.path.basename(src)} ({human(size)})")
+    parts = input("Размер части в МБ (Enter = 900): ").strip() or "900"
+    try:
+        part_mb = int(float(parts))
+    except ValueError:
+        print("нужно число, например 900")
+        return 1
+
+    ns = argparse.Namespace(archive=src, part_size=f"{part_mb}M", out=None, also_zip=False)
+    print()
+    return cmd_split(ns)
+
+
 def main(argv=None) -> int:
+    args_list = list(sys.argv[1:] if argv is None else argv)
+    if not args_list:
+        return interactive()
+
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -201,7 +260,7 @@ def main(argv=None) -> int:
     vp.add_argument("where")
     vp.set_defaults(func=cmd_verify)
 
-    a = p.parse_args(argv)
+    a = p.parse_args(args_list)
     return a.func(a)
 
 
