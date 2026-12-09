@@ -204,6 +204,37 @@ def repair(root: str, apply: bool) -> list[str]:
             os.replace(tmp, src)
             log.append(f"  пересобран `{f}` (оригинал в `plugins/{BACKUP}/`)")
 
+    # добираем классы, которые нужны уже починенным jar'ам, но лежат в других плагинах
+    for item in info:
+        f = item["file"]
+        if not item["libraries"]:
+            continue
+        try:
+            found = hunt_missing(plug, f)
+        except (zipfile.BadZipFile, OSError):
+            continue
+        if not found:
+            continue
+        need = [k for k, _ in found]
+        log.append(f"- `{f}`: нашёл ещё {len(need)} нужных классов в других jar "
+                   f"(например `{need[0]}`), дополняю")
+        if not apply:
+            continue
+        src = os.path.join(plug, f)
+        tmp = src + ".tmp"
+        with zipfile.ZipFile(src) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+            for it in zin.infolist():
+                zout.writestr(it, zin.read(it.filename))
+            for path, owners in found:
+                src_jar = os.path.join(plug, owners[0])
+                try:
+                    with zipfile.ZipFile(src_jar) as zp:
+                        zout.writestr(path, zp.read(path))
+                except (KeyError, zipfile.BadZipFile, OSError):
+                    continue
+        os.replace(tmp, src)
+        log.append(f"  дополнено классов: {len(need)} из `{found[0][1][0]}`")
+
     # версии-заглушки в plugin.yml (${project.version}) ломают отчёты и PlaceholderAPI
     for item in info:
         ver = str(item["meta"].get("version", ""))
@@ -229,6 +260,30 @@ def repair(root: str, apply: bool) -> list[str]:
         os.replace(tmp, src)
         log.append("  версия проставлена как `1.0.0`")
     return log
+
+
+def hunt_missing(plug: str, target: str) -> list[tuple[str, list[str]]]:
+    """Классы, на которые ссылается target, но которых нет ни в нём, ни в других jar."""
+    with zipfile.ZipFile(os.path.join(plug, target)) as zt:
+        have = set(zt.namelist())
+        refs: set[str] = set()
+        for name in zt.namelist():
+            if name.endswith(".class"):
+                refs |= class_refs(zt.read(name))
+    want = {r + ".class" for r in refs} - have
+    found: dict[str, list[str]] = {}
+    for f in sorted(os.listdir(plug)):
+        if not f.endswith(".jar") or f == target:
+            continue
+        try:
+            with zipfile.ZipFile(os.path.join(plug, f)) as z:
+                names = set(z.namelist())
+        except (zipfile.BadZipFile, OSError):
+            continue
+        for w in want:
+            if w in names:
+                found.setdefault(w, []).append(f)
+    return sorted((k, v) for k, v in found.items())
 
 
 def missing_classes(plug: str, target: str, providers: list[str], pkg: str) -> dict[str, bytes]:
