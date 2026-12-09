@@ -58,6 +58,16 @@ YAML_PATCH = [
     # но сдвигаем их за пределы старта — иначе дампы пугают и тормозят старт.
     ("config/paper-global.yml", "early-warning-delay", "120000",
      "Watchdog не дампит стек в первые две минуты старта (тёплая загрузка классов)"),
+    # В паке включён современный форвардинг Velocity, а прокси перед сервером нет:
+    # любой прямой вход отбивается «This server requires you to connect with Velocity»
+]
+
+# секционные ключи: одноимённые ключи есть в других блоках (bStats, spark),
+# поэтому правку делаем только внутри нужной секции
+SECTION_PATCH = [
+    ("config/paper-global.yml", "proxies", "enabled", "false",
+     "velocity-форвардинг включён без прокси — прямой вход клиента невозможен "
+     "(именно это давало lost connection: Disconnected)"),
 ]
 
 # блоки, где ключ встречается несколько раз — правим по имени секции
@@ -147,6 +157,29 @@ def main(argv=None) -> int:
         log.append(f"- `{rel}` {key}: {cur or '(пусто)'} → {key}: {val} — {why}")
         if a.apply:
             text = text[:m.start()] + f"{indent}{key}: {val}" + text[m.end():]
+            open(p, "w", encoding="utf-8", newline="").write(text)
+
+    for rel, section, key, val, why in SECTION_PATCH:
+        p = os.path.join(root, rel)
+        if not os.path.exists(p):
+            continue
+        text = open(p, encoding="utf-8", errors="replace").read()
+        # границы секции: от "^section:" до следующей строки без отступа
+        # (?m) обязателен: без него ^\S не считается началом строки и блок «съедает» файл
+        m = re.search(rf"(?ms)^({re.escape(section)}:.*?)(?=^\S|\Z)", text)
+        if not m:
+            continue
+        block = m.group(1)
+        # внутри секции бывает вложенный подраздел (proxies → velocity → enabled):
+        # берём последнее совпадение ключа с наибольшим отступом
+        cands = list(re.finditer(rf"(?m)^(\s+){re.escape(key)}:\s*([^\r\n]*)$", block))
+        km = max(cands, key=lambda x: len(x.group(1))) if cands else None
+        if not km or km.group(2).strip() == val:
+            continue
+        log.append(f"- `{rel}` `{section}.{key}: {km.group(2).strip()} → {val}` — {why}")
+        if a.apply:
+            new_block = block[:km.start()] + f"{km.group(1)}{key}: {val}" + block[km.end():]
+            text = text[:m.start(1)] + new_block + text[m.end(1):]
             open(p, "w", encoding="utf-8", newline="").write(text)
 
     for rel, pattern, repl, why in BLOCK_PATCH:
