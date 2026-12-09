@@ -1,0 +1,6 @@
+level-name=world
+max-players=67
+motd=A Minecraft Server
+online-mode=false
+pause-when-empty-seconds=0
+server-port=27148

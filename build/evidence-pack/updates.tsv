@@ -1,0 +1,34 @@
+target	result	url	sha256
+TAB.v6.2.1.jar	обновлён	https://github.com/NEZNAMY/TAB/releases/download/6.2.1/TAB.v6.2.1.jar	0b6a21af6fd3b113
+CrazyCrates-5.2.0.jar	обновлён	https://github.com/Crazy-Crew/CrazyCrates/releases/download/v5.2.0/CrazyCrates-5.2.0.jar	11e7560a39b31901
+multiverse-core-5.8.2.jar	обновлён	https://github.com/Multiverse/Multiverse-Core/releases/download/5.8.2/multiverse-core-5.8.2.jar	792252b6bbcf17c9
+FastAsyncWorldEdit-Paper-2.16.3.jar	обновлён	https://github.com/IntellectualSites/FastAsyncWorldEdit/releases/download/2.16.3/FastAsyncWorldEdit-Paper-2.16.3.jar	ee8c30a18bfc0909
+SkinsRestorer.jar	обновлён	https://github.com/SkinsRestorer/SkinsRestorer/releases/download/15.12.6/SkinsRestorer.jar	a85b4a370f988741
+ViaVersion-5.12.3.jar	обновлён	https://github.com/ViaVersion/ViaVersion/releases/download/5.12.3/ViaVersion-5.12.3.jar	f7ee2e4f5bc9fd3f
+ViaBackwards-5.12.3.jar	обновлён	https://github.com/ViaVersion/ViaBackwards/releases/download/5.12.3/ViaBackwards-5.12.3.jar	181f3aadbd172ddc
+PlaceholderAPI-2.12.3.jar	обновлён	https://github.com/PlaceholderAPI/PlaceholderAPI/releases/download/2.12.3/PlaceholderAPI-2.12.3.jar	fde03259f5af6938
+UltraCosmetics-3.16-RELEASE.jar	обновлён	https://github.com/UltraCosmetics/UltraCosmetics/releases/download/3.16-RELEASE/UltraCosmetics-3.16-RELEASE.jar	f3e9a98665ba8499
+Craftorithm-1.16.8.0.jar	обновлён	https://github.com/YufiriaMazenta/Craftorithm/releases/download/1.16.8.0/Craftorithm-1.16.8.0.jar	78df6a772d579e09
+ConsoleSpamFixReborn-2.1.0.jar	обновлён	https://github.com/At87668/ConsoleSpamFixReborn/releases/download/2.1.0/ConsoleSpamFixReborn-2.1.0.jar	8823f2ba3d184cf9
+DecentHolograms-2.10.2.jar	обновлён	https://github.com/DecentSoftware-eu/DecentHolograms/releases/download/2.10.2/DecentHolograms-2.10.2.jar	99bc2b7b0af7846c
+AxShulkers-1.24.0.jar	обновлён	https://github.com/Artillex-Studios/AxShulkers/releases/download/1.24.0/AxShulkers-1.24.0.jar	ce53478f169d2099
+packetevents-spigot-2.15.0.jar	обновлён	https://github.com/retrooper/packetevents/releases/download/v2.15.0/packetevents-spigot-2.15.0.jar	dbb8c7220f8ba5ef
+commandtimer-java8.jar	обновлён	https://github.com/titivermeesch/CommandTimer/releases/download/8.20.0/commandtimer-java8.jar	ceff1dc770f0c64c
+nbtapi-2.16.2.jar	обновлён	https://cdn.modrinth.com/data/nfGCP9fk/versions/YbFHnngu/item-nbt-api-plugin-2.16.2.jar	5808e514107bc6c0
+ProtectionStones-2.10.7.jar	пропущен (опционально): modrinth: нет версии 2.10.7	protectionstones	
+TAB.v6.0.2.-.Vanilla (1).jar -> TAB.v6.2.1.jar	заменён		
+CrazyCrates-5.0.0 (1).jar -> CrazyCrates-5.2.0.jar	заменён		
+multiverse-core-5.6.2 (1).jar -> multiverse-core-5.8.2.jar	заменён		
+FastAsyncWorldEdit-Paper-2.15.1.jar -> FastAsyncWorldEdit-Paper-2.16.3.jar	заменён		
+SkinsRestorer (3).jar -> SkinsRestorer.jar	заменён		
+ViaVersion-5.9.2-SNAPSHOT.jar -> ViaVersion-5.12.3.jar	заменён		
+ViaBackwards-5.9.2-SNAPSHOT.jar -> ViaBackwards-5.12.3.jar	заменён		
+PlaceholderAPI-2.12.2 (3).jar -> PlaceholderAPI-2.12.3.jar	заменён		
+UltraCosmetics-3.13.1-RELEASE.jar -> UltraCosmetics-3.16-RELEASE.jar	заменён		
+Craftorithm-1.10.26.jar -> Craftorithm-1.16.8.0.jar	заменён		
+ConsoleSpamFixReborn-1.12.0.jar -> ConsoleSpamFixReborn-2.1.0.jar	заменён		
+DecentHolograms-2.9.10 (1).jar -> DecentHolograms-2.10.2.jar	заменён		
+AxShulkers-1.23.0.jar -> AxShulkers-1.24.0.jar	заменён		
+packetevents-spigot-2.12.2.jar -> packetevents-spigot-2.15.0.jar	заменён		
+commandtimer-java8 (1).jar -> commandtimer-java8.jar	заменён		
+item-nbt-api-plugin-2.15.7 (1).jar -> nbtapi-2.16.2.jar	заменён		

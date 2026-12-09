@@ -1,8 +1,6 @@
 # Плагины и конфиги: что не так
 
-- `EnderWorld/plugins/BruhFunAuction/config.yml` — YAML не читается: could not determine a constructor for the tag 'tag:yaml.org,2002:merge'
-  in "<unicode string>", line 85, column 5:
-    
+- замечаний нет
 
 ## Обновления (Modrinth, 1.21.11) — 25 шт.
 
