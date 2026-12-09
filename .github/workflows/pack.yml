@@ -90,6 +90,23 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
+      - name: Отчёт разбора в ветку
+        if: always()
+        continue-on-error: true
+        run: |
+          mkdir -p build/bruh
+          [ -f build/bruh/INVENTORY.md ] || echo "INVENTORY.md не создан" > build/bruh/INVENTORY.md
+          git config user.name "arena-ew"; git config user.email "ew@arena.local"
+          git add -f build/bruh build/bruh.log build/bruh-yaml.txt build/pack.sha256 2>/dev/null || true
+          if git diff --cached --quiet; then echo "нечего коммитить"; exit 0; fi
+          git commit -m "ci(pack): разбор второй сборки [skip ci]" || true
+          for k in 1 2 3; do
+            git fetch origin ${GITHUB_REF_NAME} || true
+            git rebase origin/${GITHUB_REF_NAME} || { git rebase --abort || true; }
+            if git push origin HEAD:${GITHUB_REF_NAME}; then echo PUSH_OK; break; fi
+            sleep 3
+          done
+
       - name: Лог скачивания в ветку (если что-то пошло не так)
         if: always()
         continue-on-error: true
