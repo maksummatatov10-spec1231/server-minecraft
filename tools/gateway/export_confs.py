@@ -12,12 +12,38 @@ import sys
 
 PATTERNS = (
     "server.properties", "bukkit.yml", "spigot.yml", "paper-global.yml", "paper-world-defaults.yml",
-    "purpur.yml", "commands.yml", "help.yml", "permissions.yml", "ops.json", "whitelist.json",
-    "banned-players.json", "banned-ips.json", "start.bat", "start.sh", "eula.txt",
+    "purpur.yml", "commands.yml", "help.yml", "permissions.yml", "start.bat", "start.sh",
 )
+# секреты и персональные данные в публичный репозиторий не кладём
+DENY_NAMES = ("ops.json", "whitelist.json", "banned-players.json", "banned-ips.json",
+              "usercache.json", "eula.txt")
+SECRET_KEYS = ("rcon.password", "password", "secret", "token", "api-key", "apikey",
+               "secret-key", "license-key", "access-token", "seed")
 KEY_DIRS = ("plugins",)
 KEEP_EXT = (".yml", ".yaml", ".json", ".properties", ".txt", ".conf")
 SKIP_EXT = (".jar", ".zip", ".db", ".sqlite", ".log", ".gz")
+
+
+def _copy_redacted(full, dst):
+    """Copy a config, blanking obvious secrets."""
+    with open(full, "rb") as f:
+        raw = f.read()
+    text = raw.decode("utf-8", "replace")
+    out = []
+    changed = False
+    for line in text.splitlines(keepends=True):
+        low = line.lower()
+        if any(k in low for k in SECRET_KEYS) and ("=" in line or ":" in line):
+            sep = "=" if "=" in line else ":"
+            head = line.split(sep, 1)[0]
+            tail = "\n" if line.endswith("\n") else ""
+            out.append(f"{head}{sep} <redacted>{tail}")
+            changed = True
+        else:
+            out.append(line)
+    with open(dst, "w", encoding="utf-8") as f:
+        f.write("".join(out))
+    return changed
 
 
 def main():
@@ -35,6 +61,8 @@ def main():
             full = os.path.join(dirpath, fn)
             rel = os.path.relpath(full, root).replace("\\", "/")
             low = rel.lower()
+            if fn in DENY_NAMES:
+                continue
             if low.endswith(SKIP_EXT) or low.startswith(("libraries/", "versions/", "cache/")):
                 continue
             in_plugins = any(low.startswith(d + "/") or f"/{d}/" in low for d in KEY_DIRS)
@@ -51,7 +79,7 @@ def main():
             dst = os.path.join(out, rel)
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             try:
-                shutil.copyfile(full, dst)
+                _copy_redacted(full, dst)
                 copied += 1
             except OSError:
                 skipped += 1

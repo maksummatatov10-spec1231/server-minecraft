@@ -29,16 +29,28 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Obtain + audit
         run: bash tools/gateway/run.sh
-      - name: Upload configs artifact
+      - name: Publish configs into the branch
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: server-confs
-          path: gateway-out/confs
-          if-no-files-found: ignore
-          retention-days: 7
+        run: |
+          set -e
+          mkdir -p server-config
+          if [ -d gateway-out/confs ]; then
+            rsync -a --delete gateway-out/confs/ server-config/
+          fi
+          du -sh server-config || true
+          git config user.name "arena-gateway"
+          git config user.email "gateway@arena.local"
+          git add -A server-config
+          git commit -m "ci: server configs snapshot" || echo "no config changes"
+          for i in 1 2 3; do
+            git fetch origin ${GITHUB_REF_NAME}
+            git rebase origin/${GITHUB_REF_NAME} || git rebase --abort || true
+            git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 4
+          done
       - name: Upload audit files
         if: always()
         uses: actions/upload-artifact@v4
