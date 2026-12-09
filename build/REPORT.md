@@ -49,8 +49,10 @@ ARM-TnT  AdvancedPortals  AutoMine  AxShulkers  BeastLib  BeastWithdraw  BetterT
 - server.properties: RCON/query закрыты, логи без IP, difficulty=hard, max-players=100
 - Purpur API: билд 2568, md5 b8d5402ef8e38bf60cabc6eeddb3fa18
 - ядро заменено: Purpur 1.21.11 (57705084 байт, md5 ok), старый Paper сохранён как server-paper-original.jar
-- миры: level-name=spawn, в bukkit.yml прописаны spawn/pvp/world_nether/world_the_end
+- миры: level-name=spawn, в bukkit.yml прописаны только существующие spawn и pvp
 - Multiverse worlds.yml: difficulty=hard, генератор без внешнего VoidGenPlus (плагина нет в сборке)
+- Multiverse worlds.yml: убраны записи без папок (world, world_nether, world_the_end) — они создаются заново
+- LunaAirDrop: static-location переведена на spawn (3 дропов)
 - TAB/config.yml: header/footer переведены на эндер-градиент
 - TAB/animations.yml: 6 анимаций градиента × 40 кадров
 - SunLight scoreboard: заголовок + строки на эндер-градиент
@@ -65,20 +67,14 @@ ARM-TnT  AdvancedPortals  AutoMine  AxShulkers  BeastLib  BeastWithdraw  BetterT
 ## Ошибки при загрузке
 
 ```
-[01:41:48 ERROR]: [Multiverse-Core] Failed to autoload world 'world': Failure{reason=WORLD_FOLDER_INVALID}: World 'world' folder contents does not seem to be a valid world! Make sure it contains the correct world structure of data and region folders.
-[01:41:48 ERROR]: [Multiverse-Core] Failed to autoload world 'world_nether': Failure{reason=WORLD_FOLDER_INVALID}: World 'world_nether' folder contents does not seem to be a valid world! Make sure it contains the correct world structure of data and region folders.
-[01:41:48 ERROR]: [Multiverse-Core] Failed to autoload world 'world_the_end': Failure{reason=WORLD_FOLDER_INVALID}: World 'world_the_end' folder contents does not seem to be a valid world! Make sure it contains the correct world structure of data and region folders.
-[01:41:59 ERROR]: [org.bukkit.configuration.serialization.ConfigurationSerialization] Could not call method 'public static org.bukkit.Location org.bukkit.Location.deserialize(java.util.Map)' of class org.bukkit.Location for deserialization
-[01:41:59 ERROR]: [org.bukkit.configuration.serialization.ConfigurationSerialization] Could not call method 'public static org.bukkit.Location org.bukkit.Location.deserialize(java.util.Map)' of class org.bukkit.Location for deserialization
-[01:41:59 ERROR]: [org.bukkit.configuration.serialization.ConfigurationSerialization] Could not call method 'public static org.bukkit.Location org.bukkit.Location.deserialize(java.util.Map)' of class org.bukkit.Location for deserialization
-[01:41:59 ERROR]: [LunaAirDrop] Ошибка мира в аирдропе altar статическая локация не загружена!
-[01:41:59 ERROR]: [LunaAirDrop] Ошибка мира в аирдропе bigtower статическая локация не загружена!
-[01:41:59 ERROR]: [LunaAirDrop] Ошибка мира в аирдропе mush статическая локация не загружена!
+[01:46:05 ERROR]: [org.bukkit.configuration.serialization.ConfigurationSerialization] Could not call method 'public static org.bukkit.Location org.bukkit.Location.deserialize(java.util.Map)' of class org.bukkit.Location for deserialization
+[01:46:05 ERROR]: [org.bukkit.configuration.serialization.ConfigurationSerialization] Could not call method 'public static org.bukkit.Location org.bukkit.Location.deserialize(java.util.Map)' of class org.bukkit.Location for deserialization
+[01:46:05 ERROR]: [org.bukkit.configuration.serialization.ConfigurationSerialization] Could not call method 'public static org.bukkit.Location org.bukkit.Location.deserialize(java.util.Map)' of class org.bukkit.Location for deserialization
 ```
 
 ## Архив
 
-`48a7fc2af2ff3bf16fcb13b263710d9d8e47e9a44ae017b00fb8a1649bdff8b6  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
+`270a1e2ca886d622d0d2d471340f429ca476d308c4292d96a8b62f130e861d22  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
 
 
 ## Скриншот
