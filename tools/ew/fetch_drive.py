@@ -40,6 +40,16 @@ def direct_url(file_id: str) -> str:
     return f"https://drive.google.com/uc?export=download&id={file_id}&confirm=t"
 
 
+def candidates(file_id: str) -> list[str]:
+    """Drive отдаёт файл по-разному: старый uc, новый usercontent, иногда с authuser."""
+    return [
+        f"https://drive.usercontent.google.com/download?id={file_id}&export=download&confirm=t",
+        f"https://drive.google.com/uc?export=download&confirm=t&id={file_id}",
+        f"https://drive.google.com/uc?id={file_id}&export=download&authuser=0&confirm=t",
+        f"https://drive.google.com/uc?export=download&id={file_id}",
+    ]
+
+
 def download(url: str, dest: str, key: str | None = None, tries: int = 3) -> bool:
     os.makedirs(os.path.dirname(os.path.abspath(dest)) or ".", exist_ok=True)
     for attempt in range(1, tries + 1):
@@ -51,7 +61,9 @@ def download(url: str, dest: str, key: str | None = None, tries: int = 3) -> boo
             with urllib.request.urlopen(req, timeout=120) as r, open(tmp, "wb") as f:
                 ctype = r.headers.get("Content-Type", "")
                 if "text/html" in ctype:
-                    raise IOError("Drive вернул HTML вместо файла (нет доступа по ссылке)")
+                    snippet = r.read(400).decode("utf-8", "replace")
+                    raise IOError("Drive вернул HTML вместо файла: " +
+                                  " ".join(snippet.split())[:160])
                 total = int(r.headers.get("Content-Length") or 0)
                 got = 0
                 while True:
@@ -118,22 +130,21 @@ def main(argv=None) -> int:
             ok += 1
             continue
         print(f"  ↓ {part['name']} ({part['size']} байт)")
-        url = part.get("url") or direct_url(part["id"])
-        if download(url, dest, key=key):
+        urls = [part["url"]] if part.get("url") else candidates(part["id"])
+        done = False
+        for url in urls:
+            if not download(url, dest, key=key, tries=2):
+                continue
             got = sha256(dest)
             if got == part["sha256"]:
                 ok += 1
                 print("    sha256 ок")
-                continue
-            print(f"    sha256 не совпал ({got[:12]}), качаю заново")
+                done = True
+                break
+            print(f"    sha256 не совпал ({got[:12]}) — пробую другой адрес")
             os.remove(dest)
-        for attempt in range(2):
-            if download(url, dest, key=key):
-                if sha256(dest) == part["sha256"]:
-                    ok += 1
-                    print("    sha256 ок (повтор)")
-                    break
-                os.remove(dest)
+        if not done:
+            print(f"    ! {part['name']} не взялась ни по одному адресу")
     print(f"готово частей: {ok}/{len(spec['parts'])}")
     if ok != len(spec["parts"]):
         print("часть не скачалась — проверь, что доступ по ссылке включён", file=sys.stderr)
