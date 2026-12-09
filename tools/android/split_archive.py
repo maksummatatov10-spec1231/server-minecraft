@@ -28,7 +28,10 @@ DOWNLOAD_DIRS = [
     "/sdcard/Загрузки",
 ]
 OUT_DIRNAME = "Anarchy_parts"
-PART_NAMES = ["1", "2"]          # как просили — просто 1 и 2
+# .zip в конце обязателен: без расширения Android-пикер (и Drive) эти файлы
+# не показывает вообще. Сами части — половины архива, открывать их не надо.
+PART_NAMES = ["Anarchy_part1.zip", "Anarchy_part2.zip"]
+LEGACY_NAMES = ["1", "2"]        # как было в первой версии — удаляем
 CHUNK = 4 * 1024 * 1024          # 4 МБ за раз, чтобы не съесть память телефона
 MAX_PART = 94 * 1024 * 1024      # 94 МБ — с запасом под лимит Drive в 100 МБ
 
@@ -137,6 +140,18 @@ def verify(src, paths):
     return ok, h_whole.hexdigest()
 
 
+def cleanup_legacy(out_dir):
+    """Убирает части без расширения от прошлого запуска."""
+    for name in LEGACY_NAMES:
+        old = os.path.join(out_dir, name)
+        if os.path.isfile(old):
+            try:
+                os.remove(old)
+                print(f"  удалил старый файл без расширения: {name}")
+            except OSError:
+                pass
+
+
 def main():
     src_arg = sys.argv[1] if len(sys.argv) > 1 else None
 
@@ -161,6 +176,8 @@ def main():
     print()
 
     out_dir = os.path.join(dl, OUT_DIRNAME)
+    os.makedirs(out_dir, exist_ok=True)
+    cleanup_legacy(out_dir)
     paths, size = split(src, out_dir)
     ok, whole = verify(src, paths)
 
@@ -179,10 +196,11 @@ def main():
     print("=" * 62)
     print(f"Готово. Папка: {out_dir}")
     for path in paths:
-        print(f"  {os.path.basename(path):<4} {human(os.path.getsize(path))}")
+        print(f"  {os.path.basename(path):<20} {human(os.path.getsize(path))}")
     print(f"  MANIFEST.txt — контрольные суммы (не удаляй)")
     print()
-    print("Дальше: загрузи в Drive файлы «1» и «2» из этой папки и напиши мне.")
+    print("Дальше: загрузи в Drive оба файла Anarchy_part*.zip и напиши мне.")
+    print("Открывать эти половинки не нужно — они собираются обратно в архив.")
     print("=" * 62)
 
 
