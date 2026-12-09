@@ -97,10 +97,6 @@ jobs:
           python3 tools/ew/fix_jars.py work/BRUH --add-lib \
             "com/zaxxer/hikari:/tmp/hikari:t.me.bruhstudio.bruhfunutils.stashfortune.libs.hikari:work/HikariCP.jar:BruhFunUtils.jar" --apply --out build/bruh/jar-fixes.md | tee build/bruh-jarfix.log
           python3 tools/ew/fix_jars.py work/BRUH --report-missing > build/bruh/missing-classes.txt 2>&1 || true
-          # в сборке dev-сборка Essentials с багом алиасов — ставим официальный релиз
-          python3 tools/ew/swap_jar.py work/BRUH --file plugins/Essentials.jar \
-            --url https://github.com/EssentialsX/Essentials/releases/download/2.22.0/EssentialsX-2.22.0.jar \
-            --expect-name Essentials | tee -a build/bruh-jarfix.log
           python3 tools/ew/audit_pack.py work/BRUH --out build/bruh >/dev/null || true
 
       - name: Собрать архив исправленной сборки

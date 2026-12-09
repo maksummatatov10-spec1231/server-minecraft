@@ -110,6 +110,19 @@ def main(argv=None) -> int:
                 text0 = re.sub(r"(?m)^(modules:\s*)$", rf"\1\n  {mod}: false", text0, count=1)
                 open(p, "w", encoding="utf-8").write(text0)
 
+    # Essentials падает на алиасах отключённых команд (Index -1 out of bounds)
+    p = os.path.join(root, "plugins/Essentials/config.yml")
+    if os.path.exists(p):
+        text0 = open(p, encoding="utf-8", errors="replace").read()
+        m = re.search(r"(?m)^disabled-commands:\s*\r?\n((?:\s*-\s*\S+\s*\r?\n)+)", text0)
+        if m:
+            items = re.findall(r"-\s*(\S+)", m.group(1))
+            log.append(f"- `plugins/Essentials/config.yml` disabled-commands {items} → [] — "
+                       f"из-за них Essentials падал с Index -1 (алиасы команд)")
+            if a.apply:
+                text0 = text0[:m.start()] + "disabled-commands: []\n" + text0[m.end():]
+                open(p, "w", encoding="utf-8", newline="").write(text0)
+
     text = "# Правки по логу запуска\n\n" + ("\n".join(log) if log else "- всё уже соответствует")
     if a.out:
         os.makedirs(os.path.dirname(os.path.abspath(a.out)) or ".", exist_ok=True)
