@@ -440,6 +440,7 @@ def main(argv=None) -> int:
             if miss:
                 print(f"{f}: нет {len(miss)} классов, первый — {miss[0][0]}")
         return 0
+    prelog: list[str] = []
     plug = plugins_dir(a.root)
     for spec in a.add_lib:
         try:
@@ -475,10 +476,13 @@ def main(argv=None) -> int:
                     zout.writestr(new_name, rewrite_class(zl.read(name), old.encode(), new_pkg.encode()))
                     n += 1
         os.replace(tmp, dst)
-        print(f"в {target} добавлено {n} классов из {os.path.basename(libjar)} ({old} → {new_pkg})")
+        prelog.append(f"- `{target}`: добавлено {n} классов из `{os.path.basename(libjar)}` "
+                      f"(`{old}` → `{new_pkg}`)")
 
-    log = repair(a.root, a.apply)
+    log = prelog + repair(a.root, a.apply)
     head = "# Ремонт jar'ов" + ("" if a.apply else " (пробный прогон, без записи)")
+    for line in prelog:
+        print(line)
     text = head + "\n\n" + ("\n".join(log) if log else "- всё в порядке: битых `libraries` нет")
     if a.out:
         os.makedirs(os.path.dirname(os.path.abspath(a.out)) or ".", exist_ok=True)
