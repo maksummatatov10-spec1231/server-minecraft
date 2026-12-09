@@ -3,10 +3,11 @@
 # зайти настоящим клиентом Minecraft 1.21.11 (Xvfb + Mesa) и снять экран.
 #   bash tools/ew/live_pack.sh <корень сборки> <каталог доказательств>
 set -uo pipefail
-SRV="${1:?нужен путь к сборке}"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"   # до cd: путь к tools/ew
+SRV="$(cd "${1:?нужен путь к сборке}" && pwd)" || exit 1
 OUT="${2:-build/evidence}"
-EVID="$OUT"
-mkdir -p "$EVID"
+mkdir -p "$OUT"
+EVID="$(cd "$OUT" && pwd)"                              # абсолютный: после cd он не поедет
 cd "$SRV" || exit 1
 
 echo "eula=true" > eula.txt
@@ -47,7 +48,7 @@ if [ "$DONE" != "1" ]; then
 fi
 
 # живые доказательства: ping + список плагинов
-python3 "$(dirname "$0")/ping.py" 127.0.0.1 "$PORT" 774 > "$EVID/ping.txt" 2>&1 || echo "ping failed"
+python3 "$HERE/ping.py" 127.0.0.1 "$PORT" 774 > "$EVID/ping.txt" 2>&1 || echo "ping failed"
 cat "$EVID/ping.txt"
 grep -E "\] Enabling [A-Za-z0-9_.-]+ v" boot-live.log \
   | sed -E 's/.*\] Enabling ([A-Za-z0-9_.-]+) v.*/\1/' | sort -u > "$EVID/plugins-enabled.txt"
@@ -57,7 +58,7 @@ sha256sum "$CORE" | tee "$EVID/core.sha256"
 
 echo; echo "--- настоящий клиент 1.21.11 ---"
 export EW_CLIENT_JAVA="${EW_CLIENT_JAVA:-${JAVA_HOME_21_X64:-}}"
-python3 "$(dirname "$0")/mcclient.py" --cache "${MC_CACHE:-work/mc-client}" --out "$EVID" \
+python3 "$HERE/mcclient.py" --cache "${MC_CACHE:-$SRV/work/mc-client}" --out "$EVID" \
   --host 127.0.0.1 --port "$PORT" --version 1.21.11 --heap 1500M --user Camera \
   || echo "живой клиент не снял кадры"
 
