@@ -18,6 +18,11 @@ import zipfile
 
 PART1 = os.environ.get("PART1_ID", "1Uu4nQtKGZi8o6iznzdw9Fakfw2SNRisj")
 PART2 = os.environ.get("PART2_ID", "1JvIN3hLaOxM9EH9rKwukTNKZF9b7lSt7")
+# архив уже выложен в GitHub-релиз: раннеру не нужен Drive (он отдаёт 404)
+ARCHIVE_URL = os.environ.get(
+    "ARCHIVE_URL",
+    "https://github.com/maksummatatov10-spec1231/server-minecraft/releases/"
+    "download/arhive/Anarchy.by.Lunacy.1.21.11.zip")
 UA = {"User-Agent": "Mozilla/5.0 (EnderWorld build)"}
 
 
@@ -56,27 +61,45 @@ def main():
     want_a = sys.argv[4] if len(sys.argv) > 4 else ""
 
     os.makedirs(work, exist_ok=True)
-    p1 = os.path.join(work, "part1.zip")
-    p2 = os.path.join(work, "part2.zip")
-    for fid, dest, want, name in ((PART1, p1, want1, "часть 1"),
-                                  (PART2, p2, want2, "часть 2")):
-        if not os.path.exists(dest) or os.path.getsize(dest) < 1 << 20:
-            print(f"скачиваю {name} ({fid}) …", flush=True)
-            drive_download(fid, dest)
-        got = sha256(dest)
-        print(f"  {name}: {os.path.getsize(dest)} байт, sha256 {got}")
-        if want and got != want.lower():
-            raise SystemExit(f"sha256 {name} не совпал: {got} != {want}")
-
     full = os.path.join(work, "archive.zip")
-    with open(full, "wb") as out:
-        for part in (p1, p2):
-            with open(part, "rb") as f:
-                shutil.copyfileobj(f, out, 1 << 20)
-    got = sha256(full)
-    print(f"склеено: {os.path.getsize(full)} байт, sha256 {got}")
+    got = sha256(full) if os.path.exists(full) else ""
+
+    if not (want_a and got == want_a.lower()):
+        # 1) прямая ссылка на релиз GitHub
+        try:
+            print(f"скачиваю архив из релиза: {ARCHIVE_URL}", flush=True)
+            req = urllib.request.Request(ARCHIVE_URL, headers=UA)
+            with urllib.request.urlopen(req, timeout=900) as r, open(full, "wb") as f:
+                shutil.copyfileobj(r, f, 1 << 20)
+            got = sha256(full)
+            print(f"  архив: {os.path.getsize(full)} байт, sha256 {got}")
+        except Exception as exc:                       # noqa: BLE001
+            print(f"релиз недоступен ({exc!r}) — пробую Drive", flush=True)
+            got = ""
+
+    if not (want_a and got == want_a.lower()):
+        # 2) две половины из Drive
+        p1 = os.path.join(work, "part1.zip")
+        p2 = os.path.join(work, "part2.zip")
+        for fid, dest, want, name in ((PART1, p1, want1, "часть 1"),
+                                      (PART2, p2, want2, "часть 2")):
+            if not os.path.exists(dest) or os.path.getsize(dest) < 1 << 20:
+                print(f"скачиваю {name} ({fid}) …", flush=True)
+                drive_download(fid, dest)
+            h = sha256(dest)
+            print(f"  {name}: {os.path.getsize(dest)} байт, sha256 {h}")
+            if want and h != want.lower():
+                raise SystemExit(f"sha256 {name} не совпал: {h} != {want}")
+        with open(full, "wb") as out:
+            for part in (p1, p2):
+                with open(part, "rb") as f:
+                    shutil.copyfileobj(f, out, 1 << 20)
+        got = sha256(full)
+        print(f"склеено: {os.path.getsize(full)} байт, sha256 {got}")
+
     if want_a and got != want_a.lower():
         raise SystemExit(f"sha256 архива не совпал: {got} != {want_a}")
+    print(f"архив проверен: {os.path.getsize(full)} байт")
 
     raw = os.path.join(work, "raw")
     shutil.rmtree(raw, ignore_errors=True)
