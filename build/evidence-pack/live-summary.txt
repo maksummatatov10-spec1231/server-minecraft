@@ -1,11 +1,11 @@
-- Done: 1 (Done (80.629s))
-- ERROR/SEVERE/Exception: 8
+- Done: 1 (Done (115.951s))
+- ERROR/SEVERE/Exception: 9
 - Watchdog thread dump: 0
 - spark (Timed out / NaN): 0
 - grim-datastore (ownership rejected): 0
 - "lost connection: Disconnected": 0
 - версия-заглушка ${project.version}: 5
 - вход клиента в мир (Camera joined): 0
-- клиент дошёл до мира (его лог): 0
+- клиент дошёл до мира (его лог): 1
 - КЛИЕНТ ВОШЁЛ: НЕТ
 - кадров клиента: 1
