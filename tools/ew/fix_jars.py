@@ -129,10 +129,22 @@ def resolve_artifact(coord: str) -> str:
     return f"{base}/{artifact}/{version}/{artifact}-{version}.jar"
 
 
-def classes_of_coord(coord: str) -> str:
-    """Пакет, который должен был появиться из артефакта: берём group + artifact."""
+# координаты, которых нет в публичных Maven-репозиториях (их и чиним);
+# всё остальное Paper спокойно скачивает с Maven Central
+PRIVATE_GROUPS = ("t.me.bruhstudio",)
+
+
+def namespace_of(coord: str) -> str:
+    """Пространство классов, которое даёт артефакт: group/artifact без -libraries/-lib."""
     parts = coord.split(":")
-    return parts[0].replace(".", "/") if parts else ""
+    if len(parts) < 2:
+        return ""
+    base = re.sub(r"-(libraries|lib|core|common)$", "", parts[1])
+    return f"{parts[0].replace('.', '/')}/{base}"
+
+
+def is_private(coord: str) -> bool:
+    return any(coord.startswith(g) for g in PRIVATE_GROUPS)
 
 
 def repair(root: str, apply: bool) -> list[str]:
@@ -148,7 +160,9 @@ def repair(root: str, apply: bool) -> list[str]:
         f = item["file"]
         missing = []
         for coord in item["libraries"]:
-            pkg = classes_of_coord(coord)
+            if not is_private(coord):
+                continue  # публичный артефакт: Paper скачает его сам
+            pkg = namespace_of(coord)
             providers = sorted({o for p, files in owners.items()
                                 if p.startswith(pkg) for o in files if o != f})
             if providers:
@@ -179,6 +193,11 @@ def repair(root: str, apply: bool) -> list[str]:
                         data = strip_libraries(data.decode("utf-8", "replace")).encode("utf-8")
                     zout.writestr(it, data)
                 need = missing_classes(plug, f, providers, pkg)
+                if len(need) > 3000:
+                    log.append(f"  ! подозрительно много классов ({len(need)}) — пропускаю, "
+                               f"проверь неймспейс `{pkg}`")
+                    os.remove(tmp)
+                    continue
                 for name, data in need.items():
                     zout.writestr(name, data)
                 log.append(f"  перенесено классов: {len(need)}")
