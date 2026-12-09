@@ -1,6 +1,6 @@
 # EnderWorld: применённые правки
 
-- ренейм: 282 строк в 681 файлах, 9651 строк копирайт-шапок сохранено
+- ренейм: 782 строк в 681 файлах, 9651 строк копирайт-шапок сохранено
 - server.properties: MOTD = анимированный по буквам градиент
 - телеметрия выключена: bStats, FancyAnalytics, faststats
 - Updater: авто-скачивание сторонних jar отключено
@@ -19,6 +19,7 @@
 - TAB/animations.yml: 6 анимаций градиента × 40 кадров
 - SunLight scoreboard: заголовок + строки на эндер-градиент
 - SunLight tab: заголовок списка игроков на градиент
+- TAB: скорборд переписан (2 варианта) — TPS + пинг, валюта «Эндеры»
 - SunLight animations: foot_1, foot_2, foot_3 — бегущий градиент
 - SunLight scoreboard/animations.yml: 'store' — домен заменён анимированным EnderWorld
 - ClearLag/messages.yml: отсчёт и очистка в эндер-палитре

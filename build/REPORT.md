@@ -2,7 +2,7 @@
 
 ## Сервер поднялся
 
-- Done (54.165s)
+- Done (95.574s)
 - ядро: `Purpur 1.21.11-2568-HEAD@f57bd86 (2026-04-04T22:25:54Z) for Minecraft 1.21.11`
 - `Starting minecraft server version 1.21.11`
 - версия по ping: **Purpur 1.21.11**, protocol `774`
@@ -44,7 +44,7 @@ ARM-TnT  AdvancedPortals  AutoMine  AxShulkers  BeastLib  BeastWithdraw  BetterT
 
 # EnderWorld: применённые правки
 
-- ренейм: 282 строк в 681 файлах, 9651 строк копирайт-шапок сохранено
+- ренейм: 782 строк в 681 файлах, 9651 строк копирайт-шапок сохранено
 - server.properties: MOTD = анимированный по буквам градиент
 - телеметрия выключена: bStats, FancyAnalytics, faststats
 - Updater: авто-скачивание сторонних jar отключено
@@ -63,6 +63,7 @@ ARM-TnT  AdvancedPortals  AutoMine  AxShulkers  BeastLib  BeastWithdraw  BetterT
 - TAB/animations.yml: 6 анимаций градиента × 40 кадров
 - SunLight scoreboard: заголовок + строки на эндер-градиент
 - SunLight tab: заголовок списка игроков на градиент
+- TAB: скорборд переписан (2 варианта) — TPS + пинг, валюта «Эндеры»
 - SunLight animations: foot_1, foot_2, foot_3 — бегущий градиент
 - SunLight scoreboard/animations.yml: 'store' — домен заменён анимированным EnderWorld
 - ClearLag/messages.yml: отсчёт и очистка в эндер-палитре
@@ -76,7 +77,7 @@ ARM-TnT  AdvancedPortals  AutoMine  AxShulkers  BeastLib  BeastWithdraw  BetterT
 
 ## Архив
 
-`b072854380f897be39abc83827d0be2885eacaa2323781a914f8d781463f7fe4  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
+`e27d6af00659824affee42fefee7bd2b6041d4d353ef42234cff7aa5a60ac4b1  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
 
 
 ## Скриншоты
