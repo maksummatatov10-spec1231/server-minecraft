@@ -170,6 +170,10 @@ jobs:
           PROPS=$(find work/BRUH -maxdepth 4 -name server.properties | head -1)
           if [ -z "$PROPS" ]; then echo "server.properties не найден"; find work/BRUH -maxdepth 3 -type d | head -20; exit 0; fi
           SRV=$(dirname "$PROPS")
+          # отчёт о правках — заново перед живым прогоном: файл в ветке мог остаться
+          # от прошлого прогона, и по нему нельзя судить, что применено сейчас
+          python3 tools/ew/fix_bruh.py "$SRV" --apply --out build/evidence/config-fixes.md \
+            | tee build/evidence/config-fixes.log
           MC_CACHE=work/mc-client bash tools/ew/live_pack.sh "$SRV" build/evidence 2>&1 | tee build/live.log
           {
             if [ -f build/evidence/live-summary.txt ]; then cat build/evidence/live-summary.txt; fi
