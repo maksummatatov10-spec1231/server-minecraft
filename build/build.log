@@ -8,7 +8,7 @@
 
 ===== 2/8 ядро Purpur 1.21.11 =====
 последний билд Purpur: 2568
--rw-r--r-- 1 runner runner 57705084 Dec  9 02:59 /home/runner/work/server-minecraft/server-minecraft/build/_dl/purpur-1.21.11-2568.jar
+-rw-r--r-- 1 runner runner 57705084 Dec  9 03:09 /home/runner/work/server-minecraft/server-minecraft/build/_dl/purpur-1.21.11-2568.jar
 b8d5402ef8e38bf60cabc6eeddb3fa18  /home/runner/work/server-minecraft/server-minecraft/build/_dl/purpur-1.21.11-2568.jar
 ядро md5: b8d5402ef8e38bf60cabc6eeddb3fa18 == эталон b8d5402ef8e38bf60cabc6eeddb3fa18
 
@@ -57,11 +57,11 @@ ok adventure-key 4.17.0 <- https://maven-central.storage-download.googleapis.com
 ok examination-api 1.3.0 <- https://maven-central.storage-download.googleapis.com/maven2/net/kyori/examination-api/1.3.0/examination-api-1.3.0.jar
 ok examination-string 1.3.0 <- https://maven-central.storage-download.googleapis.com/maven2/net/kyori/examination-string/1.3.0/examination-string-1.3.0.jar
 total 600
--rw-r--r-- 1 runner runner 396512 Dec  9 03:00 adventure-api-4.17.0.jar
--rw-r--r-- 1 runner runner  11158 Dec  9 03:00 adventure-key-4.17.0.jar
--rw-r--r-- 1 runner runner 160889 Dec  9 03:00 adventure-text-minimessage-4.17.0.jar
--rw-r--r-- 1 runner runner  23446 Dec  9 03:00 examination-api-1.3.0.jar
--rw-r--r-- 1 runner runner  13135 Dec  9 03:00 examination-string-1.3.0.jar
+-rw-r--r-- 1 runner runner 396512 Dec  9 03:09 adventure-api-4.17.0.jar
+-rw-r--r-- 1 runner runner  11158 Dec  9 03:09 adventure-key-4.17.0.jar
+-rw-r--r-- 1 runner runner 160889 Dec  9 03:09 adventure-text-minimessage-4.17.0.jar
+-rw-r--r-- 1 runner runner  23446 Dec  9 03:09 examination-api-1.3.0.jar
+-rw-r--r-- 1 runner runner  13135 Dec  9 03:09 examination-string-1.3.0.jar
 
 ===== 4/8 брендинг, гигиена, миры, замена ядра =====
 # EnderWorld: применённые правки
@@ -78,7 +78,8 @@ total 600
 - Multiverse worlds.yml: убраны записи без папок (world, world_nether, world_the_end) — они создаются заново
 - LunaAirDrop: static-location переведена на spawn (3 дропов)
 - FastAsyncWorldEdit: проверка обновлений выключена
-- проверки обновлений выключены: packetevents, ViaVersion
+- проверки обновлений выключены: ViaVersion
+- FancyHolograms: голограммы спавна — логотип и ссылка на EnderWorld (2 строк)
 - локальные библиотеки для BeastLib: net.kyori:adventure-api:4.17.0, net.kyori:adventure-key:4.17.0, net.kyori:adventure-text-minimessage:4.17.0, net.kyori:examination-api:1.3.0, net.kyori:examination-string:1.3.0
 - TAB/config.yml: header/footer переведены на эндер-градиент
 - TAB/animations.yml: 6 анимаций градиента × 40 кадров
@@ -92,7 +93,7 @@ total 600
 
 
 ===== 5/8 проверка конфигов =====
-YAML проверено: 528, битых: 0
+YAML проверено: 527, битых: 0
 
 ===== 6/8 запуск сервера (Purpur) + ping =====
 level-name=spawn
@@ -115,7 +116,7 @@ VERSION  : Purpur 1.21.11 protocol 774
 PLAYERS  : 0 / 100
 SAMPLE   : []
 status -> /home/runner/work/server-minecraft/server-minecraft/build/evidence/status.json
-сервер оставлен работать (pid 3626) — к нему подключится живой клиент
+сервер оставлен работать (pid 3676) — к нему подключится живой клиент
 готово (сервер жив)
 
 ===== 6b/8 живой клиент Minecraft на виртуальном экране =====
@@ -124,15 +125,16 @@ status -> /home/runner/work/server-minecraft/server-minecraft/build/evidence/sta
 java для клиента: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64/bin/java
 клиент в мире, снимаю экран
   + client-01-spawn.png
+  + client-05-announce.png
   + client-02-tab.png
   + client-03-clean.png
   + client-04-player.png
-снято кадров: 4
+снято кадров: 5
 
 ===== 7/8 превью клиента =====
 превью — настоящий кадр из игры
 
 ===== 8/8 архив результата =====
-архив: /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip · 399480324 байт · файлов 1252
-44ecb669fd6649ef70bcc946438c6db307b8464dcd84a93d6ed03ef83ca36b50  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip
-851M	/home/runner/work/server-minecraft/server-minecraft/work/server
+архив: /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip · 427498984 байт · файлов 1633
+b072854380f897be39abc83827d0be2885eacaa2323781a914f8d781463f7fe4  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip
+916M	/home/runner/work/server-minecraft/server-minecraft/work/server

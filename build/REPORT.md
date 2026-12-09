@@ -2,7 +2,7 @@
 
 ## Сервер поднялся
 
-- Done (52.371s)
+- Done (54.165s)
 - ядро: `Purpur 1.21.11-2568-HEAD@f57bd86 (2026-04-04T22:25:54Z) for Minecraft 1.21.11`
 - `Starting minecraft server version 1.21.11`
 - версия по ping: **Purpur 1.21.11**, protocol `774`
@@ -56,7 +56,8 @@ ARM-TnT  AdvancedPortals  AutoMine  AxShulkers  BeastLib  BeastWithdraw  BetterT
 - Multiverse worlds.yml: убраны записи без папок (world, world_nether, world_the_end) — они создаются заново
 - LunaAirDrop: static-location переведена на spawn (3 дропов)
 - FastAsyncWorldEdit: проверка обновлений выключена
-- проверки обновлений выключены: packetevents, ViaVersion
+- проверки обновлений выключены: ViaVersion
+- FancyHolograms: голограммы спавна — логотип и ссылка на EnderWorld (2 строк)
 - локальные библиотеки для BeastLib: net.kyori:adventure-api:4.17.0, net.kyori:adventure-key:4.17.0, net.kyori:adventure-text-minimessage:4.17.0, net.kyori:examination-api:1.3.0, net.kyori:examination-string:1.3.0
 - TAB/config.yml: header/footer переведены на эндер-градиент
 - TAB/animations.yml: 6 анимаций градиента × 40 кадров
@@ -75,7 +76,7 @@ ARM-TnT  AdvancedPortals  AutoMine  AxShulkers  BeastLib  BeastWithdraw  BetterT
 
 ## Архив
 
-`44ecb669fd6649ef70bcc946438c6db307b8464dcd84a93d6ed03ef83ca36b50  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
+`b072854380f897be39abc83827d0be2885eacaa2323781a914f8d781463f7fe4  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
 
 
 ## Скриншоты
@@ -101,4 +102,9 @@ ARM-TnT  AdvancedPortals  AutoMine  AxShulkers  BeastLib  BeastWithdraw  BetterT
 
 
 ![client-04-player.png](evidence/client-04-player.png)
+
+- `evidence/client-05-announce.png`
+
+
+![client-05-announce.png](evidence/client-05-announce.png)
 
