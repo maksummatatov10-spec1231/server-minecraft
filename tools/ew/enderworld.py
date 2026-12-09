@@ -436,6 +436,7 @@ def main():
     patch_multiverse(root, log)
     clean_multiverse_worlds(root, log)
     fix_airdrops(root, log)
+    quiet_updaters(root, log)
     patch_tab(root, log)
     patch_scoreboard(root, log)
     patch_scoreboard_anim(root, log)
@@ -746,6 +747,22 @@ def fix_airdrops(root, log):
     if fixed:
         log.append(f"LunaAirDrop: static-location переведена на spawn "
                    f"({len(fixed)} дропов)")
+
+
+def quiet_updaters(root, log):
+    """Уведомления об обновлениях плагинов ходят в интернет и в логах дают
+    ошибки (FAWE получает 403 от GitHub API). Выключаем их."""
+    fawe = os.path.join(root, "plugins", "FastAsyncWorldEdit", "config.yml")
+    if os.path.exists(fawe):
+        t = open(fawe, encoding="utf-8", errors="replace").read()
+        t = re.sub(r"^(\s*)snapshot-update-notifications:.*$",
+                   lambda m: m.group(1) + "snapshot-update-notifications: false",
+                   t, flags=re.M)
+        t = re.sub(r"^(\s*)release-update-notifications:.*$",
+                   lambda m: m.group(1) + "release-update-notifications: false",
+                   t, flags=re.M)
+        open(fawe, "w", encoding="utf-8").write(t)
+        log.append("FastAsyncWorldEdit: проверка обновлений выключена")
 
 
 if __name__ == "__main__":
