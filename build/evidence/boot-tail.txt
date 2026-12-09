@@ -1,38 +1,38 @@
-[02:35:58 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.SkinConfigMenu
-[02:35:58 INFO]: [0m[37m[Craftorithm] Converted listener: listener.AuctionListener
-[02:35:58 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
-[02:35:58 INFO]: [0m[37m[Craftorithm] Converted listener: su.nightexpress.excellentenchants.manager.listener.AnvilListener
-[02:35:58 INFO]: [0m[37m[Craftorithm] Converted listener: su.nightexpress.sunlight.module.extras.listener.ExtrasGenericListener
-[02:35:58 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
-[02:35:58 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
-[02:35:58 INFO]: [UltraCosmetics] You are running the latest stable version available on Modrinth for this server version.
-[02:35:58 INFO]: [0m[37m[Craftorithm] Migrated 1 custom fuel(s) to the new 'fuels' list format
-[02:35:58 INFO]: [0m[37m[Craftorithm] Loaded 0 trigger(s) in 1ms
-[02:35:58 INFO]: [0m[37m[Craftorithm] Loaded menu: example_recipe_list
-[02:35:58 INFO]: [0m[37m[Craftorithm] Loaded 1 menu(s) in 4ms
-[02:35:58 INFO]: ------------------------------
-[02:35:58 INFO]: *  - FREE UPDATE AVAILABLE
-[02:35:58 INFO]:  A newer free build is available on Modrinth.
-[02:35:58 INFO]:  
-[02:35:58 INFO]: * FREE
-[02:35:58 INFO]:  > Current: 2.5.7
-[02:35:58 INFO]:  > Latest: 2.5.8
-[02:35:58 INFO]:  
-[02:35:58 INFO]: + BeastWithdrawPlus
-[02:35:58 INFO]:  > Latest: 2.5.9 fix (Premium)
-[02:35:58 INFO]:  > Includes: premium updates + premium support
-[02:35:58 INFO]:  
-[02:35:58 INFO]: > LINKS
-[02:35:58 INFO]:  - Free: https://modrinth.com/plugin/beastwithdraw
-[02:35:58 INFO]:  - Premium: https://www.spigotmc.org/resources/beastwithdraw-plus-multy-withdraw.130867/
-[02:35:58 INFO]: ------------------------------
-[02:35:58 INFO]: [0m[37m[Craftorithm] Parsed 22 recipes in 5ms
-[02:35:58 INFO]: [0m[37m[Craftorithm] Registered 22 recipes in 10ms
-[02:35:58 INFO]: [Craftorithm] Plugin reload!
-[02:35:59 INFO]: New GrimAC version found! Version 2.3.75-b8fbfd7 is available to be downloaded here: https://modrinth.com/plugin/grimac
-[02:36:00 INFO]: [GreatCombat] (GreatCombat) INFO Вы используете устаревшую версию плагина
-[02:36:00 INFO]: [GreatCombat] (GreatCombat) INFO Скачайте новую версию здесь - https://spigotmc.ru/resources/greatcombat.3495/
-[02:36:00 INFO]: [GreatCombat] (GreatCombat) INFO Или используйте /combat update
-[02:34:59 INFO]: [bootstrap] Loading Purpur 1.21.11-2568-HEAD@f57bd86 (2026-04-04T22:25:54Z) for Minecraft 1.21.11
-[02:35:17 INFO]: This server is running Purpur version 1.21.11-2568-HEAD@f57bd86 (2026-04-04T22:25:54Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
-[02:35:58 INFO]: Done (60.058s)! For help, type "help"
+[02:42:24 INFO]: [PlaceholderAPI] Successfully registered external expansion: luckperms [5.4-R2]
+[02:42:24 INFO]: [PlaceholderAPI] Successfully registered external expansion: servertime [3.2]
+[02:42:24 INFO]: [PlaceholderAPI] Successfully registered external expansion: server [2.7.3]
+[02:42:24 INFO]: [PlaceholderAPI] Successfully registered external expansion: player [2.0.9]
+[02:42:24 INFO]: [PlaceholderAPI] Successfully registered external expansion: vault [1.8.3]
+[02:42:24 INFO]: [PlaceholderAPI] Successfully registered external expansion: statistic [2.0.2]
+[02:42:24 INFO]: [PlaceholderAPI] Successfully registered external expansion: localtime [1.2]
+[02:42:24 INFO]: 7 placeholder hook(s) registered!
+[02:42:24 INFO]: ------------------------------
+[02:42:24 INFO]: *  - FREE UPDATE AVAILABLE
+[02:42:24 INFO]:  A newer free build is available on Modrinth.
+[02:42:24 INFO]:  
+[02:42:24 INFO]: * FREE
+[02:42:24 INFO]:  > Current: 2.5.7
+[02:42:24 INFO]:  > Latest: 2.5.8
+[02:42:24 INFO]:  
+[02:42:24 INFO]: + BeastWithdrawPlus
+[02:42:24 INFO]:  > Latest: 2.5.9 fix (Premium)
+[02:42:24 INFO]:  > Includes: premium updates + premium support
+[02:42:24 INFO]:  
+[02:42:24 INFO]: > LINKS
+[02:42:24 INFO]:  - Free: https://modrinth.com/plugin/beastwithdraw
+[02:42:24 INFO]:  - Premium: https://www.spigotmc.org/resources/beastwithdraw-plus-multy-withdraw.130867/
+[02:42:24 INFO]: ------------------------------
+[02:42:24 INFO]: [0m[37m[Craftorithm] Migrated 1 custom fuel(s) to the new 'fuels' list format
+[02:42:24 INFO]: [0m[37m[Craftorithm] Loaded 0 trigger(s) in 0ms
+[02:42:24 INFO]: [0m[37m[Craftorithm] Loaded menu: example_recipe_list
+[02:42:24 INFO]: [0m[37m[Craftorithm] Loaded 1 menu(s) in 3ms
+[02:42:24 INFO]: [0m[37m[Craftorithm] Parsed 22 recipes in 4ms
+[02:42:24 INFO]: [0m[37m[Craftorithm] Registered 22 recipes in 13ms
+[02:42:24 INFO]: [Craftorithm] Plugin reload!
+[02:42:24 INFO]: New GrimAC version found! Version 2.3.75-b8fbfd7 is available to be downloaded here: https://modrinth.com/plugin/grimac
+[02:42:25 INFO]: [GreatCombat] (GreatCombat) INFO Вы используете устаревшую версию плагина
+[02:42:25 INFO]: [GreatCombat] (GreatCombat) INFO Скачайте новую версию здесь - https://spigotmc.ru/resources/greatcombat.3495/
+[02:42:25 INFO]: [GreatCombat] (GreatCombat) INFO Или используйте /combat update
+[02:41:28 INFO]: [bootstrap] Loading Purpur 1.21.11-2568-HEAD@f57bd86 (2026-04-04T22:25:54Z) for Minecraft 1.21.11
+[02:41:46 INFO]: This server is running Purpur version 1.21.11-2568-HEAD@f57bd86 (2026-04-04T22:25:54Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
+[02:42:24 INFO]: Done (57.221s)! For help, type "help"

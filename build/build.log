@@ -8,7 +8,7 @@
 
 ===== 2/8 ядро Purpur 1.21.11 =====
 последний билд Purpur: 2568
--rw-r--r-- 1 runner runner 57705084 Dec  9 02:34 /home/runner/work/server-minecraft/server-minecraft/build/_dl/purpur-1.21.11-2568.jar
+-rw-r--r-- 1 runner runner 57705084 Dec  9 02:41 /home/runner/work/server-minecraft/server-minecraft/build/_dl/purpur-1.21.11-2568.jar
 b8d5402ef8e38bf60cabc6eeddb3fa18  /home/runner/work/server-minecraft/server-minecraft/build/_dl/purpur-1.21.11-2568.jar
 ядро md5: b8d5402ef8e38bf60cabc6eeddb3fa18 == эталон b8d5402ef8e38bf60cabc6eeddb3fa18
 
@@ -57,11 +57,11 @@ ok adventure-key 4.17.0 <- https://maven-central.storage-download.googleapis.com
 ok examination-api 1.3.0 <- https://maven-central.storage-download.googleapis.com/maven2/net/kyori/examination-api/1.3.0/examination-api-1.3.0.jar
 ok examination-string 1.3.0 <- https://maven-central.storage-download.googleapis.com/maven2/net/kyori/examination-string/1.3.0/examination-string-1.3.0.jar
 total 600
--rw-r--r-- 1 runner runner 396512 Dec  9 02:34 adventure-api-4.17.0.jar
--rw-r--r-- 1 runner runner  11158 Dec  9 02:34 adventure-key-4.17.0.jar
--rw-r--r-- 1 runner runner 160889 Dec  9 02:34 adventure-text-minimessage-4.17.0.jar
--rw-r--r-- 1 runner runner  23446 Dec  9 02:34 examination-api-1.3.0.jar
--rw-r--r-- 1 runner runner  13135 Dec  9 02:34 examination-string-1.3.0.jar
+-rw-r--r-- 1 runner runner 396512 Dec  9 02:41 adventure-api-4.17.0.jar
+-rw-r--r-- 1 runner runner  11158 Dec  9 02:41 adventure-key-4.17.0.jar
+-rw-r--r-- 1 runner runner 160889 Dec  9 02:41 adventure-text-minimessage-4.17.0.jar
+-rw-r--r-- 1 runner runner  23446 Dec  9 02:41 examination-api-1.3.0.jar
+-rw-r--r-- 1 runner runner  13135 Dec  9 02:41 examination-string-1.3.0.jar
 
 ===== 4/8 брендинг, гигиена, миры, замена ядра =====
 # EnderWorld: применённые правки
@@ -107,7 +107,7 @@ OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
 OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)
 
 --- старт ---
-сервер поднялся за ~72с
+сервер поднялся за ~68с
 
 --- ping ---
 MOTD RAW : &x&7&B&0&F&E&0E&x&8&F&2&E&E&An&x&A&3&4&D&F&4d&x&B&2&6&E&F&Ae&x&C&0&8&F&F&Dr&x&C&E&A&B&F&FW&x&D&D&C&3&F&Fo&x&D&C&B&F&F&Cr&x&A&B&6&7&E&El&x&7&B&0&F&E&0d &8✦ &#C79FFF1.21.11 &8· &#E8D5FFЭндер-мир
@@ -124,50 +124,51 @@ ItemEditor LWRespawn Libb LuckPerms LunaAirDrop Multiverse-Core MyCommand NBTAPI
 Lib SkinsRestorer StPvpRoom SunLight TAB TimeIsMoney TreexBuyer TreexClans UltraCosmetics Vault ViaBackwards ViaVersion VioTrap WorldGuard ajLeaderboa
 rds nightcore packetevents 
 --- ошибки ---
-0
+1
+Caused by: java.io.IOException: Server returned HTTP response code: 403 for URL: https://api.github.com/repos/retrooper/packetevents/releases/latest
 
 --- хвост консоли ---
-[02:35:58 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.SkinConfigMenu
-[02:35:58 INFO]: [0m[37m[Craftorithm] Converted listener: listener.AuctionListener
-[02:35:58 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
-[02:35:58 INFO]: [0m[37m[Craftorithm] Converted listener: su.nightexpress.excellentenchants.manager.listener.AnvilListener
-[02:35:58 INFO]: [0m[37m[Craftorithm] Converted listener: su.nightexpress.sunlight.module.extras.listener.ExtrasGenericListener
-[02:35:58 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
-[02:35:58 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
-[02:35:58 INFO]: [UltraCosmetics] You are running the latest stable version available on Modrinth for this server version.
-[02:35:58 INFO]: [0m[37m[Craftorithm] Migrated 1 custom fuel(s) to the new 'fuels' list format
-[02:35:58 INFO]: [0m[37m[Craftorithm] Loaded 0 trigger(s) in 1ms
-[02:35:58 INFO]: [0m[37m[Craftorithm] Loaded menu: example_recipe_list
-[02:35:58 INFO]: [0m[37m[Craftorithm] Loaded 1 menu(s) in 4ms
-[02:35:58 INFO]: ------------------------------
-[02:35:58 INFO]: *  - FREE UPDATE AVAILABLE
-[02:35:58 INFO]:  A newer free build is available on Modrinth.
-[02:35:58 INFO]:  
-[02:35:58 INFO]: * FREE
-[02:35:58 INFO]:  > Current: 2.5.7
-[02:35:58 INFO]:  > Latest: 2.5.8
-[02:35:58 INFO]:  
-[02:35:58 INFO]: + BeastWithdrawPlus
-[02:35:58 INFO]:  > Latest: 2.5.9 fix (Premium)
-[02:35:58 INFO]:  > Includes: premium updates + premium support
-[02:35:58 INFO]:  
-[02:35:58 INFO]: > LINKS
-[02:35:58 INFO]:  - Free: https://modrinth.com/plugin/beastwithdraw
-[02:35:58 INFO]:  - Premium: https://www.spigotmc.org/resources/beastwithdraw-plus-multy-withdraw.130867/
-[02:35:58 INFO]: ------------------------------
-[02:35:58 INFO]: [0m[37m[Craftorithm] Parsed 22 recipes in 5ms
-[02:35:58 INFO]: [0m[37m[Craftorithm] Registered 22 recipes in 10ms
-[02:35:58 INFO]: [Craftorithm] Plugin reload!
-[02:35:59 INFO]: New GrimAC version found! Version 2.3.75-b8fbfd7 is available to be downloaded here: https://modrinth.com/plugin/grimac
-[02:36:00 INFO]: [GreatCombat] (GreatCombat) INFO Вы используете устаревшую версию плагина
-[02:36:00 INFO]: [GreatCombat] (GreatCombat) INFO Скачайте новую версию здесь - https://spigotmc.ru/resources/greatcombat.3495/
-[02:36:00 INFO]: [GreatCombat] (GreatCombat) INFO Или используйте /combat update
+[02:42:24 INFO]: [PlaceholderAPI] Successfully registered external expansion: luckperms [5.4-R2]
+[02:42:24 INFO]: [PlaceholderAPI] Successfully registered external expansion: servertime [3.2]
+[02:42:24 INFO]: [PlaceholderAPI] Successfully registered external expansion: server [2.7.3]
+[02:42:24 INFO]: [PlaceholderAPI] Successfully registered external expansion: player [2.0.9]
+[02:42:24 INFO]: [PlaceholderAPI] Successfully registered external expansion: vault [1.8.3]
+[02:42:24 INFO]: [PlaceholderAPI] Successfully registered external expansion: statistic [2.0.2]
+[02:42:24 INFO]: [PlaceholderAPI] Successfully registered external expansion: localtime [1.2]
+[02:42:24 INFO]: 7 placeholder hook(s) registered!
+[02:42:24 INFO]: ------------------------------
+[02:42:24 INFO]: *  - FREE UPDATE AVAILABLE
+[02:42:24 INFO]:  A newer free build is available on Modrinth.
+[02:42:24 INFO]:  
+[02:42:24 INFO]: * FREE
+[02:42:24 INFO]:  > Current: 2.5.7
+[02:42:24 INFO]:  > Latest: 2.5.8
+[02:42:24 INFO]:  
+[02:42:24 INFO]: + BeastWithdrawPlus
+[02:42:24 INFO]:  > Latest: 2.5.9 fix (Premium)
+[02:42:24 INFO]:  > Includes: premium updates + premium support
+[02:42:24 INFO]:  
+[02:42:24 INFO]: > LINKS
+[02:42:24 INFO]:  - Free: https://modrinth.com/plugin/beastwithdraw
+[02:42:24 INFO]:  - Premium: https://www.spigotmc.org/resources/beastwithdraw-plus-multy-withdraw.130867/
+[02:42:24 INFO]: ------------------------------
+[02:42:24 INFO]: [0m[37m[Craftorithm] Migrated 1 custom fuel(s) to the new 'fuels' list format
+[02:42:24 INFO]: [0m[37m[Craftorithm] Loaded 0 trigger(s) in 0ms
+[02:42:24 INFO]: [0m[37m[Craftorithm] Loaded menu: example_recipe_list
+[02:42:24 INFO]: [0m[37m[Craftorithm] Loaded 1 menu(s) in 3ms
+[02:42:24 INFO]: [0m[37m[Craftorithm] Parsed 22 recipes in 4ms
+[02:42:24 INFO]: [0m[37m[Craftorithm] Registered 22 recipes in 13ms
+[02:42:24 INFO]: [Craftorithm] Plugin reload!
+[02:42:24 INFO]: New GrimAC version found! Version 2.3.75-b8fbfd7 is available to be downloaded here: https://modrinth.com/plugin/grimac
+[02:42:25 INFO]: [GreatCombat] (GreatCombat) INFO Вы используете устаревшую версию плагина
+[02:42:25 INFO]: [GreatCombat] (GreatCombat) INFO Скачайте новую версию здесь - https://spigotmc.ru/resources/greatcombat.3495/
+[02:42:25 INFO]: [GreatCombat] (GreatCombat) INFO Или используйте /combat update
 готово
 
 ===== 7/8 превью клиента =====
 written /home/runner/work/server-minecraft/server-minecraft/build/evidence/screenshot.png (1280x800)
 
 ===== 8/8 архив результата =====
-архив: /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip · 418877650 байт · файлов 1578
-d3cb9b6fa22558c279955c933a5e6426ec7dec457a596b9fb9e9ed075f651946  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip
-769M	/home/runner/work/server-minecraft/server-minecraft/work/server
+архив: /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip · 418664722 байт · файлов 1570
+f8e96e459999238479f79c4579d8dc735b6e3bc79bb695a80ca0dcda465ce6e2  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip
+762M	/home/runner/work/server-minecraft/server-minecraft/work/server
