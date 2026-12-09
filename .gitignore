@@ -8,5 +8,3 @@ build/*
 !build/evidence/
 __pycache__/
 build/build.log
-!build/REPORT.md
-!build/evidence/
