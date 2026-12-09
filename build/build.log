@@ -8,7 +8,7 @@
 
 ===== 2/8 ядро Purpur 1.21.11 =====
 последний билд Purpur: 2568
--rw-r--r-- 1 runner runner 57705084 Dec  9 09:25 /home/runner/work/server-minecraft/server-minecraft/build/_dl/purpur-1.21.11-2568.jar
+-rw-r--r-- 1 runner runner 57705084 Dec  9 09:38 /home/runner/work/server-minecraft/server-minecraft/build/_dl/purpur-1.21.11-2568.jar
 b8d5402ef8e38bf60cabc6eeddb3fa18  /home/runner/work/server-minecraft/server-minecraft/build/_dl/purpur-1.21.11-2568.jar
 ядро md5: b8d5402ef8e38bf60cabc6eeddb3fa18 == эталон b8d5402ef8e38bf60cabc6eeddb3fa18
 
@@ -57,11 +57,11 @@ ok adventure-key 4.17.0 <- https://maven-central.storage-download.googleapis.com
 ok examination-api 1.3.0 <- https://maven-central.storage-download.googleapis.com/maven2/net/kyori/examination-api/1.3.0/examination-api-1.3.0.jar
 ok examination-string 1.3.0 <- https://maven-central.storage-download.googleapis.com/maven2/net/kyori/examination-string/1.3.0/examination-string-1.3.0.jar
 total 600
--rw-r--r-- 1 runner runner 396512 Dec  9 09:25 adventure-api-4.17.0.jar
--rw-r--r-- 1 runner runner  11158 Dec  9 09:25 adventure-key-4.17.0.jar
--rw-r--r-- 1 runner runner 160889 Dec  9 09:25 adventure-text-minimessage-4.17.0.jar
--rw-r--r-- 1 runner runner  23446 Dec  9 09:25 examination-api-1.3.0.jar
--rw-r--r-- 1 runner runner  13135 Dec  9 09:25 examination-string-1.3.0.jar
+-rw-r--r-- 1 runner runner 396512 Dec  9 09:38 adventure-api-4.17.0.jar
+-rw-r--r-- 1 runner runner  11158 Dec  9 09:38 adventure-key-4.17.0.jar
+-rw-r--r-- 1 runner runner 160889 Dec  9 09:38 adventure-text-minimessage-4.17.0.jar
+-rw-r--r-- 1 runner runner  23446 Dec  9 09:38 examination-api-1.3.0.jar
+-rw-r--r-- 1 runner runner  13135 Dec  9 09:38 examination-string-1.3.0.jar
 
 ===== 4/8 брендинг, гигиена, миры, замена ядра =====
 # EnderWorld: применённые правки
@@ -117,7 +117,7 @@ VERSION  : Purpur 1.21.11 protocol 774
 PLAYERS  : 0 / 100
 SAMPLE   : []
 status -> /home/runner/work/server-minecraft/server-minecraft/build/evidence/status.json
-сервер оставлен работать (pid 3644) — к нему подключится живой клиент
+сервер оставлен работать (pid 3624) — к нему подключится живой клиент
 готово (сервер жив)
 
 ===== 6b/8 живой клиент Minecraft на виртуальном экране =====
@@ -136,6 +136,6 @@ java для клиента: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.1
 превью — настоящий кадр из игры
 
 ===== 8/8 архив результата =====
-архив: /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip · 428585189 байт · файлов 1631
-fec62ca79c2806bd2954774cbe8b92495d1158e2072f737aaaa2dfdac2d91521  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip
-927M	/home/runner/work/server-minecraft/server-minecraft/work/server
+архив: /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip · 428896244 байт · файлов 1630
+5b8f051db36d7614ac62d8a2ff62509d9d9b3eb21bb1781e3d2d921a38e73d49  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip
+931M	/home/runner/work/server-minecraft/server-minecraft/work/server
