@@ -57,5 +57,7 @@ tail -35 boot.log | tee "$EVID/boot-tail.txt"
 kill "$PID" 2>/dev/null || true
 sleep 6
 kill -9 "$PID" 2>/dev/null || true
+grep -E "Done \(|Running Purpur|This server is running Purpur|Loading Purpur" boot.log \
+  >> "$EVID/boot-tail.txt" 2>/dev/null || true
 cp boot.log "$EVID/boot-server.log" 2>/dev/null || true
 echo "готово"

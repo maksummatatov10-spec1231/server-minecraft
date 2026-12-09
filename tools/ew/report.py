@@ -34,8 +34,15 @@ def main():
     w = lines.append
     w("# Сборка EnderWorld 1.21.11 — результат прогона\n")
     w("## Сервер поднялся\n")
-    done = re.search(r"Done \([^)]*\)", boot)
+    full = read("boot-server.log")
+    done = re.search(r"Done \([^)]*\)", full) or re.search(r"Done \([^)]*\)", boot)
+    core = re.search(r"Loading (Purpur|Paper) [^\n]+", full)
+    started = re.search(r"Starting minecraft server version [\d.]+", full)
     w(f"- {done.group(0) if done else 'строка Done не найдена'}")
+    if core:
+        w(f"- ядро: `{core.group(0).replace('Loading ', '').strip()}`")
+    if started:
+        w(f"- `{started.group(0)}`")
     w(f"- версия по ping: **{(status.get('version') or {}).get('name')}**, "
       f"protocol `{(status.get('version') or {}).get('protocol')}`")
     players = status.get("players") or {}
