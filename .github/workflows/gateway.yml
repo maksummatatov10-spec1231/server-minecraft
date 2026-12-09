@@ -56,6 +56,10 @@ jobs:
           done
           ls -lh server-config/_core || true
           sha256sum server-config/_core/* 2>/dev/null || true
+      - name: Build and boot the server
+        if: always()
+        continue-on-error: true
+        run: bash tools/gateway/boot.sh
       - name: Publish configs into the branch
         if: always()
         run: |
@@ -88,5 +92,5 @@ jobs:
             done
           fi
           cat /tmp/diag.txt
-          { echo "### публикация в ветку"; echo '```'; tail -40 /tmp/diag.txt; echo '```'; } > /tmp/pub.md
+          { echo "### Запуск сервера"; echo '```'; tail -70 gateway-out/BOOT.log 2>/dev/null || echo "нет BOOT.log"; echo '```'; echo "### публикация в ветку"; echo '```'; tail -20 /tmp/diag.txt; echo '```'; } > /tmp/pub.md
           gh issue comment "${ISSUE}" --body-file /tmp/pub.md || true
