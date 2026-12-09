@@ -60,6 +60,23 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+      - name: Закоммитить лог и отчёт в ветку
+        if: always()
+        continue-on-error: true
+        run: |
+          mkdir -p build/evidence
+          git config user.name "arena-ew"
+          git config user.email "ew@arena.local"
+          git add -f build/build.log build/REPORT.md build/evidence 2>/dev/null || true
+          if git diff --cached --quiet; then echo "нечего коммитить"; exit 0; fi
+          git commit -m "ci(ew): лог сборки [skip ci]" || true
+          for k in 1 2 3; do
+            git fetch origin ${GITHUB_REF_NAME} || true
+            git rebase origin/${GITHUB_REF_NAME} || { git rebase --abort || true; }
+            if git push origin HEAD:${GITHUB_REF_NAME}; then echo PUSH_OK; break; fi
+            sleep 3
+          done
+
       - name: Отчёт в issue
         if: always()
         continue-on-error: true

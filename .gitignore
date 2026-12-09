@@ -3,6 +3,10 @@ google_drive/
 !tools/**/*.zip
 _dl/
 work/
-build/
+build/*
 !build/REPORT.md
+!build/evidence/
 __pycache__/
+build/build.log
+!build/REPORT.md
+!build/evidence/
