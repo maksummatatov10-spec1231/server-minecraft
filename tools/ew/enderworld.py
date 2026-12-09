@@ -236,7 +236,7 @@ def patch_tab(root, log):
             '\n'.join(f"      - '{gradient_hash(BRAND, i / 18)}'"
                       for i in range(1)) +
             "\n      - '&8&m                                        '\n"
-            "      - '&#A855F7⚡ &fTPS &7%server_tps_1_colored% &8· &#A855F7⏱ &fПинг &7%player_ping%ms &8· &f%online%&7/&f%max_players%'\n"
+            "      - '&#A855F7⚡ &fTPS &7%tps% &8· &#A855F7⏱ &fПинг &7%ping%ms &8· &f%online%&7/&f%server_max_players%'\n"
             "      - '&8&m                                        '\n")
         footer = ("      - ''\n"
                   "      - '&#A855F7✦ &fСайт: &#E8D5FFenderworld.ru&f · "
@@ -274,9 +274,9 @@ SB_LINES = [
     "<#7B0FE0>▎ <gray>Убийств: <white>%statistic_player_kills%",
     "<#7B0FE0>▎ <gray>Смертей: <white>%statistic_deaths%",
     "",
-    "<#A855F7>⚡ <gray>TPS: <white>%server_tps_1_colored% <#6E6E96>· <#A855F7>⏱ <gray>Пинг: <white>%player_ping%ms",
+    "<#A855F7>⚡ <gray>TPS: <white>%tps% <#6E6E96>· <#A855F7>⏱ <gray>Пинг: <white>%ping%ms",
     "",
-    "%animation:store%",
+    "%animation:site%",
 ]
 
 
@@ -316,7 +316,7 @@ def patch_scoreboard(root, log):
         "    - '<#7B0FE0>▎ <gray>Убийств: <white>%statistic_player_kills%'",
         "    - '<#7B0FE0>▎ <gray>Смертей: <white>%statistic_deaths%'",
         "    - ' '",
-        "    - '<#A855F7>⚡ <gray>TPS: <white>%server_tps_1_colored% <#6E6E96>· <#A855F7>⏱ <gray>Пинг: <white>%player_ping%ms'",
+        "    - '<#A855F7>⚡ <gray>TPS: <white>%tps% <#6E6E96>· <#A855F7>⏱ <gray>Пинг: <white>%ping%ms'",
         "    - ' '",
         "    - '%animation:store%'",
     ]
