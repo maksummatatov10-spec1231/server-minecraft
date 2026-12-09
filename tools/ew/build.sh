@@ -45,7 +45,9 @@ fetch_lib() {
   local dest="$OUT/_libs/$artifact-$version.jar"
   [ -s "$dest" ] && return 0
   for group in net/kyori net/kyori/adventure; do
-    for host in repo1.maven.org/maven2 repo.maven.apache.org/maven2; do
+    for host in maven-central.storage-download.googleapis.com/maven2 \
+                repo1.maven.org/maven2 repo.maven.apache.org/maven2 \
+                repo.codemc.io/repository/maven-public; do
       url="https://$host/$group/$artifact/$version/$artifact-$version.jar"
       if curl -fsSL --retry 2 --retry-delay 3 --max-time 60 -o "$dest" "$url"; then
         echo "ok $artifact $version <- $url"
