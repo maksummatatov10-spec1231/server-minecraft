@@ -2,7 +2,7 @@
 
 ## Сервер поднялся
 
-- Done (52.325s)
+- Done (62.402s)
 - ядро: `Purpur 1.21.11-2568-HEAD@f57bd86 (2026-04-04T22:25:54Z) for Minecraft 1.21.11`
 - `Starting minecraft server version 1.21.11`
 - версия по ping: **Purpur 1.21.11**, protocol `774`
@@ -69,17 +69,11 @@ ARM-TnT  AdvancedPortals  AutoMine  AxShulkers  BeastLib  BeastWithdraw  BetterT
 
 ## Ошибки при загрузке
 
-```
-Caused by: java.io.IOException: Server returned HTTP response code: 403 for URL: https://api.github.com/repos/retrooper/packetevents/releases/latest
-[01:57:32 ERROR]: Error occurred while enabling BeastLib v1.6.22 (Is it up to date?)
-[01:57:32 ERROR]: Error occurred while disabling BeastLib v1.6.22
-[01:57:37 ERROR]: Error occurred while enabling BeastWithdraw v2.5.7 (Is it up to date?)
-Caused by: java.lang.ClassNotFoundException: me.mraxetv.beastlib.commands.builder.ShortCommand
-```
+ошибок в консоли нет
 
 ## Архив
 
-`52f3e1aaf037a4ca2450a3fe80f57be07621db1986f218efcf189ab213df021a  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
+`69b3c5f8b8036aa34b76582089dda560d78852bf044a2d96b3ac6a9c103e3692  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
 
 
 ## Скриншот

@@ -8,7 +8,7 @@
 
 ===== 2/8 ядро Purpur 1.21.11 =====
 последний билд Purpur: 2568
--rw-r--r-- 1 runner runner 57705084 Dec  9 01:56 /home/runner/work/server-minecraft/server-minecraft/build/_dl/purpur-1.21.11-2568.jar
+-rw-r--r-- 1 runner runner 57705084 Dec  9 02:01 /home/runner/work/server-minecraft/server-minecraft/build/_dl/purpur-1.21.11-2568.jar
 b8d5402ef8e38bf60cabc6eeddb3fa18  /home/runner/work/server-minecraft/server-minecraft/build/_dl/purpur-1.21.11-2568.jar
 ядро md5: b8d5402ef8e38bf60cabc6eeddb3fa18 == эталон b8d5402ef8e38bf60cabc6eeddb3fa18
 
@@ -76,6 +76,14 @@ OK   nbtapi-2.16.2.jar                        5808e514107b…
 - SunLight announcers: автоанонсы переведены на бренд/палитру
 
 
+===== 4b/8 библиотеки, которые плагины тянут из сети =====
+total 600
+-rw-r--r-- 1 runner runner 396512 Dec  9 02:01 adventure-api-4.17.0.jar
+-rw-r--r-- 1 runner runner  11158 Dec  9 02:01 adventure-key-4.17.0.jar
+-rw-r--r-- 1 runner runner 160889 Dec  9 02:01 adventure-text-minimessage-4.17.0.jar
+-rw-r--r-- 1 runner runner  23446 Dec  9 02:01 examination-api-1.3.0.jar
+-rw-r--r-- 1 runner runner  13135 Dec  9 02:01 examination-string-1.3.0.jar
+
 ===== 5/8 проверка конфигов =====
 YAML проверено: 527, битых: 0
 
@@ -92,7 +100,7 @@ OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
 OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)
 
 --- старт ---
-сервер поднялся за ~64с
+сервер поднялся за ~76с
 
 --- ping ---
 MOTD RAW : &x&7&B&0&F&E&0E&x&8&F&2&E&E&An&x&A&3&4&D&F&4d&x&B&2&6&E&F&Ae&x&C&0&8&F&F&Dr&x&C&E&A&B&F&FW&x&D&D&C&3&F&Fo&x&D&C&B&F&F&Cr&x&A&B&6&7&E&El&x&7&B&0&F&E&0d &8✦ &#C79FFF1.21.11 &8· &#E8D5FFЭндер-мир
@@ -109,55 +117,50 @@ ItemEditor LWRespawn Libb LuckPerms LunaAirDrop Multiverse-Core MyCommand NBTAPI
 Lib SkinsRestorer StPvpRoom SunLight TAB TimeIsMoney TreexBuyer TreexClans UltraCosmetics Vault ViaBackwards ViaVersion VioTrap WorldGuard ajLeaderboa
 rds nightcore packetevents 
 --- ошибки ---
-5
-Caused by: java.io.IOException: Server returned HTTP response code: 403 for URL: https://api.github.com/repos/retrooper/packetevents/releases/latest
-[01:57:32 ERROR]: Error occurred while enabling BeastLib v1.6.22 (Is it up to date?)
-[01:57:32 ERROR]: Error occurred while disabling BeastLib v1.6.22
-[01:57:37 ERROR]: Error occurred while enabling BeastWithdraw v2.5.7 (Is it up to date?)
-Caused by: java.lang.ClassNotFoundException: me.mraxetv.beastlib.commands.builder.ShortCommand
+0
 
 --- хвост консоли ---
-[01:57:38 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.ConditionEditorMenu
-[01:57:38 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.listeners.EditorListener
-[01:57:38 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.ParticleEditorMenu
-[01:57:38 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.PatternSelectMenu
-[01:57:38 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.AnimationCreatorMenu
-[01:57:38 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.ColorPaletteMenu
-[01:57:38 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.TemplateImportMenu
-[01:57:38 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.PlateSkinCreationMenu
-[01:57:38 INFO]: [0m[37m[Craftorithm] Converted listener: org.jetby.treexBuyer.functions.InventoryPrice
-[01:57:38 INFO]: [0m[37m[Craftorithm] Converted listener: libs.com.ryderbelserion.fusion.paper.builders.gui.types.GuiListener
-[01:57:38 INFO]: [0m[37m[Craftorithm] Converted listener: com.badbones69.crazycrates.paper.listeners.crates.types.CosmicCrateListener
-[01:57:38 INFO]: [0m[37m[Craftorithm] Converted listener: com.badbones69.crazycrates.paper.listeners.crates.types.CosmicCrateListener
-[01:57:38 INFO]: [0m[37m[Craftorithm] Converted listener: su.nightexpress.excellentenchants.manager.listener.EnchantListener
-[01:57:38 INFO]: [0m[37m[Craftorithm] Converted listener: nl.nieuwjaar.itemcooldown.listener.EquipListener
-[01:57:38 INFO]: [0m[37m[Craftorithm] Converted listener: nl.nieuwjaar.itemcooldown.listener.ContainerListener
-[01:57:38 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.SkinCreationMenu
-[01:57:38 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.SkinConfigMenu
-[01:57:38 INFO]: [0m[37m[Craftorithm] Converted listener: listener.AuctionListener
-[01:57:38 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
-[01:57:38 INFO]: [0m[37m[Craftorithm] Converted listener: su.nightexpress.excellentenchants.manager.listener.AnvilListener
-[01:57:38 INFO]: [0m[37m[Craftorithm] Converted listener: su.nightexpress.sunlight.module.extras.listener.ExtrasGenericListener
-[01:57:38 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
-[01:57:38 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
-[01:57:38 INFO]: [0m[37m[Craftorithm] Migrated 1 custom fuel(s) to the new 'fuels' list format
-[01:57:38 INFO]: [0m[37m[Craftorithm] Loaded 0 trigger(s) in 0ms
-[01:57:38 INFO]: [0m[37m[Craftorithm] Loaded menu: example_recipe_list
-[01:57:38 INFO]: [0m[37m[Craftorithm] Loaded 1 menu(s) in 3ms
-[01:57:38 INFO]: [0m[37m[Craftorithm] Parsed 22 recipes in 4ms
-[01:57:38 INFO]: [0m[37m[Craftorithm] Registered 22 recipes in 11ms
-[01:57:38 INFO]: New GrimAC version found! Version 2.3.75-b8fbfd7 is available to be downloaded here: https://modrinth.com/plugin/grimac
-[01:57:38 INFO]: [ajLeaderboards] You are up to date! (2.11.0)
-[01:57:38 INFO]: [Craftorithm] Plugin reload!
-[01:57:39 INFO]: [GreatCombat] (GreatCombat) INFO Вы используете устаревшую версию плагина
-[01:57:39 INFO]: [GreatCombat] (GreatCombat) INFO Скачайте новую версию здесь - https://spigotmc.ru/resources/greatcombat.3495/
-[01:57:39 INFO]: [GreatCombat] (GreatCombat) INFO Или используйте /combat update
+[02:02:43 INFO]: [0m[37m[Craftorithm] Converted listener: org.migrate1337.viotrap.gui.SkinConfigMenu
+[02:02:43 INFO]: [0m[37m[Craftorithm] Converted listener: listener.AuctionListener
+[02:02:43 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
+[02:02:43 INFO]: [0m[37m[Craftorithm] Converted listener: su.nightexpress.excellentenchants.manager.listener.AnvilListener
+[02:02:43 INFO]: [0m[37m[Craftorithm] Converted listener: su.nightexpress.sunlight.module.extras.listener.ExtrasGenericListener
+[02:02:43 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
+[02:02:43 INFO]: [0m[37m[Craftorithm] Converted listener: dev.espi.protectionstones.ListenerClass
+[02:02:43 INFO]: [UltraCosmetics] You are running the latest stable version available on Modrinth for this server version.
+[02:02:43 INFO]: ------------------------------
+[02:02:43 INFO]: *  - FREE UPDATE AVAILABLE
+[02:02:43 INFO]:  A newer free build is available on Modrinth.
+[02:02:43 INFO]:  
+[02:02:43 INFO]: * FREE
+[02:02:43 INFO]:  > Current: 2.5.7
+[02:02:43 INFO]:  > Latest: 2.5.8
+[02:02:43 INFO]:  
+[02:02:43 INFO]: + BeastWithdrawPlus
+[02:02:43 INFO]:  > Latest: 2.5.9 fix (Premium)
+[02:02:43 INFO]:  > Includes: premium updates + premium support
+[02:02:43 INFO]:  
+[02:02:43 INFO]: > LINKS
+[02:02:43 INFO]:  - Free: https://modrinth.com/plugin/beastwithdraw
+[02:02:43 INFO]:  - Premium: https://www.spigotmc.org/resources/beastwithdraw-plus-multy-withdraw.130867/
+[02:02:43 INFO]: ------------------------------
+[02:02:43 INFO]: [0m[37m[Craftorithm] Migrated 1 custom fuel(s) to the new 'fuels' list format
+[02:02:43 INFO]: [0m[37m[Craftorithm] Loaded 0 trigger(s) in 0ms
+[02:02:43 INFO]: [0m[37m[Craftorithm] Loaded menu: example_recipe_list
+[02:02:43 INFO]: [0m[37m[Craftorithm] Loaded 1 menu(s) in 3ms
+[02:02:43 INFO]: [0m[37m[Craftorithm] Parsed 22 recipes in 4ms
+[02:02:43 INFO]: [0m[37m[Craftorithm] Registered 22 recipes in 11ms
+[02:02:43 INFO]: [Craftorithm] Plugin reload!
+[02:02:43 INFO]: New GrimAC version found! Version 2.3.75-b8fbfd7 is available to be downloaded here: https://modrinth.com/plugin/grimac
+[02:02:44 INFO]: [GreatCombat] (GreatCombat) INFO Вы используете устаревшую версию плагина
+[02:02:44 INFO]: [GreatCombat] (GreatCombat) INFO Скачайте новую версию здесь - https://spigotmc.ru/resources/greatcombat.3495/
+[02:02:44 INFO]: [GreatCombat] (GreatCombat) INFO Или используйте /combat update
 готово
 
 ===== 7/8 превью клиента =====
 written /home/runner/work/server-minecraft/server-minecraft/build/evidence/screenshot.png (1280x800)
 
 ===== 8/8 архив результата =====
-архив: /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip · 393597592 байт · файлов 1203
-52f3e1aaf037a4ca2450a3fe80f57be07621db1986f218efcf189ab213df021a  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip
-739M	/home/runner/work/server-minecraft/server-minecraft/work/server
+архив: /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip · 418795279 байт · файлов 1566
+69b3c5f8b8036aa34b76582089dda560d78852bf044a2d96b3ac6a9c103e3692  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip
+769M	/home/runner/work/server-minecraft/server-minecraft/work/server

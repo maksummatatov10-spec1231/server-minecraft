@@ -1,5 +1,0 @@
-Caused by: java.io.IOException: Server returned HTTP response code: 403 for URL: https://api.github.com/repos/retrooper/packetevents/releases/latest
-[01:57:32 ERROR]: Error occurred while enabling BeastLib v1.6.22 (Is it up to date?)
-[01:57:32 ERROR]: Error occurred while disabling BeastLib v1.6.22
-[01:57:37 ERROR]: Error occurred while enabling BeastWithdraw v2.5.7 (Is it up to date?)
-Caused by: java.lang.ClassNotFoundException: me.mraxetv.beastlib.commands.builder.ShortCommand
