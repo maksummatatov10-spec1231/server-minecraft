@@ -34,7 +34,10 @@ jobs:
           fetch-depth: 0
       - name: Probe Drive folder
         continue-on-error: true
-        run: python3 tools/gateway/parts_fetch.py "$PARTS_FOLDER_ID" Anarchy_part1.zip Anarchy_part2.zip MANIFEST.txt || true
+        run: |
+          python3 tools/gateway/parts_fetch.py "$PARTS_FOLDER_ID" Anarchy_part1.zip Anarchy_part2.zip MANIFEST.txt 2>&1 | tee /tmp/probe.txt || true
+          { echo "### Drive folder probe"; echo "\`\`\`"; cat /tmp/probe.txt; echo "\`\`\`"; } > /tmp/probe.md
+          gh issue comment "${ISSUE}" --body-file /tmp/probe.md || true
       - name: Obtain + audit
         run: bash tools/gateway/run.sh
       - name: Include server core jars
