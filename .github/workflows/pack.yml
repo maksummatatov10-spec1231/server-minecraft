@@ -90,6 +90,26 @@ jobs:
           python3 tools/ew/patch_bruh.py work/BRUH --apply --out build/bruh/config-patches.md | tee build/bruh-patch.log
           python3 tools/ew/audit_pack.py work/BRUH --out build/bruh >/dev/null || true
 
+      - name: Собрать архив исправленной сборки
+        continue-on-error: true
+        run: |
+          if [ ! -d work/BRUH ]; then echo "нечего упаковывать"; exit 0; fi
+          python3 tools/ew/pack.py work/BRUH build/BRUHSTUDIO-patched.zip | tee build/pack-zip.log
+
+      - name: Выложить архив в релиз
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f build/BRUHSTUDIO-patched.zip ]; then echo "архива нет"; exit 0; fi
+          gh release view bruhstudio >/dev/null 2>&1 || \
+            gh release create bruhstudio --title "BRUHSTUDIO V3.1 (правленые конфиги)" \
+              --notes "Оригинальное ядро 1.21.11 без замены. Исправлены конфиги, удалены мёртвые папки плагинов."
+          gh release upload bruhstudio build/BRUHSTUDIO-patched.zip --clobber
+          gh release upload bruhstudio build/bruh/INVENTORY.md build/bruh/config-patches.md \
+            build/bruh/config-issues.md build/bruh/configs.zip --clobber || true
+
       - name: Сохранить отчёт
         if: always()
         uses: actions/upload-artifact@v4
