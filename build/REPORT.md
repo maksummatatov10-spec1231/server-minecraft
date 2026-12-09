@@ -2,7 +2,7 @@
 
 ## Сервер поднялся
 
-- Done (57.338s)
+- Done (61.530s)
 - ядро: `Purpur 1.21.11-2568-HEAD@f57bd86 (2026-04-04T22:25:54Z) for Minecraft 1.21.11`
 - `Starting minecraft server version 1.21.11`
 - версия по ping: **Purpur 1.21.11**, protocol `774`
@@ -56,6 +56,7 @@ ARM-TnT  AdvancedPortals  AutoMine  AxShulkers  BeastLib  BeastWithdraw  BetterT
 - Multiverse worlds.yml: убраны записи без папок (world, world_nether, world_the_end) — они создаются заново
 - LunaAirDrop: static-location переведена на spawn (3 дропов)
 - FastAsyncWorldEdit: проверка обновлений выключена
+- проверки обновлений выключены: packetevents, ViaVersion
 - локальные библиотеки для BeastLib: net.kyori:adventure-api:4.17.0, net.kyori:adventure-key:4.17.0, net.kyori:adventure-text-minimessage:4.17.0, net.kyori:examination-api:1.3.0, net.kyori:examination-string:1.3.0
 - TAB/config.yml: header/footer переведены на эндер-градиент
 - TAB/animations.yml: 6 анимаций градиента × 40 кадров
@@ -70,13 +71,11 @@ ARM-TnT  AdvancedPortals  AutoMine  AxShulkers  BeastLib  BeastWithdraw  BetterT
 
 ## Ошибки при загрузке
 
-```
-Caused by: java.io.IOException: Server returned HTTP response code: 403 for URL: https://api.github.com/repos/retrooper/packetevents/releases/latest
-```
+ошибок в консоли нет
 
 ## Архив
 
-`b8155aae2837f677445161cc84c7bef3ef1619b585209835503c2d08f694d1fb  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
+`aecef84e8b16e061316b99541e8222abe97ca1152fb05e201fa79d4d69237018  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
 
 
 ## Скриншот
