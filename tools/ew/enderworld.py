@@ -890,7 +890,7 @@ PASSPORTS = {
     "FancyHolograms": ("голограммы", "plugins/FancyHolograms/holograms.yml"),
     "FancyNpcs": ("NPC", "plugins/FancyNpcs/"),
     "PlaceholderAPI": ("плейсхолдеры для всех остальных", "plugins/PlaceholderAPI/"),
-    "PlayerPoints": ("валюта «Лунары»", "plugins/PlayerPoints/"),
+    "PlayerPoints": ("валюта «Эндеры»", "plugins/PlayerPoints/"),
     "Vault": ("мост экономики/прав", "—"),
     "UltraCosmetics": ("косметика", "plugins/UltraCosmetics/"),
     "SkinsRestorer": ("скины", "plugins/SkinsRestorer/"),
@@ -938,7 +938,7 @@ def write_handbook(root, report_path):
         "меню — `plugins/DeluxeMenus/gui_menus/`",
         "кейсы — `plugins/CrazyCrates/crates/`, `plugins/DonateCase/cases/`",
         "права и донат-группы — LuckPerms (`/lp`)",
-        "экономика — `plugins/ExcellentEconomy` + Vault, валюта «Лунары»",
+        "экономика — `plugins/ExcellentEconomy` + Vault, вторая валюта «Эндеры» (PlayerPoints)",
     ]
     lines += ["- " + q for q in quick]
     lines.append("")

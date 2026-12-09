@@ -1,0 +1,98 @@
+name: pack
+
+# Разбор второй сборки (BRUHSTUDIO V3.1 [PRO].zip), выложенной частями на Google Drive.
+# Запуск: Actions -> pack -> Run workflow, вписать ссылки на части (по одной на строку).
+# Локально то же самое: tools/ew/fetch_pack.py + tools/ew/analyze_pack.py
+
+on:
+  workflow_dispatch:
+    inputs:
+      drive_links:
+        description: 'Ссылки на части сборки (по одной на строку)'
+        required: false
+        type: string
+      archive_url:
+        description: 'Или прямая ссылка на весь архив'
+        required: false
+        type: string
+  push:
+    paths:
+      - 'tools/ew/fetch_pack.py'
+      - 'tools/ew/analyze_pack.py'
+      - '.github/workflows/pack.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pack
+  cancel-in-progress: false
+
+jobs:
+  analyze:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Python-зависимости
+        run: python3 -m pip install --quiet --break-system-packages pyyaml gdown requests
+
+      - name: Скачать сборку (Drive или прямая ссылка)
+        env:
+          LINKS: ${{ inputs.drive_links }}
+          URL: ${{ inputs.archive_url }}
+        run: |
+          mkdir -p work build
+          if [ -n "${URL:-}" ]; then
+            echo "качаю по прямой ссылке"
+            curl -fL --retry 3 --retry-delay 5 -o work/pack.zip "$URL"
+          elif [ -n "${LINKS:-}" ]; then
+            printf '%s\n' "$LINKS" > work/links.txt
+            python3 tools/ew/fetch_pack.py work/links.txt --dir work/parts --join
+            mv work/parts/pack.zip work/pack.zip 2>/dev/null || true
+          else
+            echo "нет входных ссылок — разбирать нечего"; exit 0
+          fi
+          ls -lh work/pack.zip
+          sha256sum work/pack.zip | tee build/pack.sha256
+
+      - name: Распаковать и разобрать
+        run: |
+          if [ ! -f work/pack.zip ]; then echo "архива нет"; exit 0; fi
+          python3 tools/ew/analyze_pack.py unpack work/pack.zip work/BRUH
+          python3 tools/ew/analyze_pack.py analyze work/BRUH --out build/bruh | tee build/bruh.log
+
+      - name: Проверить YAML во всех конфигах
+        run: |
+          if [ ! -d work/BRUH ]; then exit 0; fi
+          python3 tools/ew/check_yaml.py work/BRUH build/bruh-yaml.txt || true
+
+      - name: Сохранить отчёт
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pack-analysis
+          path: |
+            build/bruh/**
+            build/bruh.log
+            build/bruh-yaml.txt
+            build/pack.sha256
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Отчёт в issue
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo "### Разбор второй сборки"; echo;
+            if [ -f build/bruh/INVENTORY.md ]; then head -c 40000 build/bruh/INVENTORY.md; fi;
+            if [ -f build/bruh-yaml.txt ]; then echo; echo '```'; tail -30 build/bruh-yaml.txt; echo '```'; fi; } > /tmp/c.md
+          gh issue comment 1 --body-file /tmp/c.md || true
