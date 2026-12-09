@@ -8,7 +8,15 @@ DIR="$(dirname "$0")"
 mkdir -p "${ARCHIVE_DIR:-.gateway-work}"
 ZIP="${ARCHIVE_DIR:-.gateway-work}/archive.zip"
 
-if [ -n "${ARCHIVE_URL:-}" ]; then
+if [ -n "${PARTS_FOLDER_ID:-}" ]; then
+  echo "source: Google Drive folder $PARTS_FOLDER_ID (parts: ${PARTS:-})"
+  mkdir -p .gateway-work/parts
+  for name in ${PARTS:-}; do
+    python3 "$DIR/drive_fetch.py" "$name" ".gateway-work/parts/$name" || exit 1
+  done
+  echo "joining parts"
+  cat .gateway-work/parts/* > "$ZIP"
+elif [ -n "${ARCHIVE_URL:-}" ]; then
   echo "source: ARCHIVE_URL"
   curl -L --fail --retry 3 --max-time 1800 -o "$ZIP" "$ARCHIVE_URL"
 elif [ -n "${ARCHIVE_ID:-}" ]; then

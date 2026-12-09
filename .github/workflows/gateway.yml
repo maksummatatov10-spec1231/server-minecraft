@@ -32,6 +32,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Probe Drive folder
+        continue-on-error: true
+        run: python3 tools/gateway/parts_fetch.py "$PARTS_FOLDER_ID" Anarchy_part1.zip Anarchy_part2.zip MANIFEST.txt || true
       - name: Obtain + audit
         run: bash tools/gateway/run.sh
       - name: Include server core jars
