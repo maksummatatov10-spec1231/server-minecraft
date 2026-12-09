@@ -733,8 +733,13 @@ def fix_airdrops(root, log):
             continue
         path = os.path.join(base, name)
         text = open(path, encoding="utf-8", errors="replace").read()
+        # и static-location, и сохранённое состояние (org.bukkit.Location)
         new = re.sub(r"(static-location:[ \t]*\r?\n[ \t]+world:[ \t]*)(\S+)",
                      lambda m: m.group(1) + "spawn", text)
+        new = re.sub(r"(\n[ \t]+world:[ \t]*)(world|world_nether|world_the_end)\b",
+                     lambda m: m.group(1) + "spawn", new)
+        new = re.sub(r"^(air-spawn-world:[ \t]*)\S+", lambda m: m.group(1) + "spawn",
+                     new, flags=re.M)
         if new != text:
             open(path, "w", encoding="utf-8").write(new)
             fixed.append(name)
