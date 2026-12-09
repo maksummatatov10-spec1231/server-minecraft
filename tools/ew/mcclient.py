@@ -345,6 +345,15 @@ def main(argv=None):
 
     size = tuple(int(x) for x in a.size.lower().split("x"))
     os.makedirs(a.out, exist_ok=True)
+    # кадры прошлого прогона не должны выдать себя за доказательство этого:
+    # удаляем до запуска, а не после
+    for old in ("client-01-spawn.png", "client-02-tab.png", "client-03-clean.png",
+                "client-04-player.png", "client-05-announce.png", "screenshot-client.png",
+                "client-joined.txt"):
+        try:
+            os.remove(os.path.join(a.out, old))
+        except OSError:
+            pass
     meta = prepare(a.cache, a.version)
 
     java = client_java()
@@ -410,6 +419,11 @@ def main(argv=None):
                 if JOINED.search(text):
                     joined = True
                     break
+                if "Joining world" in text and time.time() > deadline - a.join_timeout + 180:
+                    # 3 минуты в «Joining world» — обычно обязательный ресурспак
+                    reason = ("застрял на входе в мир (Joining world): чаще всего "
+                              "обязательный ресурспак с внешнего хостинга")
+                    break
                 m = FAILED.search(text)
                 if m:
                     reason = m.group(0)
@@ -418,6 +432,13 @@ def main(argv=None):
 
         if not joined:
             shot(display, size, os.path.join(a.out, "client-fail.png"), env)
+            try:
+                with open(log_path, encoding="utf-8", errors="replace") as f:
+                    tail = f.read()[-4000:]
+                print("--- хвост лога клиента ---", flush=True)
+                print(tail, flush=True)
+            except OSError:
+                pass
             raise SystemExit(f"клиент не зашёл: {reason}")
 
         print("клиент в мире, снимаю экран", flush=True)
@@ -446,6 +467,9 @@ def main(argv=None):
 
         if shots:
             shutil.copyfile(shots[0], os.path.join(a.out, "screenshot-client.png"))
+            with open(os.path.join(a.out, "client-joined.txt"), "w", encoding="utf-8") as f:
+                f.write(f"клиент {a.version} вошёл в мир на порт {a.port} ({a.host}), "
+                        f"кадров: {len(shots)}, время: {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}\n")
         print(f"снято кадров: {len(shots)}", flush=True)
     finally:
         for proc in (client, xvfb):

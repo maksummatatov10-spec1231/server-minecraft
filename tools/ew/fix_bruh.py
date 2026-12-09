@@ -22,6 +22,9 @@ WANTED = {
     "pause-when-empty-seconds": ("0", "на паузе сервер не тикает: spark ждёт статистику мира, "
                                      "вход игрока зависает (в логе — Disconnected после 4-5 с логина)"),
     "enforce-secure-profile": ("false", "offline-сборка: требование подписанного профиля несовместимо с online-mode=false"),
+    # Ресурспак обязателен и лежит на Dropbox: при недоступности ссылки игрока просто
+    # не пускает в мир (в логе — вход и следом «lost connection: Disconnected»)
+    "require-resource-pack": ("false", "обязательный ресурспак с внешнего хостинга блокирует вход"),
 }
 
 # модуль BruhFunUtils, которому нужна отсутствующая в сборке библиотека
@@ -228,6 +231,20 @@ def main(argv=None) -> int:
                 if a.apply:
                     with open(p, "a", encoding="utf-8") as f:
                         f.write("\ndatabase:\n  enabled: false\n")
+
+    # TerraformGenerator валит генерацию чанков ошибкой «plugin classloader … zip file closed»
+    # (в логе живого прогона — ChunkTaskScheduler ×2). Мир грузим ванильно:
+    # генератор для мира убираем, сам плагин остаётся в сборке.
+    p = os.path.join(root, "bukkit.yml")
+    if os.path.exists(p):
+        text0 = open(p, encoding="utf-8", errors="replace").read()
+        m = re.search(r"(?m)^(\s+)generator:\s*TerraformGenerator\s*$", text0)
+        if m:
+            log.append("- `bukkit.yml` `generator: TerraformGenerator → generator: null` — "
+                       "генератор падал на чанках с «zip file closed» (ChunkTaskScheduler ERROR)")
+            if a.apply:
+                text0 = text0[:m.start()] + f"{m.group(1)}generator: null" + text0[m.end():]
+                open(p, "w", encoding="utf-8", newline="").write(text0)
 
     text = "# Правки по логу запуска\n\n" + ("\n".join(log) if log else "- всё уже соответствует")
     if a.out:

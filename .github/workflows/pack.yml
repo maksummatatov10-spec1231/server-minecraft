@@ -207,13 +207,24 @@ jobs:
           gh release upload bruhstudio build/bruh/INVENTORY.md build/bruh/config-patches.md \
             build/bruh/config-issues.md build/bruh/configs.zip \
             build/bruh/jar-fixes.md build/bruh/log-fixes.md --clobber || true
-          # доказательства живой проверки: настоящий клиент 1.21.11
-          gh release upload bruhstudio build/evidence/client-01-spawn.png \
-            build/evidence/client-02-tab.png build/evidence/client-03-clean.png \
-            build/evidence/client-04-player.png build/evidence/client-05-announce.png \
-            --clobber || true
-          cp build/evidence/client-01-spawn.png build/screenshot.png 2>/dev/null || true
-          gh release upload bruhstudio build/screenshot.png --clobber || true
+          # доказательства живой проверки: только кадры ЭТОГО прогона и только если
+          # настоящий клиент действительно вошёл в мир (иначе чужие картинки
+          # выдавались за доказательство — так уже случилось один раз)
+          if grep -q "КЛИЕНТ ВОШЁЛ: да" build/evidence/live-summary.txt 2>/dev/null; then
+            gh release upload bruhstudio build/evidence/client-01-spawn.png \
+              build/evidence/client-02-tab.png build/evidence/client-03-clean.png \
+              build/evidence/client-04-player.png build/evidence/client-05-announce.png \
+              build/evidence/client-joined.txt --clobber || true
+            cp build/evidence/client-01-spawn.png build/screenshot.png
+            gh release upload bruhstudio build/screenshot.png --clobber || true
+          else
+            echo "клиент не вошёл — кадры не публикую, чтобы не выдать чужие за доказательство"
+            # убираем прошлые скриншоты из релиза
+            for f in client-01-spawn.png client-02-tab.png client-03-clean.png \
+                     client-04-player.png client-05-announce.png screenshot.png; do
+              gh release delete-asset bruhstudio "$f" -y 2>/dev/null || true
+            done
+          fi
           tail -c 60000 build/evidence/boot-live-server.log > build/boot.log 2>/dev/null || true
           gh release upload bruhstudio build/boot.log --clobber || true
           gh release upload bruhstudio build/evidence/ping.txt build/evidence/live-summary.txt \

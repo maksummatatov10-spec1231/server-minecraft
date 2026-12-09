@@ -11,7 +11,9 @@ EVID="$(cd "$OUT" && pwd)"                              # абсолютный: 
 # каталог мог приехать из репозитория с кадрами прошлого прогона —
 # иначе «кадров клиента» считает чужие файлы и доказательство становится ложным
 rm -f "$EVID"/client-*.png "$EVID"/screenshot*.png "$EVID"/client.log \
-      "$EVID"/live-summary.txt "$EVID"/ping.txt "$EVID"/boot-live-server.log
+      "$EVID"/live-summary.txt "$EVID"/ping.txt "$EVID"/boot-live-server.log \
+      "$EVID"/client-joined.txt "$EVID"/client-fail*.log "$EVID"/client-attempt*.log
+ls "$EVID"/client-*.png 2>/dev/null && { echo "старые кадры не удалились — стоп"; exit 1; } || true
 cd "$SRV" || exit 1
 
 echo "eula=true" > eula.txt
@@ -63,8 +65,10 @@ sha256sum "$CORE" | tee "$EVID/core.sha256"
 echo; echo "--- настоящий клиент 1.21.11 ---"
 export EW_CLIENT_JAVA="${EW_CLIENT_JAVA:-${JAVA_HOME_21_X64:-}}"
 CLIENT_OK=0
-for attempt in 1 2; do
+for attempt in 1; do
   echo "попытка входа $attempt"
+  # больше одной попытки не делаем: второй прогон клиента с тем же каталогом
+  # ломает доказательства (старые кадры от другого сервера)
   if python3 "$HERE/mcclient.py" --cache "${MC_CACHE:-$SRV/work/mc-client}" --out "$EVID" \
        --host 127.0.0.1 --port "$PORT" --version 1.21.11 --heap 1500M --user Camera \
        --join-timeout 300 2>&1 | tee "$EVID/client-attempt-$attempt.log"; then
@@ -73,12 +77,14 @@ for attempt in 1 2; do
   fi
   echo "попытка $attempt не удалась"
   [ -f "$EVID/client.log" ] && cp "$EVID/client.log" "$EVID/client-fail-$attempt.log"
+  break
   # сервер мог уйти в паузу после неудачного входа — снимаем её и пробуем снова
   sed -i 's/^pause-when-empty-seconds=.*/pause-when-empty-seconds=0/' server.properties 2>/dev/null || true
   sleep 10
 done
 # кадр считается доказательством, только если он снят этим прогоном
 if [ ! -f "$EVID/client-01-spawn.png" ]; then CLIENT_OK=0; fi
+if ! grep -q "порт $PORT" "$EVID/client-joined.txt" 2>/dev/null; then CLIENT_OK=0; fi
 echo "--- лог клиента (почему не вошёл, если не вошёл) ---"
 if [ -f "$EVID/client.log" ]; then
   tail -c 6000 "$EVID/client.log"
@@ -88,7 +94,6 @@ if [ -f "$EVID/client.log" ]; then
 else
   echo "лога клиента нет — mcclient не стартовал"
 fi
-if [ "$CLIENT_OK" = "1" ]; then echo "КЛИЕНТ ВОШЁЛ" > "$EVID/client-joined.txt"; fi
 
 echo; echo "--- остановка сервера ---"
 kill "$PID" 2>/dev/null || true
