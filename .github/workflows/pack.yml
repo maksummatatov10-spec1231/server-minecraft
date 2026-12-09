@@ -164,11 +164,22 @@ jobs:
             if [ -f build/evidence/live-summary.txt ]; then cat build/evidence/live-summary.txt; fi
             echo
             echo '```'
-            grep -E "Done \(|ERROR|SEVERE|Caused by|Could not load plugin|not responded|lost connection|Disconnected" \
-              build/evidence/boot-live-server.log 2>/dev/null | head -60 || echo "лога нет"
+            grep -E "Done \(|ERROR|SEVERE|Caused by|Could not load plugin|not responded|lost connection|Disconnected|joined the game" \
+              build/evidence/boot-live-server.log 2>/dev/null | head -40 || echo "лога нет"
+            echo
+            echo "--- лог клиента (вход) ---"
+            grep -aoE "Setting user|Connecting to|Environment|Loaded [0-9]+ advancements|Couldn't connect[^\"]*|Failed to connect[^\"]*|GLFW error[^\"]*|Exception[^\"]{0,120}" \
+              build/evidence/client.log 2>/dev/null | tail -20 || echo "лог клиента пуст"
             echo '```'
           } > /tmp/live-body.md
           { echo "### Живой прогон второй сборки (клиент 1.21.11)"; echo; cat /tmp/live-body.md; } > /tmp/live-comment.md
+          { echo "# Живая проверка сборки BRUHSTUDIO"; echo;
+            echo "Сервер поднят из этого же архива, в него зашёл настоящий клиент Minecraft 1.21.11"; echo;
+            cat build/evidence/live-summary.txt 2>/dev/null || echo "сводки нет"; echo;
+            echo '```';
+            grep -E "Done \(|This server is running|Starting minecraft server version|joined the game" \
+              build/evidence/boot-live-server.log 2>/dev/null | head -10;
+            echo '```'; } > build/live-report.md
           gh issue comment 1 --body-file /tmp/live-comment.md || true
 
       - name: Выложить архив в релиз
@@ -195,7 +206,7 @@ jobs:
           tail -c 60000 build/evidence/boot-live-server.log > build/boot.log 2>/dev/null || true
           gh release upload bruhstudio build/boot.log --clobber || true
           gh release upload bruhstudio build/evidence/ping.txt build/evidence/live-summary.txt \
-            --clobber || true
+            build/live-report.md --clobber || true
 
       - name: Отчёт разбора в ветку
         if: always()

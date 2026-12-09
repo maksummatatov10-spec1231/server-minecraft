@@ -8,6 +8,10 @@ SRV="$(cd "${1:?нужен путь к сборке}" && pwd)" || exit 1
 OUT="${2:-build/evidence}"
 mkdir -p "$OUT"
 EVID="$(cd "$OUT" && pwd)"                              # абсолютный: после cd он не поедет
+# каталог мог приехать из репозитория с кадрами прошлого прогона —
+# иначе «кадров клиента» считает чужие файлы и доказательство становится ложным
+rm -f "$EVID"/client-*.png "$EVID"/screenshot*.png "$EVID"/client.log \
+      "$EVID"/live-summary.txt "$EVID"/ping.txt "$EVID"/boot-live-server.log
 cd "$SRV" || exit 1
 
 echo "eula=true" > eula.txt
@@ -58,9 +62,33 @@ sha256sum "$CORE" | tee "$EVID/core.sha256"
 
 echo; echo "--- настоящий клиент 1.21.11 ---"
 export EW_CLIENT_JAVA="${EW_CLIENT_JAVA:-${JAVA_HOME_21_X64:-}}"
-python3 "$HERE/mcclient.py" --cache "${MC_CACHE:-$SRV/work/mc-client}" --out "$EVID" \
-  --host 127.0.0.1 --port "$PORT" --version 1.21.11 --heap 1500M --user Camera \
-  || echo "живой клиент не снял кадры"
+CLIENT_OK=0
+for attempt in 1 2; do
+  echo "попытка входа $attempt"
+  if python3 "$HERE/mcclient.py" --cache "${MC_CACHE:-$SRV/work/mc-client}" --out "$EVID" \
+       --host 127.0.0.1 --port "$PORT" --version 1.21.11 --heap 1500M --user Camera \
+       --join-timeout 300 2>&1 | tee "$EVID/client-attempt-$attempt.log"; then
+    CLIENT_OK=1
+    break
+  fi
+  echo "попытка $attempt не удалась"
+  [ -f "$EVID/client.log" ] && cp "$EVID/client.log" "$EVID/client-fail-$attempt.log"
+  # сервер мог уйти в паузу после неудачного входа — снимаем её и пробуем снова
+  sed -i 's/^pause-when-empty-seconds=.*/pause-when-empty-seconds=0/' server.properties 2>/dev/null || true
+  sleep 10
+done
+# кадр считается доказательством, только если он снят этим прогоном
+if [ ! -f "$EVID/client-01-spawn.png" ]; then CLIENT_OK=0; fi
+echo "--- лог клиента (почему не вошёл, если не вошёл) ---"
+if [ -f "$EVID/client.log" ]; then
+  tail -c 6000 "$EVID/client.log"
+  echo
+  grep -aoE "Couldn't connect[^\"]*|Failed to connect[^\"]*|GLFW error[^\"]*|No supported graphics backend|UnsupportedClassVersionError|OutOfMemoryError|java.lang.[A-Za-z.]+Exception[^\"]*" \
+    "$EVID/client.log" | sort -u | head -10
+else
+  echo "лога клиента нет — mcclient не стартовал"
+fi
+if [ "$CLIENT_OK" = "1" ]; then echo "КЛИЕНТ ВОШЁЛ" > "$EVID/client-joined.txt"; fi
 
 echo; echo "--- остановка сервера ---"
 kill "$PID" 2>/dev/null || true
@@ -69,14 +97,18 @@ kill -9 "$PID" 2>/dev/null || true
 rm -f live.pid
 cp boot-live.log "$EVID/boot-live-server.log" 2>/dev/null || true
 
-ERRORS=$(grep -cE "ERROR|SEVERE|Exception" boot-live.log 2>/dev/null || echo 0)
-SHOTS=$(ls "$EVID"/client-*.png 2>/dev/null | wc -l)
-WATCHDOG=$(grep -c "Thread dump" boot-live.log 2>/dev/null || echo 0)
-SPARK=$(grep -cE "spark\] (Timed out|NumberFormatException)" boot-live.log 2>/dev/null || echo 0)
-GRIMDB=$(grep -cE "grim-datastore.*(rejected|pausing)" boot-live.log 2>/dev/null || echo 0)
-KICKED=$(grep -cE "lost connection: Disconnected" boot-live.log 2>/dev/null || echo 0)
-PLACEHOLDER=$(grep -c '\${project.version}' boot-live.log 2>/dev/null || echo 0)
-JOINED=$(grep -cE "Camera joined the game|Camera\[/" boot-live.log 2>/dev/null || echo 0)
+# счётчики: grep -c всегда печатает ровно одно число (иначе в сводку попадали
+# многозначные «0\n0» от `|| echo 0` и доказательство становилось нечитаемым)
+cnt() { local f="$1"; shift; if [ -f "$f" ]; then grep -cE "$@" "$f" 2>/dev/null | head -1; else echo 0; fi; }
+ERRORS=$(cnt boot-live.log "ERROR|SEVERE|Exception")
+SHOTS=$(ls "$EVID"/client-*.png 2>/dev/null | wc -l | tr -d ' ')
+WATCHDOG=$(cnt boot-live.log "Thread dump")
+SPARK=$(cnt boot-live.log "spark\] (Timed out|NumberFormatException)")
+GRIMDB=$(cnt boot-live.log "grim-datastore.*(rejected|pausing)")
+KICKED=$(cnt boot-live.log "lost connection: Disconnected")
+PLACEHOLDER=$(cnt boot-live.log '\$\{project\.version\}')
+JOINED=$(cnt boot-live.log "Camera joined the game")
+CLIENT_LOG_JOIN=$(cnt "$EVID/client.log" "Loaded [0-9]+ advancements|Connecting to 127.0.0.1")
 echo "ERROR/Exception: $ERRORS, кадров клиента: $SHOTS"
 tail -c 60000 boot-live.log > "$EVID/boot-live-tail.txt"
 {
@@ -88,6 +120,8 @@ tail -c 60000 boot-live.log > "$EVID/boot-live-tail.txt"
   echo "- \"lost connection: Disconnected\": $KICKED"
   echo "- версия-заглушка \${project.version}: $PLACEHOLDER"
   echo "- вход клиента в мир (Camera joined): $JOINED"
+  echo "- клиент дошёл до мира (его лог): $CLIENT_LOG_JOIN"
+  echo "- КЛИЕНТ ВОШЁЛ: $([ "$CLIENT_OK" = "1" ] && echo да || echo НЕТ)"
   echo "- кадров клиента: $SHOTS"
 } > "$EVID/live-summary.txt"
 cat "$EVID/live-summary.txt"
