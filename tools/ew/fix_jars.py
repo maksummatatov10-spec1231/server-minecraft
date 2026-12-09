@@ -155,6 +155,7 @@ def repair(root: str, apply: bool) -> list[str]:
     if not plug:
         return ["папки plugins нет — нечего чинить"]
     log: list[str] = []
+    repaired: set[str] = set()
     info, owners = scan(plug)
 
     for item in info:
@@ -205,6 +206,7 @@ def repair(root: str, apply: bool) -> list[str]:
                     zout.writestr(name, data)
                 log.append(f"  перенесено классов: {len(need)}")
             os.replace(tmp, src)
+            repaired.add(f)
             log.append(f"  пересобран `{f}` (оригинал в `plugins/{BACKUP}/`)")
 
     # добираем классы, которые нужны уже починенным jar'ам, но лежат в других плагинах
