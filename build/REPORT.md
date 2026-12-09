@@ -2,7 +2,7 @@
 
 ## Сервер поднялся
 
-- Done (56.201s)
+- Done (57.338s)
 - ядро: `Purpur 1.21.11-2568-HEAD@f57bd86 (2026-04-04T22:25:54Z) for Minecraft 1.21.11`
 - `Starting minecraft server version 1.21.11`
 - версия по ping: **Purpur 1.21.11**, protocol `774`
@@ -76,7 +76,7 @@ Caused by: java.io.IOException: Server returned HTTP response code: 403 for URL:
 
 ## Архив
 
-`f8b6fd2ffe74b78dbb3982dcdcda1eaf8fcfeb883af18ee3abb9f07770964354  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
+`b8155aae2837f677445161cc84c7bef3ef1619b585209835503c2d08f694d1fb  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
 
 
 ## Скриншот
