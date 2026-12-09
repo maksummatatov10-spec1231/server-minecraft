@@ -1,0 +1,276 @@
+#!/usr/bin/env python3
+"""Ремонт jar'ов сборки: битые `libraries` и заглушки версий в plugin.yml.
+
+`BruhFunUtils` объявляет в plugin.yml библиотеку `t.me.bruhstudio:bruhfunutils-libraries`,
+которой нет ни в одном публичном репозитории Maven. Paper падает на её резолве
+(«Error resolving libraries»), плагин не включается, а `BruhFunEvents` следом падает
+с `NoClassDefFoundError: ...bruhfunutils.module.ModuleContext`.
+
+Лечение: если нужные классы библиотеки лежат в другом jar этой же сборки,
+переносим их внутрь сломанного jar'а и чистим `libraries` в его plugin.yml.
+Оригинал сохраняем в `plugins/_backup/`.
+
+    python3 tools/ew/fix_jars.py <корень сборки> [--apply]
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import shutil
+import sys
+import zipfile
+
+BACKUP = "_backup"
+SIGN = ("META-INF/MANIFEST.MF",)
+
+
+def plugins_dir(root: str) -> str | None:
+    for d in (os.path.join(root, "plugins"), *[os.path.join(root, x, "plugins")
+                                               for x in os.listdir(root) if os.path.isdir(os.path.join(root, x))]):
+        if os.path.isdir(d):
+            return d
+    return None
+
+
+def read_simpleyml(text: str) -> dict:
+    """plugin.yml — простой YAML; берём только нужные ключи, без зависимостей."""
+    out: dict[str, object] = {}
+    lines = text.splitlines()
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        m = re.match(r"^([A-Za-z0-9_.-]+):\s*(.*)$", line)
+        if m:
+            key, val = m.group(1), m.group(2).strip()
+            if val == "" and i + 1 < len(lines) and lines[i + 1].lstrip().startswith("-"):
+                items, j = [], i + 1
+                while j < len(lines) and lines[j].lstrip().startswith("-"):
+                    items.append(lines[j].lstrip()[1:].strip().strip("'\""))
+                    j += 1
+                out[key] = items
+                i = j
+                continue
+            out[key] = val.strip("'\"")
+        i += 1
+    return out
+
+
+def jar_plugin_yml(z: zipfile.ZipFile) -> tuple[str, str] | tuple[None, None]:
+    for name in z.namelist():
+        if name.endswith("plugin.yml") and name.count("/") <= 1:
+            return name, z.read(name).decode("utf-8", "replace")
+    return None, None
+
+
+def scan(plug: str) -> tuple[list[dict], dict[str, list[str]]]:
+    info, owners = [], {}
+    for f in sorted(os.listdir(plug)):
+        if not f.endswith(".jar"):
+            continue
+        path = os.path.join(plug, f)
+        try:
+            with zipfile.ZipFile(path) as z:
+                yml_name, yml = jar_plugin_yml(z)
+                if not yml:
+                    continue
+                meta = read_simpleyml(yml)
+                libs = meta.get("libraries") or []
+                if isinstance(libs, str):
+                    libs = [libs] if libs else []
+                info.append({"file": f, "meta": meta, "libraries": libs, "yml_name": yml_name})
+                for name in z.namelist():
+                    if name.endswith(".class") and name.startswith("t/me/bruhstudio/"):
+                        owners.setdefault(name.rsplit("/", 1)[0], []).append(f)
+        except (zipfile.BadZipFile, OSError):
+            info.append({"file": f, "meta": {}, "libraries": [], "yml_name": None})
+    return info, owners
+
+
+def class_refs(data: bytes) -> set[str]:
+    """Классы, на которые ссылается .class (по constant pool)."""
+    try:
+        if data[:4] != b"\xca\xfe\xba\xbe":
+            return set()
+        n = int.from_bytes(data[8:10], "big")
+        i, utf8 = 10, []
+        while i < len(data) and len(utf8) < n + 2:
+            tag = data[i]
+            if tag == 1:
+                ln = int.from_bytes(data[i + 1:i + 3], "big")
+                utf8.append(data[i + 3:i + 3 + ln].decode("utf-8", "replace"))
+                i += 3 + ln
+                continue
+            if tag in (7, 8, 16, 19, 20):
+                i += 3
+            elif tag in (15,):
+                i += 4
+            elif tag in (3, 4, 9, 10, 11, 12, 17, 18):
+                i += 5
+            elif tag in (5, 6):
+                i += 9
+            else:
+                return set()
+            utf8.append(None)
+        return {u for u in utf8 if u and "/" in u and " " not in u and
+                all(c.isalnum() or c in "_/$" for c in u)}
+    except Exception:  # noqa: BLE001
+        return set()
+
+
+def resolve_artifact(coord: str) -> str:
+    """group:artifact:packaging:version → путь package/artifact/version/artifact-version.jar"""
+    parts = coord.split(":")
+    if len(parts) < 3:
+        return ""
+    group, artifact = parts[0], parts[1]
+    version = parts[-1]
+    base = group.replace(".", "/")
+    return f"{base}/{artifact}/{version}/{artifact}-{version}.jar"
+
+
+def classes_of_coord(coord: str) -> str:
+    """Пакет, который должен был появиться из артефакта: берём group + artifact."""
+    parts = coord.split(":")
+    return parts[0].replace(".", "/") if parts else ""
+
+
+def repair(root: str, apply: bool) -> list[str]:
+    plug = plugins_dir(root)
+    if not plug:
+        return ["папки plugins нет — нечего чинить"]
+    log: list[str] = []
+    info, owners = scan(plug)
+
+    for item in info:
+        if not item["libraries"]:
+            continue
+        f = item["file"]
+        missing = []
+        for coord in item["libraries"]:
+            pkg = classes_of_coord(coord)
+            providers = sorted({o for p, files in owners.items()
+                                if p.startswith(pkg) for o in files if o != f})
+            if providers:
+                missing.append((coord, pkg, providers))
+            else:
+                log.append(f"- `{f}`: библиотека `{coord}` не найдена ни в одном jar — "
+                           f"классы `{pkg}` отсутствуют во всей сборке")
+        if not missing:
+            continue
+        for coord, pkg, providers in missing:
+            log.append(f"- `{f}`: классы `{pkg}` нашлись в {', '.join(f'`{p}`' for p in providers)} — "
+                       f"переношу внутрь и убираю `libraries: {coord}`")
+            if not apply:
+                continue
+            src = os.path.join(plug, f)
+            backup = os.path.join(plug, BACKUP)
+            os.makedirs(backup, exist_ok=True)
+            if not os.path.exists(os.path.join(backup, f)):
+                shutil.copy2(src, os.path.join(backup, f))
+            tmp = src + ".tmp"
+            with zipfile.ZipFile(src) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+                for it in zin.infolist():
+                    if it.filename.lower().startswith("meta-inf/") and it.filename.upper().endswith(
+                            (".SF", ".RSA", ".DSA")):
+                        continue
+                    data = zin.read(it.filename)
+                    if it.filename == item["yml_name"]:
+                        data = strip_libraries(data.decode("utf-8", "replace")).encode("utf-8")
+                    zout.writestr(it, data)
+                need = missing_classes(plug, f, providers, pkg)
+                for name, data in need.items():
+                    zout.writestr(name, data)
+                log.append(f"  перенесено классов: {len(need)}")
+            os.replace(tmp, src)
+            log.append(f"  пересобран `{f}` (оригинал в `plugins/{BACKUP}/`)")
+
+    # версии-заглушки в plugin.yml (${project.version}) ломают отчёты и PlaceholderAPI
+    for item in info:
+        ver = str(item["meta"].get("version", ""))
+        if "${" not in ver:
+            continue
+        log.append(f"- `{item['file']}`: версия в plugin.yml — заглушка `{ver}`")
+        if not apply:
+            continue
+        src = os.path.join(plug, item["file"])
+        backup = os.path.join(plug, BACKUP)
+        os.makedirs(backup, exist_ok=True)
+        if not os.path.exists(os.path.join(backup, item["file"])):
+            shutil.copy2(src, os.path.join(backup, item["file"]))
+        tmp = src + ".tmp"
+        with zipfile.ZipFile(src) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+            for it in zin.infolist():
+                data = zin.read(it.filename)
+                if it.filename == item["yml_name"]:
+                    text = data.decode("utf-8", "replace")
+                    text = re.sub(r"(?m)^version:.*$", "version: 1.0.0", text, count=1)
+                    data = text.encode("utf-8")
+                zout.writestr(it, data)
+        os.replace(tmp, src)
+        log.append("  версия проставлена как `1.0.0`")
+    return log
+
+
+def missing_classes(plug: str, target: str, providers: list[str], pkg: str) -> dict[str, bytes]:
+    """Транзитивное замыкание: какие классы из providers нужны target, но у него их нет."""
+    with zipfile.ZipFile(os.path.join(plug, target)) as zt:
+        have = set(zt.namelist())
+    pool: dict[str, tuple[str, bytes]] = {}
+    for provider in providers:
+        try:
+            with zipfile.ZipFile(os.path.join(plug, provider)) as zp:
+                for name in zp.namelist():
+                    if name.endswith(".class") and name.startswith(pkg):
+                        pool[name] = (provider, zp.read(name))
+        except (zipfile.BadZipFile, OSError):
+            continue
+    todo = [n for n in pool if n not in have]
+    out: dict[str, bytes] = {}
+    while todo:
+        name = todo.pop()
+        if name in out or name in have or name not in pool:
+            continue
+        out[name] = pool[name][1]
+        for ref in class_refs(out[name]):
+            cand = ref + ".class"
+            if cand in pool and cand not in have and cand not in out:
+                todo.append(cand)
+    return out
+
+
+def strip_libraries(yml: str) -> str:
+    """Убирает ключ libraries: из plugin.yml, не трогая остальное."""
+    lines = yml.splitlines()
+    out, skip = [], False
+    for line in lines:
+        if re.match(r"^libraries:\s*", line):
+            skip = True
+            out.append("libraries: []")
+            continue
+        if skip:
+            if line.strip().startswith("-") or line.strip().startswith("#") or line.strip() == "":
+                continue
+            skip = False
+        out.append(line)
+    return "\n".join(out) + "\n"
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("root")
+    ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--out", default=None)
+    a = ap.parse_args(argv)
+    log = repair(a.root, a.apply)
+    head = "# Ремонт jar'ов" + ("" if a.apply else " (пробный прогон, без записи)")
+    text = head + "\n\n" + ("\n".join(log) if log else "- всё в порядке: битых `libraries` нет")
+    if a.out:
+        os.makedirs(os.path.dirname(os.path.abspath(a.out)) or ".", exist_ok=True)
+        open(a.out, "w", encoding="utf-8").write(text + "\n")
+    print(text)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

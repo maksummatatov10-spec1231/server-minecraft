@@ -88,6 +88,8 @@ jobs:
         run: |
           if [ ! -d work/BRUH ]; then exit 0; fi
           python3 tools/ew/patch_bruh.py work/BRUH --apply --out build/bruh/config-patches.md | tee build/bruh-patch.log
+          python3 tools/ew/fix_bruh.py work/BRUH --apply --out build/bruh/log-fixes.md | tee build/bruh-logfix.log
+          python3 tools/ew/fix_jars.py work/BRUH --apply --out build/bruh/jar-fixes.md | tee build/bruh-jarfix.log
           python3 tools/ew/audit_pack.py work/BRUH --out build/bruh >/dev/null || true
 
       - name: Собрать архив исправленной сборки
@@ -108,7 +110,8 @@ jobs:
               --notes "Оригинальное ядро 1.21.11 без замены. Исправлены конфиги, удалены мёртвые папки плагинов."
           gh release upload bruhstudio build/BRUHSTUDIO-patched.zip --clobber
           gh release upload bruhstudio build/bruh/INVENTORY.md build/bruh/config-patches.md \
-            build/bruh/config-issues.md build/bruh/configs.zip --clobber || true
+            build/bruh/config-issues.md build/bruh/configs.zip \
+            build/bruh/jar-fixes.md build/bruh/log-fixes.md --clobber || true
 
       - name: Сохранить отчёт
         if: always()
@@ -130,7 +133,7 @@ jobs:
           mkdir -p build/bruh
           [ -f build/bruh/INVENTORY.md ] || echo "INVENTORY.md не создан" > build/bruh/INVENTORY.md
           git config user.name "arena-ew"; git config user.email "ew@arena.local"
-          git add -f build/bruh build/bruh.log build/bruh-audit.log build/bruh-patch.log build/bruh-yaml.txt build/pack.sha256 2>/dev/null || true
+          git add -f build/bruh build/bruh.log build/bruh-audit.log build/bruh-patch.log build/bruh-logfix.log build/bruh-jarfix.log build/bruh-yaml.txt build/pack.sha256 2>/dev/null || true
           if git diff --cached --quiet; then echo "нечего коммитить"; exit 0; fi
           git commit -m "ci(pack): разбор второй сборки [skip ci]" || true
           for k in 1 2 3; do
