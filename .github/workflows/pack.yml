@@ -22,6 +22,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: pack
@@ -161,7 +162,7 @@ jobs:
           mkdir -p build/bruh
           [ -f build/bruh/INVENTORY.md ] || echo "INVENTORY.md не создан" > build/bruh/INVENTORY.md
           git config user.name "arena-ew"; git config user.email "ew@arena.local"
-          git add -f build/bruh build/bruh.log build/bruh-audit.log build/bruh-patch.log build/bruh-logfix.log build/bruh-jarfix.log build/bruh-yaml.txt build/pack.sha256 2>/dev/null || true
+          git add -f build/bruh build/bruh.log build/bruh-audit.log build/bruh-patch.log build/bruh-logfix.log build/bruh-jarfix.log build/bruh-yaml.txt build/pack.sha256 build/boot.log 2>/dev/null || true
           if git diff --cached --quiet; then echo "нечего коммитить"; exit 0; fi
           git commit -m "ci(pack): разбор второй сборки [skip ci]" || true
           for k in 1 2 3; do
