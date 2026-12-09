@@ -437,6 +437,7 @@ def main():
     clean_multiverse_worlds(root, log)
     fix_airdrops(root, log)
     quiet_updaters(root, log)
+    preinstall_libs(root, log)
     patch_tab(root, log)
     patch_scoreboard(root, log)
     patch_scoreboard_anim(root, log)
@@ -763,6 +764,38 @@ def quiet_updaters(root, log):
                    t, flags=re.M)
         open(fawe, "w", encoding="utf-8").write(t)
         log.append("FastAsyncWorldEdit: проверка обновлений выключена")
+
+
+def preinstall_libs(root, log):
+    """BeastLib тянет adventure-api с repo.codemc.org: в CI этот хост отвечает
+    ошибкой, BeastLib не включается и тянет за собой BeastWithdraw.
+    Кладём библиотеку в <root>/libraries как локальный maven, libby её возьмёт
+    оттуда без сети (GITHUB_EW_LIBS — каталог с уже скачанными jar)."""
+    src = os.environ.get("GITHUB_EW_LIBS", "")
+    if not src or not os.path.isdir(src):
+        return
+    KYORI_GROUPS = {"adventure-api": "net.kyori", "adventure-text-minimessage": "net.kyori",
+                    "adventure-key": "net.kyori", "examination-api": "net.kyori",
+                    "examination-string": "net.kyori", "adventure-text-serializer-gson":
+                    "net.kyori", "adventure-text-serializer-legacy": "net.kyori"}
+    placed = []
+    for name in sorted(os.listdir(src)):
+        if not name.endswith(".jar"):
+            continue
+        # adventure-api-4.17.0.jar -> net/kyori/adventure-api/4.17.0/
+        base = name[:-4]
+        if "-" not in base:
+            continue
+        artifact, version = base.rsplit("-", 1)
+        group = KYORI_GROUPS.get(artifact)
+        if not group:
+            continue
+        dest = os.path.join(root, "libraries", *group.split("."), artifact, version)
+        os.makedirs(dest, exist_ok=True)
+        shutil.copy2(os.path.join(src, name), os.path.join(dest, name))
+        placed.append(f"{group}:{artifact}:{version}")
+    if placed:
+        log.append("локальные библиотеки для BeastLib: " + ", ".join(placed))
 
 
 if __name__ == "__main__":

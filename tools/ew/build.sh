@@ -41,6 +41,22 @@ python3 "$ROOT/tools/ew/enderworld.py" "$SRV" --report "$OUT/evidence/branding.m
 grep -q "ядро заменено" "$OUT/evidence/branding.md" || {
   echo "ЯДРО НЕ ЗАМЕНЕНО — стоп"; exit 1; }
 
+log "4b/8 библиотеки, которые плагины тянут из сети"
+mkdir -p "$OUT/_libs"
+for spec in "net.kyori:adventure-api:4.17.0" "net.kyori:adventure-text-minimessage:4.17.0" \
+            "net.kyori:adventure-key:4.17.0" "net.kyori:examination-api:1.3.0" \
+            "net.kyori:examination-string:1.3.0"; do
+  IFS=: read -r g a v <<< "$spec"
+  gp=$(echo "$g" | tr '.' '/')
+  f="$OUT/_libs/$(echo "$g" | cut -d. -f2)-$a-$v.jar"
+  f="$OUT/_libs/$a-$v.jar"
+  [ -f "$f" ] && continue
+  curl -fsSL --retry 3 --max-time 120 -o "$f" \
+    "https://repo1.maven.org/maven2/$gp/$a/$v/$a-$v.jar" || rm -f "$f"
+done
+ls -l "$OUT/_libs" || true
+export GITHUB_EW_LIBS="$OUT/_libs"
+
 log "5/8 проверка конфигов"
 python3 "$ROOT/tools/ew/check_yaml.py" "$SRV" "$OUT/evidence/yaml.txt"
 
