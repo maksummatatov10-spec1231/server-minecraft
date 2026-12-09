@@ -45,23 +45,13 @@ jobs:
           git config user.name "arena-gateway"
           git config user.email "gateway@arena.local"
           git add -A server-config
-          git commit -m "ci: server configs snapshot" || echo "no config changes"
-          for i in 1 2 3; do
-            git fetch origin ${GITHUB_REF_NAME}
-            git rebase origin/${GITHUB_REF_NAME} || git rebase --abort || true
-            git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 4
+          if git diff --cached --quiet; then echo "configs unchanged"; exit 0; fi
+          git commit -m "ci: server configs snapshot"
+          for i in $(seq 1 10); do
+            echo "attempt $i"
+            git fetch origin ${GITHUB_REF_NAME} || true
+            git rebase origin/${GITHUB_REF_NAME} || { git rebase --abort || true; }
+            if git push origin HEAD:${GITHUB_REF_NAME}; then echo "PUSH OK"; exit 0; fi
+            sleep 6
           done
-      - name: Upload audit files
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: audit-files
-          path: |
-            gateway-out/AUDIT.md
-            gateway-out/CORE.md
-            gateway-out/jars.tsv
-            gateway-out/findings.tsv
-            gateway-out/config-index.txt
-            gateway-out/task.log
-          if-no-files-found: ignore
-          retention-days: 7
+          echo "PUSH FAILED after retries"; git log --oneline -3; exit 0
