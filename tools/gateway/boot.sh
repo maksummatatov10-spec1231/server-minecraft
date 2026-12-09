@@ -7,21 +7,27 @@
 set -uo pipefail
 OUT="${OUT:-gateway-out}"
 mkdir -p "$OUT" .boot
-exec > "$OUT/BOOT.log" 2>&1
+exec > >(tee "$OUT/BOOT.log") 2>&1
 
 say() { echo; echo "===== $* ====="; }
 
 say "download vanilla 1.21.11"
 VANILLA_URL="https://piston-data.mojang.com/v1/objects/64bb6d763bed0a9f1d632ec347938594144943ed/server.jar"
-curl -sL --fail --retry 3 --max-time 900 -o .boot/vanilla.jar "$VANILLA_URL" || {
-  echo "vanilla download failed"; }
+curl -sL --fail --retry 3 --max-time 900 -o .boot/vanilla.jar "$VANILLA_URL"
+ls -l .boot/vanilla.jar
+python3 - <<'PY'
+import zipfile
+z = zipfile.ZipFile(".boot/vanilla.jar")
+print("vanilla entries:", len(z.namelist()))
+PY
 
 say "extract purpur patch"
 python3 - <<'PY'
 import zipfile
 src = "server-config/_core/purpur-1.21.11-2568.jar"
 with zipfile.ZipFile(src) as z:
-    name = [n for n in z.namelist() if n.endswith(".jar.patch")][0]
+    cands = [n for n in z.namelist() if n.endswith(".jar.patch") and "/versions/" in n]
+    name = cands[0] if cands else [n for n in z.namelist() if n.endswith(".jar.patch")][0]
     data = z.read(name)
 open(".boot/purpur.patch", "wb").write(data)
 print(f"patch: {name} ({len(data)} bytes)")
@@ -59,5 +65,5 @@ echo "--- enabled plugins ---"
 grep -E "Enabling [A-Za-z]" .boot/run/boot.log | sed 's/.*Enabling //' | sort | head -60 || true
 
 cp .boot/run/boot.log "$OUT/boot-server.log" 2>/dev/null || true
-cat "$OUT/BOOT.log" >&2
+:
 exit 0
