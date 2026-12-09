@@ -69,13 +69,23 @@ jobs:
           git config user.name "arena-gateway"
           git config user.email "gateway@arena.local"
           git add -A server-config
-          if git diff --cached --quiet; then echo "configs unchanged"; exit 0; fi
-          git commit -m "ci: server configs snapshot"
-          for i in $(seq 1 10); do
-            echo "attempt $i"
-            git fetch origin ${GITHUB_REF_NAME} || true
-            git rebase origin/${GITHUB_REF_NAME} || { git rebase --abort || true; }
-            if git push origin HEAD:${GITHUB_REF_NAME}; then echo "PUSH OK"; exit 0; fi
-            sleep 6
-          done
-          echo "PUSH FAILED after retries"; git log --oneline -3; exit 0
+          echo "files: $(git ls-files server-config | wc -l)  size: $(du -sh server-config | cut -f1)" > /tmp/diag.txt
+          echo "core jars:" >> /tmp/diag.txt
+          ls -lh server-config/_core >> /tmp/diag.txt 2>&1 || true
+          if git diff --cached --quiet; then
+            echo "configs unchanged" >> /tmp/diag.txt
+          else
+            git commit -m "ci: server configs snapshot" >> /tmp/diag.txt 2>&1 || true
+            for k in 1 2 3 4 5; do
+              echo "attempt $k" >> /tmp/diag.txt
+              git fetch origin ${GITHUB_REF_NAME} >> /tmp/diag.txt 2>&1 || true
+              git rebase origin/${GITHUB_REF_NAME} >> /tmp/diag.txt 2>&1 || { git rebase --abort >> /tmp/diag.txt 2>&1 || true; }
+              if git push origin HEAD:${GITHUB_REF_NAME} >> /tmp/diag.txt 2>&1; then
+                echo "PUSH OK" >> /tmp/diag.txt; break
+              fi
+              sleep 5
+            done
+          fi
+          cat /tmp/diag.txt
+          { echo "### публикация в ветку"; echo '```'; tail -40 /tmp/diag.txt; echo '```'; } > /tmp/pub.md
+          gh issue comment "${ISSUE}" --body-file /tmp/pub.md || true
