@@ -21,6 +21,10 @@ WANTED = {
     "max-tick-time": ("-1", "не убивать сервер Watchdog'ом на долгой загрузке чанков"),
 }
 
+# модуль BruhFunUtils, которому нужна отсутствующая в сборке библиотека
+UTILS_DISABLE = ("plugins/BruhFunUtils/config.yml", "stashfortune",
+                 "модуль требует приватную библиотеку Hikari, которой нет в сборке")
+
 YAML_PATCH = [
     ("plugins/PlugManX/config.yml", r"(?m)^showPaperWarning:.*$", "showPaperWarning: false",
      "предупреждение «you're running on paper» в консоли"),
@@ -89,6 +93,22 @@ def main(argv=None) -> int:
         log.append(f"- `{rel}` {m.group(0).strip()} → {repl.strip()} — {why}")
         if a.apply:
             open(p, "w", encoding="utf-8").write(text[:m.start()] + repl + text[m.end():])
+
+    # модуль stashfortune: без библиотеки он падает при каждом старте
+    rel, mod, why = UTILS_DISABLE
+    p = os.path.join(root, rel)
+    if os.path.exists(p):
+        text0 = open(p, encoding="utf-8", errors="replace").read()
+        if re.search(rf"(?m)^\s+{mod}:\s*true\s*$", text0):
+            log.append(f"- `{rel}` `{mod}: true → false` — {why}")
+            if a.apply:
+                text0 = re.sub(rf"(?m)^(\s+){mod}:\s*true\s*$", rf"\g<1>{mod}: false", text0)
+                open(p, "w", encoding="utf-8").write(text0)
+        elif not re.search(rf"(?m)^\s+{mod}:", text0) and re.search(r"(?m)^modules:\s*$", text0):
+            log.append(f"- `{rel}` добавлен `{mod}: false` — {why}")
+            if a.apply:
+                text0 = re.sub(r"(?m)^(modules:\s*)$", rf"\1\n  {mod}: false", text0, count=1)
+                open(p, "w", encoding="utf-8").write(text0)
 
     text = "# Правки по логу запуска\n\n" + ("\n".join(log) if log else "- всё уже соответствует")
     if a.out:

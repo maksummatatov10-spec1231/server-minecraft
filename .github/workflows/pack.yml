@@ -146,6 +146,8 @@ jobs:
           echo "Done: $(grep -c 'Done (' /tmp/boot.log || echo 0)"
           echo "ERROR/Exception: $(grep -cE 'ERROR|Exception' /tmp/boot.log || echo 0)"
           tail -c 60000 /tmp/boot.log > build/boot.log
+          # пауза пустого сервера вешает первый вход — снимаем на прогоне
+          sed -i 's/^pause-when-empty-seconds=.*/pause-when-empty-seconds=0/' "$SRV/server.properties" || true
           { echo "### Проверка запуска второй сборки"; echo;
             echo "- корень: \`$SRV\`, ядро: \`$(basename "$CORE")\`";
             echo "- строк лога: $(wc -l < /tmp/boot.log)";

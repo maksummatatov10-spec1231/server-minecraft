@@ -20,8 +20,8 @@ import sys
 PROPS = [
     ("server.properties", "allow-flight", "true", "false",
      "разрешает полёт без плагина — чистый чит-вектор"),
-    ("server.properties", "pause-when-empty-seconds", "-1", "60",
-     "пустой сервер должен засыпать, а не жечь CPU"),
+    ("server.properties", "pause-when-empty-seconds", "-1", "0",
+     "пауза пустого сервера вешает вход игрока (Timed out через 30 с)"),
     ("server.properties", "sync-chunk-writes", "true", "false",
      "синхронная запись чанков бьёт по TPS, Paper рекомендует false"),
     ("server.properties", "difficulty", "easy", "hard",
