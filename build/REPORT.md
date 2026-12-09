@@ -2,7 +2,7 @@
 
 ## Сервер поднялся
 
-- Done (50.864s)
+- Done (52.209s)
 - ядро: `Purpur 1.21.11-2568-HEAD@f57bd86 (2026-04-04T22:25:54Z) for Minecraft 1.21.11`
 - `Starting minecraft server version 1.21.11`
 - версия по ping: **Purpur 1.21.11**, protocol `774`
@@ -70,15 +70,15 @@ ARM-TnT  AdvancedPortals  AutoMine  AxShulkers  BeastLib  BeastWithdraw  BetterT
 ## Ошибки при загрузке
 
 ```
-[02:06:42 ERROR]: Error occurred while enabling BeastLib v1.6.22 (Is it up to date?)
-[02:06:42 ERROR]: Error occurred while disabling BeastLib v1.6.22
-[02:06:48 ERROR]: Error occurred while enabling BeastWithdraw v2.5.7 (Is it up to date?)
+[02:12:42 ERROR]: Error occurred while enabling BeastLib v1.6.22 (Is it up to date?)
+[02:12:42 ERROR]: Error occurred while disabling BeastLib v1.6.22
+[02:12:48 ERROR]: Error occurred while enabling BeastWithdraw v2.5.7 (Is it up to date?)
 Caused by: java.lang.ClassNotFoundException: me.mraxetv.beastlib.commands.builder.ShortCommand
 ```
 
 ## Архив
 
-`2b19b5a160656c413da3a116d2d8b61edb04e21cb743dc0215912bb040ab8a2d  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
+`8a3045ec3385964613ebac5c4a86e47c3c54a58f07a3c19975f5ba1b0cc0b788  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
 
 
 ## Скриншот
