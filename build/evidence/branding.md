@@ -11,6 +11,7 @@
 - Multiverse worlds.yml: difficulty=hard, генератор без внешнего VoidGenPlus (плагина нет в сборке)
 - Multiverse worlds.yml: убраны записи без папок (world, world_nether, world_the_end) — они создаются заново
 - LunaAirDrop: static-location переведена на spawn (3 дропов)
+- FastAsyncWorldEdit: проверка обновлений выключена
 - TAB/config.yml: header/footer переведены на эндер-градиент
 - TAB/animations.yml: 6 анимаций градиента × 40 кадров
 - SunLight scoreboard: заголовок + строки на эндер-градиент

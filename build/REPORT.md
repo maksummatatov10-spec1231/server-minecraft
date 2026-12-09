@@ -53,6 +53,7 @@ ARM-TnT  AdvancedPortals  AutoMine  AxShulkers  BeastLib  BeastWithdraw  BetterT
 - Multiverse worlds.yml: difficulty=hard, генератор без внешнего VoidGenPlus (плагина нет в сборке)
 - Multiverse worlds.yml: убраны записи без папок (world, world_nether, world_the_end) — они создаются заново
 - LunaAirDrop: static-location переведена на spawn (3 дропов)
+- FastAsyncWorldEdit: проверка обновлений выключена
 - TAB/config.yml: header/footer переведены на эндер-градиент
 - TAB/animations.yml: 6 анимаций градиента × 40 кадров
 - SunLight scoreboard: заголовок + строки на эндер-градиент
@@ -66,15 +67,11 @@ ARM-TnT  AdvancedPortals  AutoMine  AxShulkers  BeastLib  BeastWithdraw  BetterT
 
 ## Ошибки при загрузке
 
-```
-[01:50:32 ERROR]: [com.fastasyncworldedit.core.util.UpdateNotification] Failed to check for latest release
-Caused by: com.fastasyncworldedit.core.util.UpdateNotification$UpdateCheckException: Failed to check for update: GitHub returned status code 403
-Caused by: java.io.IOException: Server returned HTTP response code: 403 for URL: https://api.github.com/repos/retrooper/packetevents/releases/latest
-```
+ошибок в консоли нет
 
 ## Архив
 
-`ed3c0fdcb54ba41dd1353bdea8169143b30af11ff5ef6003b263d9da86ded3cb  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
+`cae28b90b6e45ca17948aa95f084feb60d063189592d005432fde74b3432f95d  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
 
 
 ## Скриншот
