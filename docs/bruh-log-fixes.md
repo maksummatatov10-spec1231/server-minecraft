@@ -1,92 +1,92 @@
-# Разбор твоего лога запуска (Leaf 1.21.11) и что исправлено
+# Разбор лога запуска второй сборки (Leaf 1.21.11) и что исправлено
 
-Сборка запускалась на **Leaf** — это форк Paper, ядро не трогаю, как просил.
-Ниже — каждая ошибка/предупреждение из лога: причина и лечение.
+Ядро **не заменялось** — в сборке Leaf (`1.21.11-179-12f438e`), это форк Paper.
+Всё ниже проверено живым запуском на GitHub Actions.
 
-## 1. `BruhFunUtils` не загрузился → `BruhFunEvents` упал
+**Результат последнего прогона:** `Done (60.750s)`, **0 ошибок** в логе.
+
+## 1. `Error resolving libraries` → падал `BruhFunUtils`, следом `BruhFunEvents`
 
 ```
-Error resolving libraries: Could not find artifact t.me.bruhstudio:bruhfunutils-libraries:jar:1-e7f7c65b103b143c
+Could not find artifact t.me.bruhstudio:bruhfunutils-libraries:jar:1-e7f7c65b103b143c
 NoClassDefFoundError: t.me.bruhstudio.bruhfunutils.module.ModuleContext
 ```
 
-**Причина.** В `plugin.yml` плагина прописана библиотека из приватного Maven-репозитория
-BruhStudio. Его нет в Maven Central, поэтому Paper/Leaf не может её скачать, плагин не
-включается, а `BruhFunEvents` следом падает — он ждёт классы `bruhfunutils` от него.
+**Причина.** В `plugin.yml` прописана библиотека из приватного репозитория BruhStudio.
+Её нет в Maven Central → Paper/Leaf не может её скачать → плагин не включается →
+`BruhFunEvents` падает, потому что ждёт классы `bruhfunutils` от него.
 
-**Лечение** (`tools/ew/fix_jars.py`): нужные классы `t.me.bruhstudio.bruhfunutils.*`
-лежат внутри `BruhFunEvents.jar`. Скрипт переносит только недостающие (40 классов, с
-учётом ссылок из constant pool), чистит `libraries` в `plugin.yml`, оригинал кладёт в
-`plugins/_backup/`. Публичные библиотеки (kotlin-stdlib, postgresql, sqlite-jdbc,
-jackson) не трогаются — их сервер скачивает сам.
+**Лечение** (`tools/ew/fix_jars.py`): нужные классы лежат в `BruhFunEvents.jar`.
+Скрипт переносит только недостающие (40 классов, транзитивно по constant pool),
+чистит `libraries` в `plugin.yml`, оригинал — в `plugins/_backup/`.
 
-## 2. Watchdog убивал сервер: `The server has not responded for 10 seconds`
-
-**Причина.** Не зависание, а **холодная загрузка чанков**: в дампе видно
-`Warden.<init>` → `WardenAi.initSniffingActivity` — первый в мире варден подгружает
-классы и инициализирует AI прямо в главном потоке. Плюс `spark` и так пишет
-`Timed out waiting for world statistics`. На Windows с HDD-мирами по 500 МБ это
-занимает десятки секунд.
-
-**Лечение:** `max-tick-time=-1` — Watchdog не убивает сервер на долгих загрузках.
-Это безопасно: сервер не «висит», а грузит чанки, и после прогрева TPS возвращается.
-
-## 3. Игрок отваливался: `lost connection: Disconnected` / `Timed out` через 60 с
-
-Две разные причины, обе видны в логе:
-
-- `Server empty for 60 seconds, pausing` — сервер **сам засыпает**, когда на нём никого
-  нет. Это `pause-when-empty-seconds=60`. Если заходить сразу после старта, легко попасть
-  в паузу. Оставил 60 с (это экономит CPU), но при проблемах поставь `0` — тогда паузы нет.
-- `Timed out` и `Processing login for New_Dream1231 took 1511ms` — сервер в этот момент
-  был занят загрузкой чанков, клиент не дождался ответа. После снятия Watchdog и прогрева
-  миров это уходит. Если останется — `player-idle-timeout=0` (уже стоит) и проверь, что
-  клиент не уходит в AFK-кик от плагинов.
-
-## 4. `[Worker] You are running this server as an ADMINISTRATIVE OR ROOT USER`
-
-**Причина.** Ты запускаешь сервер из-под админской учётки Windows (`K:\servers\...`).
-Это не ошибка сервера, но так любой плагин с дырой получает права администратора.
-
-**Лечение:** создать обычного пользователя Windows и запускать сервер из-под него.
-Либо, если не хочешь — это предупреждение можно просто игнорировать, оно безвредно.
-
-## 5. Папка плагинов называется `EnderWorld`, а сборка `bruhstudio`
+## 2. Модуль «тайник удачи» (`stashfortune`)
 
 ```
-K:\servers\bruhstudio\EnderWorld\libraries\...
+NoClassDefFoundError: ...stashfortune/libs/hikari/HikariDataSource
 ```
 
-Похоже, распаковал мой архив `EnderWorld-1.21.11.zip` внутрь папки второй сборки, и
-`plugins` теперь смешаны: в логе **86 плагинов**, и часть из них — от первой сборки
-(Purpur). Это не ошибка сама по себе, но так легко получить два разных ядра и путаницу
-в конфигах. Держи сборки в разных папках: `K:\servers\bruhstudio` и `K:\servers\enderworld`.
+**Причина.** Модуль ждёт HikariCP под своим пакетом, а в сборке этой библиотеки нет
+(в Maven Central тоже не всегда доступна на раннере).
 
-## 6. Мелкие предупреждения (лечение)
+**Лечение:** HikariCP уже лежит внутри `Chatty.jar` (`ru.brikster.chatty.shaded.com.zaxxer.hikari`).
+Скрипт переносит пакет под нужное имя `...stashfortune.libs.hikari` — вместе с зависимостями,
+переписывая и пути классов, и дескрипторы `Lt/me/...;` (иначе JVM ругается
+«not a valid reference type descriptor»). Теперь в логе: `включён модуль BruhFunStashFortune`.
 
-| В логе | Что делаю |
+## 3. Watchdog убивал сервер: `The server has not responded for 10 seconds`
+
+**Причина.** Не зависание, а холодная загрузка: в дампе видно `Warden.<init>` →
+`WardenAi.initSniffingActivity` — первый варден собирает AI в главном потоке.
+На Windows с мирами по 500 МБ это десятки секунд.
+
+**Лечение:** `max-tick-time=-1`.
+
+## 4. `Server empty for 60 seconds, pausing` → игрока выкидывало
+
+Сервер засыпал на пустом состоянии, вход упирался в паузу
+(`lost connection: Disconnected` / `Timed out`). **Лечение:** `pause-when-empty-seconds=0`.
+
+## 5. `[Essentials] Index -1 out of bounds` (Settings._addAlternativeCommand)
+
+**Причина.** В `disabled-commands` были `kit` и `kits` — Essentials падал на альтернативных
+алиасах этих команд (у Leaf свой порядок регистрации).
+**Лечение:** `disabled-commands: []`. Побочный эффект: команды `kit/kits` теперь
+обслуживает Essentials, а не BruhFunGreatKits. Если нужны именно киты сборки — верни
+их в список и смирись с предупреждением в консоли (на игру оно не влияет).
+
+Проверялась и замена `Essentials.jar` на официальный 2.22.0 — **не подошла**:
+`EssentialsSpawn` 2.22.0 из сборки требует `integration.SpawnCompatibility`, которого в
+официальном jar нет (это внутренний API dev-сборки). Откатил.
+
+## 6. Мелочи
+
+| В логе | Что сделано |
 |---|---|
-| `PlugManX ... you're running on paper` | `showPaperWarning: false` в `plugins/PlugManX/config.yml` |
-| `BruhFunGreatKits: кулдауны не найдены` | плагин сам создаст файл при первом использовании кита |
-| `BruhFunTalismans: Recipe ... is disabled` | 32 рецепта отключены в конфиге — так и задумано |
-| `GrimAC: ViaBackwards on 1.21.2+ unsupported` | оставляю: это про старые клиенты на транспорте, на игру не влияет |
-| `spark: Timed out waiting for world statistics` | следствие долгой загрузки миров, уходит после прогрева |
-| `BruhFunSettings v${project.version}` | версия-заглушка в `plugin.yml`, проставляю `1.0.0` |
-| `Essentials: Index -1 out of bounds` | `disabled-commands: [kit, kits]` + альтернативные алиасы в Leaf; убирается, если убрать `kit` из `disabled-commands` (киты тогда будут Essentials, а не BruhFunGreatKits) |
-| `voicechat: offline mode, encryption not secure` | нормально для `online-mode=false` |
-| `не включён ивент энда` | следствие падения #1, уходит вместе с ним |
+| `PlugManX ... you're running on paper` | `showPaperWarning: false` |
+| `BruhFunSettings v${project.version}` | версия в `plugin.yml` → `1.0.0` |
+| `BruhFunGreatKits: кулдауны не найдены` | безвредно, файл создастся при первом ките |
+| `GrimAC: ViaBackwards на 1.21.2+` | про старые клиенты на транспорте, на игру не влияет |
+| `voicechat: offline mode` | нормально при `online-mode=false` |
+| `spark: Timed out waiting for world statistics` | следствие долгой загрузки миров |
 
-## Что осталось за тобой
+## 7. Что осталось за тобой
 
-1. **`online-mode=false`** — вход без лицензии, любой может зайти под ником оператора.
-   Если нужен вход по лицензии, ставь `true`, но тогда нужен и `enforce-secure-profile=true`.
-2. **Java 21** — правильно для 1.21.11, менять не надо.
-3. **Память** — в `start.bat` первой сборки было `-Xms10G -Xmx10G`. Для второй сборки
-   с мирами на 500 МБ мало 4 ГБ: ставь `-Xms4G -Xmx6G` минимум, лучше 8 ГБ.
+1. **`online-mode=false`** — любой может зайти под ником оператора. Нужен auth-плагин
+   (например, `nLogin`/`AuthMe`) либо `online-mode=true`.
+2. **Запуск из-под администратора Windows** — предупреждение безвредно, но лучше
+   отдельный пользователь.
+3. **Память:** для миров на 500 МБ ставь `-Xms4G -Xmx8G` (в `start.bat`).
+4. **Папка:** держи сборки раздельно (`K:\servers\bruhstudio`, `K:\servers\enderworld`),
+   в логе видно, что `EnderWorld` лежит внутри `bruhstudio`.
 
-## Проверка
+## Как воспроизвести
 
-Всё это применяется автоматически прогоном `.github/workflows/pack.yml` на GitHub:
-скачивание → распаковка → `fix_jars.py` → `fix_bruh.py`/`patch_bruh.py` → сборка архива →
-**живой запуск сервера на 420 с** с отчётом. Отчёты: `build/bruh/jar-fixes.md`,
-`build/bruh/log-fixes.md`, `build/boot.log`.
+```bash
+python3 tools/ew/fetch_drive.py --spec packs/bruh.json --key packs/bruh.upload --dir work/parts
+python3 tools/ew/analyze_pack.py unpack "work/parts/BRUHSTUDIO V3.1 PRO.zip" work/BRUH
+python3 tools/ew/patch_bruh.py work/BRUH --apply --out build/bruh/config-patches.md
+python3 tools/ew/fix_bruh.py   work/BRUH --apply --out build/bruh/log-fixes.md
+python3 tools/ew/fix_jars.py   work/BRUH --bundle "Chatty.jar:ru/brikster/chatty/shaded/com/zaxxer/hikari:t.me.bruhstudio.bruhfunutils.stashfortune.libs.hikari:BruhFunUtils.jar" --apply
+python3 tools/ew/fix_jars.py   work/BRUH --apply --out build/bruh/jar-fixes.md
+```
