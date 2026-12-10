@@ -1,934 +1,912 @@
-Downloading mojang_1.21.11.jar
-Applying patches
 Starting org.bukkit.craftbukkit.Main
-2026-12-10T01:01:48.224889954Z ServerMain WARN Advanced terminal features are not available in this environment
-[01:01:48 INFO]: [bootstrap] Running Java 21 (OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS; Eclipse Adoptium Temurin-21.0.13.1+2) on Linux 7.0.0-1020-azure (amd64)
-[01:01:48 INFO]: [bootstrap] Loading Leaf 1.21.11-179-ver/1.21.11@12f438e (2026-09-12T15:19:05Z) for Minecraft 1.21.11
-[01:01:48 INFO]: [LeafConfig] Loading config...
-[01:01:48 INFO]: [LeafConfig] Using 4 threads for Async Pathfinding
-[01:01:48 INFO]: [LeafConfig] Using 2 threads for Async Entity Tracker
-[01:01:48 INFO]: [LeafConfig] NOTE: Recommend enabling FMA to work with optimize-mob-despawn.
-[01:01:48 WARN]: [LeafConfig] You have following experimental module(s) enabled: [MultithreadedTracker.enabled, OptimizeDespawn.enabled], please proceed with caution!
-[01:01:48 INFO]: [LeafConfig] Successfully loaded config in 346ms.
-[01:01:49 INFO]: [PluginInitializerManager] Initializing plugins...
-[01:01:51 INFO]: [MavenLibraryResolver] Downloading https://oss.sonatype.org/content/repositories/releases/com/fasterxml/jackson/core/jackson-databind/2.13.5/jackson-databind-2.13.5.pom
-[01:01:52 INFO]: [MavenLibraryResolver] Downloading https://oss.sonatype.org/content/repositories/releases/com/fasterxml/jackson/jackson-base/2.13.5/jackson-base-2.13.5.pom
-[01:01:52 INFO]: [MavenLibraryResolver] Downloading https://oss.sonatype.org/content/repositories/releases/com/fasterxml/jackson/jackson-bom/2.13.5/jackson-bom-2.13.5.pom
-[01:01:52 INFO]: [MavenLibraryResolver] Downloading https://oss.sonatype.org/content/repositories/releases/com/fasterxml/jackson/jackson-parent/2.13/jackson-parent-2.13.pom
-[01:01:52 INFO]: [MavenLibraryResolver] Downloading https://oss.sonatype.org/content/repositories/releases/com/fasterxml/oss-parent/43/oss-parent-43.pom
-[01:01:52 INFO]: [MavenLibraryResolver] Downloading https://oss.sonatype.org/content/repositories/releases/com/fasterxml/jackson/core/jackson-annotations/2.13.5/jackson-annotations-2.13.5.pom
-[01:01:53 INFO]: [MavenLibraryResolver] Downloading https://oss.sonatype.org/content/repositories/releases/com/fasterxml/jackson/core/jackson-core/2.13.5/jackson-core-2.13.5.pom
-[01:01:53 INFO]: [MavenLibraryResolver] Downloading https://oss.sonatype.org/content/repositories/releases/com/fasterxml/jackson/core/jackson-databind/2.13.5/jackson-databind-2.13.5.jar
-[01:01:53 INFO]: [MavenLibraryResolver] Downloading https://oss.sonatype.org/content/repositories/releases/com/fasterxml/jackson/core/jackson-annotations/2.13.5/jackson-annotations-2.13.5.jar
-[01:01:53 INFO]: [MavenLibraryResolver] Downloading https://oss.sonatype.org/content/repositories/releases/com/fasterxml/jackson/core/jackson-core/2.13.5/jackson-core-2.13.5.jar
-[01:01:53 INFO]: [PluginInitializerManager] Initialized 86 plugins
-[01:01:53 INFO]: [PluginInitializerManager] Paper plugins (2):
+2026-12-10T01:12:43.759146949Z ServerMain WARN Advanced terminal features are not available in this environment
+[01:12:43 INFO]: [bootstrap] Running Java 21 (OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS; Eclipse Adoptium Temurin-21.0.13.1+2) on Linux 7.0.0-1018-aws (amd64)
+[01:12:43 INFO]: [bootstrap] Loading Leaf 1.21.11-179-ver/1.21.11@12f438e (2026-09-12T15:19:05Z) for Minecraft 1.21.11
+[01:12:43 INFO]: [LeafConfig] Loading config...
+[01:12:44 INFO]: [LeafConfig] Using 4 threads for Async Pathfinding
+[01:12:44 INFO]: [LeafConfig] Using 2 threads for Async Entity Tracker
+[01:12:44 INFO]: [LeafConfig] NOTE: Recommend enabling FMA to work with optimize-mob-despawn.
+[01:12:44 WARN]: [LeafConfig] You have following experimental module(s) enabled: [MultithreadedTracker.enabled, OptimizeDespawn.enabled], please proceed with caution!
+[01:12:44 INFO]: [LeafConfig] Successfully loaded config in 237ms.
+[01:12:44 INFO]: [PluginInitializerManager] Initializing plugins...
+[01:12:47 INFO]: [PluginInitializerManager] Initialized 86 plugins
+[01:12:47 INFO]: [PluginInitializerManager] Paper plugins (2):
  - BruhFunEnchantments (2.7), PlugManX (3.0.2)
-[01:01:53 INFO]: [PluginInitializerManager] Bukkit plugins (84):
+[01:12:47 INFO]: [PluginInitializerManager] Bukkit plugins (84):
  - AntiRelog (3.0.13), AuraSkills (2.3.12), BLib (1.7.5), BMenu (2.3), BruhFunArena (1.0.0), BruhFunAuction (1.1.1), BruhFunBattlepass (1.0.0), BruhFunBlocks (1.0.0), BruhFunBuyer (4.4), BruhFunCase (1.0.1), BruhFunCasino (2.0.0), BruhFunCharges (1.0), BruhFunClan (1.4.12), BruhFunCraftUtil (1.0), BruhFunCrafts (2.6.0.2), BruhFunDMarket (1.0.0), BruhFunDesign (1.0.3), BruhFunDuels (1.0), BruhFunDungeon (1.0.1), BruhFunEvents (2.0), BruhFunExchanger (1.0.0), BruhFunExtraRepair (2.0.0), BruhFunGreatKits (1.0), BruhFunItems (1.0.0), BruhFunLoots (1.0), BruhFunLottery (1.0.0), BruhFunMine (1.1), BruhFunModificators (1.0.0), BruhFunPotions (1.0), BruhFunProfile (1.0.0), BruhFunRTP (2.0), BruhFunRaids (1.0.0), BruhFunRegions (1.0.0), BruhFunReports (1.0), BruhFunRevise (1.0.0), BruhFunSettings (${project.version}), BruhFunStash (1.0.1), BruhFunSub (1.0.0), BruhFunTalismans (0.9-BETA), BruhFunTops (1.0.1), BruhFunUtils (1.0.1), BruhFunWeapons (1.0.0), BruhFunWinTops (1.0.0), BruhFunWinter (1.0.0), BruhImages (1.0.0), BruhTriton (1.1.3), Chatty (3.0.0-SNAPSHOT), Chunky (1.4.40), ClearLag (3.2.2), CombineDeluxe (3.2.5), DecentHolograms (2.9.9), Essentials (2.22.0-dev+null-unknown), EssentialsSpawn (2.22.0), ExecutableItems (7.24.12.7), GSit (3.3.3), GroundedGrim (2.3.75-372da05), IDKPool (1.0), Images (2.5.12), LiteBans (2.17.1), LuckPerms (5.4.150), Multiverse-Core (4.3.1-b861), Multiverse-NetherPortals (4.2.1-b786), NBTAPI (2.15.7), PL-Hide (1.5.22), PissPlugin (1.21.11), PlaceholderAPI (2.12.2), PlayerPoints (3.2.7), SCore (5.24.12.7), SKLibrary (1.15.3), SkinsRestorer (15.12.6), TAB (5.4.0), TPSBar (1.1), TerraformGenerator (26.1.0), Vault (1.7.3-b131), ViaBackwards (5.10.0), ViaVersion (5.10.0), VirtualEntityApi (1.0), WGExtender (3.2.0-fork-SNAPSHOT), WorldEdit (7.4.2+7450-eb8e82c), WorldGuard (7.0.18-SNAPSHOT+no.git.id), ZNPCsPlus (2.1.0-SNAPSHOT), ajLeaderboards (2.8.0), packetevents (2.12.1), voicechat (2.6.17)
-[01:01:58 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
-[01:01:59 INFO]: Loaded 1470 recipes
-[01:01:59 INFO]: Loaded 1584 advancements
-[01:01:59 INFO]: Resource reload finished after 269 ms
-[01:01:59 INFO]: RecipeManager took approximately 2 tasks/90 ms (1 tasks/90 ms preparing, 1 tasks/0 ms applying)
-[01:01:59 INFO]: ServerFunctionLibrary took approximately 3 tasks/0 ms (2 tasks/0 ms preparing, 1 tasks/0 ms applying)
-[01:01:59 INFO]: ServerAdvancementManager took approximately 2 tasks/171 ms (1 tasks/156 ms preparing, 1 tasks/15 ms applying)
-[01:01:59 INFO]: Total blocking time: 15 ms
-[01:01:59 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
-[01:02:00 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 265.4ms
-[01:02:00 INFO]: Starting minecraft server version 1.21.11
-[01:02:00 INFO]: Loading properties
-[01:02:00 INFO]: This server is running Leaf version 1.21.11-179-ver/1.21.11@12f438e (2026-09-12T15:19:05Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
-[01:02:00 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
-[01:02:00 INFO]: Server Ping Player Sample Count: 12
-[01:02:00 INFO]: Using 4 threads for Netty based IO
-[01:02:00 INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
-[01:02:00 INFO]: Default game type: SURVIVAL
-[01:02:00 INFO]: Generating keypair
-[01:02:00 INFO]: Starting Minecraft server on *:27148
-[01:02:00 INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
-[01:02:00 INFO]: Paper: Using OpenSSL 3.x.x (Linux x86_64) cipher from Velocity.
-[01:02:01 INFO]: [BDevCore] Loading library plugins/BLib/.bridges/.fixed/1.21.11/bridge-1.7.5+1.21.11.jar
-[01:02:02 INFO]: [BDevCore] Loading library plugins/BLib/.bridges/.fixed/1.21.11/BLib-bridge-1.9.7.jar
-[01:02:02 INFO]: [BDevCore] Loading library plugins/BMenu/.libraries/org/by1337/bmenu/BMenu/1.7+legacy/.fixed/1.21.11/BMenu-1.7+legacy.jar
-[01:02:02 INFO]: [SpigotLibraryLoader] [BruhFunDesign] Loading 1 libraries... please wait
-[01:02:02 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/xerial/sqlite-jdbc/3.46.1.3/sqlite-jdbc-3.46.1.3.pom
-[01:02:02 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/xerial/sqlite-jdbc/3.46.1.3/sqlite-jdbc-3.46.1.3.jar
-[01:02:03 INFO]: [SpigotLibraryLoader] [BruhFunDesign] Loaded library /home/runner/work/server-minecraft/server-minecraft/work/BRUH/EnderWorld/libraries/org/xerial/sqlite-jdbc/3.46.1.3/sqlite-jdbc-3.46.1.3.jar
-[01:02:03 INFO]: [SpigotLibraryLoader] [SKLibrary] Loading 1 libraries... please wait
-[01:02:03 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/postgresql/postgresql/42.3.3/postgresql-42.3.3.pom
-[01:02:04 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/checkerframework/checker-qual/3.5.0/checker-qual-3.5.0.pom
-[01:02:04 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/postgresql/postgresql/42.3.3/postgresql-42.3.3.jar
-[01:02:04 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/checkerframework/checker-qual/3.5.0/checker-qual-3.5.0.jar
-[01:02:04 INFO]: [SpigotLibraryLoader] [SKLibrary] Loaded library /home/runner/work/server-minecraft/server-minecraft/work/BRUH/EnderWorld/libraries/org/postgresql/postgresql/42.3.3/postgresql-42.3.3.jar
-[01:02:04 INFO]: [SpigotLibraryLoader] [SKLibrary] Loaded library /home/runner/work/server-minecraft/server-minecraft/work/BRUH/EnderWorld/libraries/org/checkerframework/checker-qual/3.5.0/checker-qual-3.5.0.jar
-[01:02:04 INFO]: [SpigotLibraryLoader] [BruhFunCasino] Loading 1 libraries... please wait
-[01:02:04 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.3.21/kotlin-stdlib-2.3.21.pom
-[01:02:04 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/jetbrains/annotations/13.0/annotations-13.0.pom
-[01:02:04 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.3.21/kotlin-stdlib-2.3.21.jar
-[01:02:04 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/jetbrains/annotations/13.0/annotations-13.0.jar
-[01:02:04 INFO]: [SpigotLibraryLoader] [BruhFunCasino] Loaded library /home/runner/work/server-minecraft/server-minecraft/work/BRUH/EnderWorld/libraries/org/jetbrains/kotlin/kotlin-stdlib/2.3.21/kotlin-stdlib-2.3.21.jar
-[01:02:04 INFO]: [SpigotLibraryLoader] [BruhFunCasino] Loaded library /home/runner/work/server-minecraft/server-minecraft/work/BRUH/EnderWorld/libraries/org/jetbrains/annotations/13.0/annotations-13.0.jar
-[01:02:04 INFO]: [ViaVersion] Loading server plugin ViaVersion v5.10.0
-[01:02:04 INFO]: [ViaVersion] ViaVersion 5.10.0 is now loaded. Registering protocol transformers and injecting...
-[01:02:05 INFO]: [ViaVersion] Loading block connection mappings ...
-[01:02:05 INFO]: [ViaBackwards] Loading translations...
-[01:02:05 INFO]: [ViaBackwards] Registering protocols...
-[01:02:05 INFO]: [LuckPerms] Loading server plugin LuckPerms v5.4.150
-[01:02:06 INFO]: [PlaceholderAPI] Loading server plugin PlaceholderAPI v2.12.2
-[01:02:06 INFO]: [Vault] Loading server plugin Vault v1.7.3-b131
-[01:02:06 INFO]: [PlayerPoints] Loading server plugin PlayerPoints v3.2.7
-[01:02:06 INFO]: [PlayerPoints] Initializing using RoseGarden v1.3.0.36-DEV-SNAPSHOT
-[01:02:06 INFO]: [BruhTriton] Loading server plugin BruhTriton v1.1.3
-[01:02:06 INFO]: [IDKPool] Loading server plugin IDKPool v1.0
-[01:02:06 INFO]: [LiteBans] Loading server plugin LiteBans v2.17.1
-[01:02:06 INFO]: [Chatty] Loading server plugin Chatty v3.0.0-SNAPSHOT
-[01:02:06 INFO]: [WorldEdit] Loading server plugin WorldEdit v7.4.2+7450-eb8e82c
-[01:02:07 INFO]: Got request to register class com.sk89q.worldedit.bukkit.BukkitServerInterface with WorldEdit [com.sk89q.worldedit.extension.platform.PlatformManager@636d5f3]
-[01:02:07 INFO]: [ViaBackwards] Loading server plugin ViaBackwards v5.10.0
-[01:02:07 INFO]: [BLib] Loading server plugin BLib v1.7.5
-[01:02:07 INFO]: [Essentials] Loading server plugin Essentials v2.22.0-dev+null-unknown
-[01:02:07 INFO]: [WorldGuard] Loading server plugin WorldGuard v7.0.18-SNAPSHOT+no.git.id
-[01:02:07 INFO]: [packetevents] Loading server plugin packetevents v2.12.1
-[01:02:08 INFO]: [BMenu] Loading server plugin BMenu v2.3
-[01:02:08 INFO]: [BruhFunSettings] Loading server plugin BruhFunSettings v${project.version}
-[01:02:08 INFO]: [AntiRelog] Loading server plugin AntiRelog v3.0.13
-[01:02:08 INFO]: [VirtualEntityApi] Loading server plugin VirtualEntityApi v1.0
-[01:02:09 INFO]: [Multiverse-Core] Loading server plugin Multiverse-Core v4.3.1-b861
-[01:02:09 INFO]: [DecentHolograms] Loading server plugin DecentHolograms v2.9.9
-[01:02:09 INFO]: [NBTAPI] Loading server plugin NBTAPI v2.15.7
-[01:02:09 INFO]: [NBTAPI] bStats disabled
-[01:02:09 INFO]: [NBTAPI] Update check disabled
-[01:02:09 INFO]: [NBTAPI] [NBTAPI] Found Minecraft: 1.21.11! Trying to find NMS support
-[01:02:09 INFO]: [NBTAPI] [NBTAPI] NMS support 'MC1_21_R7' loaded!
-[01:02:09 INFO]: [BruhFunModificators] Loading server plugin BruhFunModificators v1.0.0
-[01:02:09 INFO]: [BruhFunAuction] Loading server plugin BruhFunAuction v1.1.1
-[01:02:09 INFO]: [BruhFunDesign] Loading server plugin BruhFunDesign v1.0.3
-[01:02:09 INFO]: [SCore] Loading server plugin SCore v5.24.12.7
-[01:02:09 INFO]: [BruhFunCraftUtil] Loading server plugin BruhFunCraftUtil v1.0
-[01:02:09 INFO]: [BruhFunCharges] Loading server plugin BruhFunCharges v1.0
-[01:02:09 INFO]: [BruhFunLoots] Loading server plugin BruhFunLoots v1.0
-[01:02:09 INFO]: [BruhFunProfile] Loading server plugin BruhFunProfile v1.0.0
-[01:02:09 INFO]: [ExecutableItems] Loading server plugin ExecutableItems v7.24.12.7
-[01:02:09 INFO]: [BruhFunClan] Loading server plugin BruhFunClan v1.4.12
-[01:02:09 INFO]: [BruhFunDungeon] Loading server plugin BruhFunDungeon v1.0.1
-[01:02:09 INFO]: [BruhFunCase] Loading server plugin BruhFunCase v1.0.1
-[01:02:09 INFO]: [BruhFunRegions] Loading server plugin BruhFunRegions v1.0.0
-[01:02:09 INFO]: [BruhFunDMarket] Loading server plugin BruhFunDMarket v1.0.0
-[01:02:09 INFO]: [BruhFunItems] Loading server plugin BruhFunItems v1.0.0
-[01:02:10 INFO]: [TerraformGenerator] Loading server plugin TerraformGenerator v26.1.0
-[01:02:10 INFO]: [BruhFunUtils] Loading server plugin BruhFunUtils v1.0.1
-[01:02:10 INFO]: [BruhFunStash] Loading server plugin BruhFunStash v1.0.1
-[01:02:10 INFO]: [BruhFunBuyer] Loading server plugin BruhFunBuyer v4.4
-[01:02:10 INFO]: [BruhFunRevise] Loading server plugin BruhFunRevise v1.0.0
-[01:02:10 INFO]: [PlugManX] Loading server plugin PlugManX v3.0.2
-[01:02:10 INFO]: [BruhFunWinTops] Loading server plugin BruhFunWinTops v1.0.0
-[01:02:10 INFO]: [BruhFunDuels] Loading server plugin BruhFunDuels v1.0
-[01:02:10 INFO]: [BruhFunMine] Loading server plugin BruhFunMine v1.1
-[01:02:10 INFO]: [BruhFunEvents] Loading server plugin BruhFunEvents v2.0
-[01:02:10 INFO]: [BruhFunWeapons] Loading server plugin BruhFunWeapons v1.0.0
-[01:02:10 INFO]: [BruhFunBattlepass] Loading server plugin BruhFunBattlepass v1.0.0
-[01:02:10 INFO]: [BruhFunEnchantments] Loading server plugin BruhFunEnchantments v2.7
-[01:02:10 INFO]: [BruhFunTalismans] Loading server plugin BruhFunTalismans v0.9-BETA
-[01:02:10 INFO]: [ZNPCsPlus] Loading server plugin ZNPCsPlus v2.1.0-SNAPSHOT
-[01:02:10 INFO]: [packetevents] Loading packetevents...
-[01:02:11 INFO]: [packetevents] Loaded packetevents v2.13.0 for ZNPCsPlus
-[01:02:11 INFO]: [BruhFunReports] Loading server plugin BruhFunReports v1.0
-[01:02:11 INFO]: [SkinsRestorer] Loading server plugin SkinsRestorer v15.12.6
-[01:02:11 INFO]: [PL-Hide] Loading server plugin PL-Hide v1.5.22
-[01:02:11 INFO]: [BruhFunBlocks] Loading server plugin BruhFunBlocks v1.0.0
-[01:02:11 INFO]: [EssentialsSpawn] Loading server plugin EssentialsSpawn v2.22.0
-[01:02:11 INFO]: [Multiverse-NetherPortals] Loading server plugin Multiverse-NetherPortals v4.2.1-b786
-[01:02:11 INFO]: [BruhFunCrafts] Loading server plugin BruhFunCrafts v2.6.0.2
-[01:02:11 INFO]: [BruhFunTops] Loading server plugin BruhFunTops v1.0.1
-[01:02:11 INFO]: [BruhFunExchanger] Loading server plugin BruhFunExchanger v1.0.0
-[01:02:11 INFO]: [GroundedGrim] Loading server plugin GroundedGrim v2.3.75-372da05
-[01:02:11 INFO]: [GroundedGrim] Loading PacketEvents...
-[01:02:11 INFO]: [packetevents] Loading packetevents...
-[01:02:12 INFO]: [packetevents] Loading block mappings for V_26_3/23...
-[01:02:12 INFO]: [packetevents] Finished loading block mappings for V_26_3/23 in 212.029282ms
-[01:02:12 INFO]: [packetevents] Loaded packetevents v2.14.1+addb80e-SNAPSHOT for GroundedGrim
-[01:02:12 INFO]: [packetevents] Loading block mappings for V_1_21_9/20...
-[01:02:13 INFO]: [packetevents] Finished loading block mappings for V_1_21_9/20 in 219.542384ms
-[01:02:13 INFO]: [PissPlugin] Loading server plugin PissPlugin v1.21.11
-[01:02:13 INFO]: [TPSBar] Loading server plugin TPSBar v1.1
-[01:02:13 INFO]: [SKLibrary] Loading server plugin SKLibrary v1.15.3
-[01:02:13 INFO]: [voicechat] Loading server plugin voicechat v2.6.17
-[01:02:13 INFO]: [BruhFunRTP] Loading server plugin BruhFunRTP v2.0
-[01:02:13 INFO]: [BruhFunPotions] Loading server plugin BruhFunPotions v1.0
-[01:02:13 INFO]: [BruhFunWinter] Loading server plugin BruhFunWinter v1.0.0
-[01:02:13 INFO]: [GSit] Loading server plugin GSit v3.3.3
-[01:02:13 INFO]: [WGExtender] Loading server plugin WGExtender v3.2.0-fork-SNAPSHOT
-[01:02:13 INFO]: [BruhFunGreatKits] Loading server plugin BruhFunGreatKits v1.0
-[01:02:13 INFO]: [Images] Loading server plugin Images v2.5.12
-[01:02:13 INFO]: [BruhFunSub] Loading server plugin BruhFunSub v1.0.0
-[01:02:13 INFO]: [BruhFunArena] Loading server plugin BruhFunArena v1.0.0
-[01:02:13 INFO]: [BruhFunLottery] Loading server plugin BruhFunLottery v1.0.0
-[01:02:13 INFO]: [Chunky] Loading server plugin Chunky v1.4.40
-[01:02:13 INFO]: [TAB] Loading server plugin TAB v5.4.0
-[01:02:13 INFO]: [BruhFunExtraRepair] Loading server plugin BruhFunExtraRepair v2.0.0
-[01:02:13 INFO]: [AuraSkills] Loading server plugin AuraSkills v2.3.12
-[01:02:13 INFO]: [CombineDeluxe] Loading server plugin CombineDeluxe v3.2.5
-[01:02:13 INFO]: [ClearLag] Loading server plugin ClearLag v3.2.2
-[01:02:13 INFO]: [BruhImages] Loading server plugin BruhImages v1.0.0
-[01:02:13 INFO]: [ajLeaderboards] Loading server plugin ajLeaderboards v2.8.0
-[01:02:13 INFO]: [ajLeaderboards] Verifying checksum for gson
-[01:02:13 INFO]: [ajLeaderboards] Checksum matched for gson
-[01:02:13 INFO]: [ajLeaderboards] Verifying checksum for jar-relocator
-[01:02:13 INFO]: [ajLeaderboards] Checksum matched for jar-relocator
-[01:02:13 INFO]: [ajLeaderboards] Verifying checksum for asm
-[01:02:13 INFO]: [ajLeaderboards] Checksum matched for asm
-[01:02:13 INFO]: [ajLeaderboards] Verifying checksum for asm-commons
-[01:02:13 INFO]: [ajLeaderboards] Checksum matched for asm-commons
-[01:02:13 INFO]: [ajLeaderboards] Verifying checksum for gson
-[01:02:13 INFO]: [ajLeaderboards] Checksum matched for gson
-[01:02:13 INFO]: [ajLeaderboards] Verifying checksum for HikariCP
-[01:02:13 INFO]: [ajLeaderboards] Checksum matched for HikariCP
-[01:02:13 INFO]: [ajLeaderboards] Verifying checksum for slf4j-api
-[01:02:13 INFO]: [ajLeaderboards] Checksum matched for slf4j-api
-[01:02:13 INFO]: [ajLeaderboards] Verifying checksum for h2
-[01:02:13 INFO]: [ajLeaderboards] Checksum matched for h2
-[01:02:13 INFO]: [BruhFunCasino] Loading server plugin BruhFunCasino v2.0.0
-[01:02:13 INFO]: [BruhFunRaids] Loading server plugin BruhFunRaids v1.0.0
-[01:02:13 INFO]: Server permissions file permissions.yml is empty, ignoring it
-[01:02:13 INFO]: [LuckPerms] Enabling LuckPerms v5.4.150
-[01:02:14 INFO]:         __    
-[01:02:14 INFO]:   |    |__)   LuckPerms v5.4.150
-[01:02:14 INFO]:   |___ |      Running on Bukkit - Leaf
-[01:02:14 INFO]: 
-[01:02:14 INFO]: [LuckPerms] Loading configuration...
-[01:02:14 INFO]: [LuckPerms] Loading storage provider... [H2]
-[01:02:15 INFO]: [LuckPerms] Loading internal permission managers...
-[01:02:15 INFO]: [LuckPerms] Performing initial data load...
-[01:02:15 INFO]: [LuckPerms] Successfully enabled. (took 2404ms)
-[01:02:15 INFO]: [Vault] Enabling Vault v1.7.3-b131
-[01:02:15 INFO]: [Vault] [Economy] Essentials Economy found: Waiting
-[01:02:15 INFO]: [Vault] [Permission] SuperPermissions loaded as backup permission system.
-[01:02:15 INFO]: [Vault] Enabled Version 1.7.3-b131
-[01:02:15 INFO]: [LuckPerms] Registered Vault permission & chat hook.
-[01:02:15 INFO]: [PlayerPoints] Enabling PlayerPoints v3.2.7
-[01:02:15 INFO]: [PlayerPoints] Data handler connected using SQLite.
-[01:02:15 INFO]: [WorldEdit] Enabling WorldEdit v7.4.2+7450-eb8e82c
-[01:02:16 INFO]: Registering commands with com.sk89q.worldedit.bukkit.BukkitServerInterface
-[01:02:16 INFO]: WEPIF: Vault detected! Using Vault for permissions
-[01:02:16 INFO]: Using com.sk89q.worldedit.bukkit.adapter.impl.v1_21_11.PaperweightAdapter as the Bukkit adapter
-[01:02:16 INFO]: [BruhFunSettings] Enabling BruhFunSettings v${project.version}
-[01:02:17 INFO]: [BruhFunSettings] Игровые настройки перенесены в SQL: 0 записей
-[01:02:17 INFO]: [BruhFunDMarket] Enabling BruhFunDMarket v1.0.0
-[01:02:18 INFO]: [BruhFunItems] Enabling BruhFunItems v1.0.0
-[01:02:18 INFO]: [TerraformGenerator] Enabling TerraformGenerator v26.1.0
-[01:02:18 INFO]: [TerraformGenerator] Custom Logger Initialized
-[01:02:19 INFO]: [TerraformGenerator] bStats Metrics disabled.
-[01:02:19 INFO]: [TerraformGenerator] Detected version: v1_21_R7, packName: v1_21_R7
-[01:02:19 INFO]: [PlugManX] Enabling PlugManX v3.0.2
-[01:02:20 INFO]: [BruhFunBattlepass] Enabling BruhFunBattlepass v1.0.0
-[01:02:20 INFO]: [SkinsRestorer] Enabling SkinsRestorer v15.12.6
-[01:02:21 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1mRunning on Minecraft [33;1m1.21.11[32;1m.[0;39m
-[01:02:21 INFO]: [PlaceholderAPI] Successfully registered internal expansion: skinsrestorer [15.12.6]
-[01:02:21 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39mPlaceholderAPI expansion registered![0;39m
-[01:02:21 INFO]: [BruhFunBlocks] Enabling BruhFunBlocks v1.0.0
-[01:02:21 INFO]: [SKLibrary] Enabling SKLibrary v1.15.3
-[01:02:21 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m----------------------------------------------[0;39m
-[01:02:21 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m    +===================+[0;39m
-[01:02:21 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m    |   SkinsRestorer   |[0;39m
-[01:02:21 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m    |-------------------|[0;39m
-[01:02:21 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m    |  [34;1m[4m[21mStandalone Mode[0;39m[32;1m  |[0;39m
-[01:02:21 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m    +===================+[0;39m
-[01:02:21 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m----------------------------------------------[0;39m
-[01:02:21 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[36;1m    Version: [32;1m15.12.6[0;39m
-[01:02:21 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[36;1m    Commit: [32;1mc8c321f[0;39m
-[01:02:21 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m    This is the latest version![0;39m
-[01:02:21 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m----------------------------------------------[0;39m
-[01:02:21 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[34;1mDo you have issues? Read our troubleshooting guide: [33;1mhttps://skinsrestorer.net/docs/troubleshooting[0;39m
-[01:02:21 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[34;1mWant to support SkinsRestorer or receive priority support? Become a supporter: [33;1mhttps://skinsrestorer.net/pricing[0;39m
-[01:02:21 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
-[01:02:21 WARN]: The server will make no attempt to authenticate usernames. Beware.
-[01:02:21 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
-[01:02:21 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
-[01:02:21 INFO]: Preparing level "world"
-[01:02:22 INFO]: [ca.spottedleaf.moonrise.common.util.MoonriseConstants] NUMA enable flag is not set; however there is NUMA interaction support for this OS.
-[01:02:22 INFO]: [ca.spottedleaf.moonrise.common.util.MoonriseConstants] Detected 1 NUMA nodes.
-[01:02:22 INFO]: Loading 0 persistent chunks for world 'minecraft:overworld'...
-[01:02:22 INFO]: Preparing spawn area: 100%
-[01:02:22 INFO]: Prepared spawn area in 1 ms
-[01:02:22 INFO]: Loading 0 persistent chunks for world 'minecraft:the_nether'...
-[01:02:22 INFO]: Prepared spawn area in 0 ms
-[01:02:22 INFO]: Loading 0 persistent chunks for world 'minecraft:the_end'...
-[01:02:22 INFO]: Prepared spawn area in 0 ms
-[01:02:22 INFO]: Done preparing level "world" (0.696s)
-[01:02:22 INFO]: [ViaVersion] Enabling ViaVersion v5.10.0
-[01:02:22 INFO]: [ViaVersion] ViaVersion detected server version: 1.21.11 (774)
-[01:02:22 INFO]: [PlaceholderAPI] Enabling PlaceholderAPI v2.12.2
-[01:02:22 INFO]: [BruhTriton] Enabling BruhTriton v1.1.3
-[01:02:22 INFO]: [PlaceholderAPI] Successfully registered internal expansion: triton [1.1.3]
-[01:02:22 INFO]: 
-[01:02:22 INFO]:   ╔══════════════════════════════════════════════╗
-[01:02:22 INFO]:   ║       ✦  BRUHTRITON  1.1.3  ✦             ║
-[01:02:22 INFO]:   ║       BruhStudio  •  Whonde                 ║
-[01:02:22 INFO]:   ╠══════════════════════════════════════════════╣
-[01:02:22 INFO]:   ║  ✔ Плагин загружен                           ║
-[01:02:22 INFO]:   ║  ✔ Меню /admin всегда доступно               ║
-[01:02:22 INFO]:   ║  ✔ Начальная настройка завершена             ║
-[01:02:22 INFO]:   ╚══════════════════════════════════════════════╝
-[01:02:22 INFO]: 
-[01:02:22 INFO]: [IDKPool] Enabling IDKPool v1.0
-[01:02:22 INFO]: [LiteBans] Enabling LiteBans v2.17.1
-[01:02:23 INFO]: [LiteBans] Using default database drivers (version:8).
-[01:02:23 INFO]: [LiteBans] Using system locale (en)
-[01:02:23 INFO]: [LiteBans] Loaded 2 templates from templates.yml!
-[01:02:23 INFO]: [LiteBans] Loading: h2 1.4.197
-[01:02:23 INFO]: [LiteBans] Connecting to database...
-[01:02:23 INFO]: [LiteBans] Connected to H2 database successfully (101.7 ms).
-[01:02:23 INFO]: [LiteBans] Database connection fully initialized (117.7 ms).
-[01:02:23 INFO]: [LiteBans] v2.17.1 enabled. Startup took 120 ms.
-[01:02:23 INFO]: [Chatty] Enabling Chatty v3.0.0-SNAPSHOT
-[01:02:23 INFO]: [Chatty] Using native Adventure audience provider
-[01:02:24 INFO]: [ru.brikster.chatty.shaded.com.zaxxer.hikari.HikariDataSource] Chatty - Starting...
-[01:02:24 INFO]: [ru.brikster.chatty.shaded.com.zaxxer.hikari.pool.HikariPool] Chatty - Added connection org.sqlite.jdbc4.JDBC4Connection@3842d997
-[01:02:24 INFO]: [ru.brikster.chatty.shaded.com.zaxxer.hikari.HikariDataSource] Chatty - Start completed.
-[01:02:24 INFO]: [org.flywaydb.core.internal.license.VersionPrinter] Flyway Community Edition 9.22.3 by Redgate
-[01:02:24 INFO]: [org.flywaydb.core.internal.license.VersionPrinter] See release notes here: https://rd.gt/416ObMi
-[01:02:24 INFO]: [org.flywaydb.core.internal.license.VersionPrinter] 
-[01:02:24 INFO]: [org.flywaydb.core.FlywayExecutor] Database: jdbc:sqlite:plugins/Chatty/database.sqlite (SQLite 3.47)
-[01:02:24 INFO]: [org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory] Schema history table "main"."flyway_schema_history" does not exist yet
-[01:02:24 INFO]: [org.flywaydb.core.internal.command.DbValidate] Successfully validated 3 migrations (execution time 00:00.013s)
-[01:02:24 INFO]: [org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory] Creating Schema History table "main"."flyway_schema_history" ...
-[01:02:24 INFO]: [org.flywaydb.core.internal.command.DbMigrate] Current version of schema "main": << Empty Schema >>
-[01:02:24 INFO]: [org.flywaydb.core.internal.command.DbMigrate] Migrating schema "main" to version "1 - init"
-[01:02:24 INFO]: [org.flywaydb.core.internal.command.DbMigrate] Migrating schema "main" to version "2 - add spy mode column"
-[01:02:24 INFO]: [org.flywaydb.core.internal.command.DbMigrate] Migrating schema "main" to version "3 - add mute columns"
-[01:02:24 INFO]: [org.flywaydb.core.internal.command.DbMigrate] Successfully applied 3 migrations to schema "main", now at version v3 (execution time 00:00.001s)
-[01:02:24 INFO]: [Chatty] Using LuckPerms as prefix provider
-[01:02:24 INFO]: [PlaceholderAPI] Successfully registered internal expansion: chatty [3.0.0-SNAPSHOT]
-[01:02:24 INFO]: [ViaBackwards] Enabling ViaBackwards v5.10.0
-[01:02:24 INFO]: [BLib] Enabling BLib v1.7.5
-[01:02:25 INFO]: [Essentials] Enabling Essentials v2.22.0-dev+null-unknown
-[01:02:25 INFO]: [Essentials] Attempting to convert old kits in config.yml to new kits.yml
-[01:02:25 INFO]: [Essentials] No kits found to migrate.
-[01:02:25 INFO]: [Essentials] Selected 1.12+ Spawner Block Provider as the provider for SpawnerBlockProvider
-[01:02:25 INFO]: [Essentials] Selected 1.8.3+ Spawner Item Provider as the provider for SpawnerItemProvider
-[01:02:25 INFO]: [Essentials] Selected Paper Container Provider as the provider for ContainerProvider
-[01:02:25 INFO]: [Essentials] Selected 1.21.4+ Sync Commands Provider as the provider for SyncCommandsProvider
-[01:02:25 INFO]: [Essentials] Selected Paper Tick Count Provider as the provider for TickCountProvider
-[01:02:25 INFO]: [Essentials] Selected 1.21+ InventoryView Interface ABI Provider as the provider for InventoryViewProvider
-[01:02:25 INFO]: [Essentials] Selected 1.13+ Spawn Egg Provider as the provider for SpawnEggProvider
-[01:02:25 INFO]: [Essentials] Selected Paper Material Tag Provider as the provider for MaterialTagProvider
-[01:02:25 INFO]: [Essentials] Selected 1.11+ Item Unbreakable Provider as the provider for ItemUnbreakableProvider
-[01:02:25 INFO]: [Essentials] Selected Paper Biome Key Provider as the provider for BiomeKeyProvider
-[01:02:25 INFO]: [Essentials] Selected Paper Known Commands Provider as the provider for KnownCommandsProvider
-[01:02:25 INFO]: [Essentials] Selected Reflection Formatted Command Alias Provider as the provider for FormattedCommandAliasProvider
-[01:02:25 INFO]: [Essentials] Selected 1.14.4+ Persistent Data Container Provider as the provider for PersistentDataProvider
-[01:02:25 INFO]: [Essentials] Selected Paper Server State Provider as the provider for ServerStateProvider
-[01:02:25 INFO]: [Essentials] Selected 1.20.6+ Potion Meta Provider as the provider for PotionMetaProvider
-[01:02:25 INFO]: [Essentials] Selected Paper 1.13+ Tile Entity Provider as the provider for TileEntityProvider
-[01:02:25 INFO]: [Essentials] Selected 1.20.4+ Damage Event Provider as the provider for DamageEventProvider
-[01:02:25 INFO]: [Essentials] Selected 1.14+ Sign Data Provider as the provider for SignDataProvider
-[01:02:25 INFO]: [Essentials] Selected 1.17.1+ World Info Provider as the provider for WorldInfoProvider
-[01:02:25 INFO]: [Essentials] Selected Reflection Online Mode Provider as the provider for OnlineModeProvider
-[01:02:25 INFO]: [Essentials] Selected 1.20.5+ Banner Data Provider as the provider for BannerDataProvider
-[01:02:25 INFO]: [Essentials] Selected Legacy Biome Name Provider as the provider for BiomeNameProvider
-[01:02:25 INFO]: [Essentials] Selected 1.12.2+ Player Locale Provider as the provider for PlayerLocaleProvider
-[01:02:25 INFO]: [Essentials] Selected Paper Serialization Provider as the provider for SerializationProvider
-[01:02:25 INFO]: [Essentials] Loaded 46312 items from items.json.
-[01:02:25 INFO]: [Essentials] Using locale ru
-[01:02:25 INFO]: [Essentials] ServerListPingEvent: Spigot iterator API
-[01:02:26 INFO]: [Essentials] Starting Metrics. Opt-out using the global bStats config.
-[01:02:26 INFO]: [Vault] [Economy] Essentials Economy hooked.
-[01:02:26 INFO]: [Essentials] Using Vault based permissions (LuckPerms)
-[01:02:26 INFO]: [WorldGuard] Enabling WorldGuard v7.0.18-SNAPSHOT+no.git.id
-[01:02:26 INFO]: [WorldGuard] (world) TNT ignition is PERMITTED.
-[01:02:26 INFO]: [WorldGuard] (world) Lighters are PERMITTED.
-[01:02:26 INFO]: [WorldGuard] (world) Lava fire is PERMITTED.
-[01:02:26 INFO]: [WorldGuard] (world) Fire spread is UNRESTRICTED.
-[01:02:26 INFO]: [WorldGuard] Loaded configuration for world 'world'
-[01:02:26 INFO]: [WorldGuard] (world_nether) TNT ignition is PERMITTED.
-[01:02:26 INFO]: [WorldGuard] (world_nether) Lighters are PERMITTED.
-[01:02:26 INFO]: [WorldGuard] (world_nether) Lava fire is PERMITTED.
-[01:02:26 INFO]: [WorldGuard] (world_nether) Fire spread is UNRESTRICTED.
-[01:02:26 INFO]: [WorldGuard] Loaded configuration for world 'world_nether'
-[01:02:26 INFO]: [WorldGuard] (world_the_end) TNT ignition is PERMITTED.
-[01:02:26 INFO]: [WorldGuard] (world_the_end) Lighters are PERMITTED.
-[01:02:26 INFO]: [WorldGuard] (world_the_end) Lava fire is PERMITTED.
-[01:02:26 INFO]: [WorldGuard] (world_the_end) Fire spread is UNRESTRICTED.
-[01:02:26 INFO]: [WorldGuard] Loaded configuration for world 'world_the_end'
-[01:02:26 INFO]: [WorldGuard] Loading region data...
-[01:02:26 INFO]: [packetevents] Enabling packetevents v2.12.1
-[01:02:26 INFO]: [packetevents] Checking for updates, please wait...
-[01:02:26 INFO]: [BMenu] Enabling BMenu v2.3
-[01:02:26 INFO]: [packetevents] There is an update available for PacketEvents! Your build: (2.12.1) | Latest release: (2.15.0)
-[01:02:27 INFO]: [AntiRelog] Enabling AntiRelog v3.0.13
-[01:02:27 INFO]: [AntiRelog] Конфиг успешно загружен
-[01:02:27 INFO]: [AntiRelog] Определена версия: 1.21.11
-[01:02:27 INFO]: [VirtualEntityApi] Enabling VirtualEntityApi v1.0
-[01:02:27 INFO]: [Multiverse-Core] Enabling Multiverse-Core v4.3.1-b861
-[01:02:27 INFO]: Loading 0 persistent chunks for world 'minecraft:spawn'...
-[01:02:27 INFO]: Prepared spawn area in 0 ms
-[01:02:27 INFO]: [WorldGuard] (spawn) TNT ignition is PERMITTED.
-[01:02:27 INFO]: [WorldGuard] (spawn) Lighters are PERMITTED.
-[01:02:27 INFO]: [WorldGuard] (spawn) Lava fire is PERMITTED.
-[01:02:27 INFO]: [WorldGuard] (spawn) Fire spread is UNRESTRICTED.
-[01:02:27 INFO]: [WorldGuard] Loaded configuration for world 'spawn'
-[01:02:27 INFO]: Loading 0 persistent chunks for world 'minecraft:event'...
-[01:02:27 INFO]: Prepared spawn area in 0 ms
-[01:02:27 INFO]: [WorldGuard] (event) TNT ignition is PERMITTED.
-[01:02:27 INFO]: [WorldGuard] (event) Lighters are PERMITTED.
-[01:02:27 INFO]: [WorldGuard] (event) Lava fire is PERMITTED.
-[01:02:27 INFO]: [WorldGuard] (event) Fire spread is UNRESTRICTED.
-[01:02:27 INFO]: [WorldGuard] Loaded configuration for world 'event'
-[01:02:27 INFO]: [Multiverse-Core] 5 - World(s) loaded.
-[01:02:27 INFO]: [Multiverse-Core] Version 4.3.1-b861 (API v24) Enabled - By dumptruckman, Rigby, fernferret, lithium3141 and main--
-[01:02:27 INFO]: [DecentHolograms] Enabling DecentHolograms v2.9.9
-[01:02:27 INFO]: [DecentHolograms] Initialized NMS adapter for paper_v1_21_R7 (1.21.11).
-[01:02:27 INFO]: [NBTAPI] [NBTAPI] Found Minecraft: 1.21.11! Trying to find NMS support
-[01:02:27 INFO]: [NBTAPI] [NBTAPI] NMS support 'MC1_21_R7' loaded!
-[01:02:27 INFO]: [NBTAPI] [NBTAPI] Using the plugin 'DecentHolograms' to create a bStats instance!
-[01:02:27 INFO]: [DecentHolograms] NBT-API loaded successfully.
-[01:02:27 INFO]: [NBTAPI] Enabling NBTAPI v2.15.7
-[01:02:27 INFO]: [NBTAPI] Checking bindings...
-[01:02:27 INFO]: [NBTAPI] All Classes were able to link!
-[01:02:27 INFO]: [NBTAPI] All Methods were able to link!
-[01:02:27 INFO]: [NBTAPI] Running NBT reflection test...
-[01:02:28 INFO]: [NBTAPI] Success! This version of NBT-API is compatible with your server.
-[01:02:28 INFO]: [BruhFunModificators] Enabling BruhFunModificators v1.0.0
-[01:02:28 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfunmodificators [1.0.0]
-[01:02:28 INFO]: [BruhFunAuction] Enabling BruhFunAuction v1.1.1
-[01:02:28 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfunauction [1.1.1]
-[01:02:29 INFO]: [BruhFunDesign] Enabling BruhFunDesign v1.0.3
-[01:02:29 INFO]: [t.me.bruhstudio.bruhfunauction.common.backend.lot.LotsRepositoryBackend] loaded 0 lots & 0 vault lots
-[01:02:29 WARN]: [dev.by1337.sync.common.work.EventLoopWorker] Task dev.by1337.sync.common.channel.pipeline.Pipeline$$Lambda/0x00007f98fab7e468@6c497bb7 took 52ms
-[01:02:30 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfundesign [1.0.0]
-[01:02:30 INFO]: [SCore] Enabling SCore v5.24.12.7
-[01:02:30 INFO]: ================ SCore ================
-[01:02:30 INFO]: SCore is running on Folia
-[01:02:30 INFO]: SCore is running on Paper or fork
-[01:02:30 INFO]: SCore Version of the server 1.21.11-179-12f438e (MC: 1.21.11) !
-[01:02:30 INFO]: SCore ExecutableItems hooked !  (7.24.12.7) Load After
-[01:02:30 INFO]: SCore PlaceholderAPI hooked !  (2.12.2)  Load Before
-[01:02:30 INFO]: SCore WorldGuard hooked !  (7.0.18-SNAPSHOT+no.git.id)  Load Before
-[01:02:30 INFO]: SCore Vault hooked !  (1.7.3-b131)  Load Before
-[01:02:30 INFO]: SCore Multiverse-Core hooked !  (4.3.1-b861)  Load Before
-[01:02:30 INFO]: SCore NBTAPI hooked !  (2.15.7)  Load Before
-[01:02:30 INFO]: SCore DecentHolograms hooked !  (2.9.9)  Load Before
-[01:02:30 INFO]: SCore TAB hooked !  (5.4.0) Load After
-[01:02:30 INFO]: SCore WorldEdit hooked !  (7.4.2+7450-eb8e82c)  Load Before
-[01:02:30 INFO]: SCore Locale setup: EN
-[01:02:30 INFO]: SCore Language of the editor setup on EN
-[01:02:30 INFO]: SCore Language for in-game messages setup on EN
-[01:02:30 INFO]: SCore will connect to the database hosted: In Local
-[01:02:30 INFO]: SCore Connection to the db...
-[01:02:30 INFO]: SCore will connect to the database hosted: In Local
-[01:02:30 INFO]: SCore Creating table SecurityOP if not exists...
-[01:02:30 INFO]: SCore Creating table Commands if not exists...
-[01:02:30 INFO]: SCore Creating table Cooldowns if not exists...
-[01:02:30 INFO]: SCore Creating table Commands Player if not exists...
-[01:02:30 INFO]: SCore Creating table Commands Entity if not exists...
-[01:02:30 INFO]: SCore Creating table Commands Block if not exists...
-[01:02:30 INFO]: SCore Creating table UsePerDay if not exists...
-[01:02:30 INFO]: SCore SCore loaded 1 variables from local files !
-[01:02:30 INFO]: SCore SCore loaded 0 delayed commands saved
-[01:02:30 INFO]: [PlaceholderAPI] Successfully registered internal expansion: SCore [1.0.0]
-[01:02:30 INFO]: ================ SCore ================
-[01:02:30 INFO]: [BruhFunCraftUtil] Enabling BruhFunCraftUtil v1.0
-[01:02:30 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfuncraftutil [1.0]
-[01:02:30 INFO]: [BruhFunCharges] Enabling BruhFunCharges v1.0
-[01:02:31 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfuncharges [1.0]
-[01:02:31 INFO]: [BruhFunLoots] Enabling BruhFunLoots v1.0
-[01:02:31 INFO]: [BruhFunProfile] Enabling BruhFunProfile v1.0.0
-[01:02:31 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfunprofile [1.0.0]
-[01:02:31 INFO]: [ExecutableItems] Enabling ExecutableItems v7.24.12.7
-[01:02:31 INFO]: ========*======== ExecutableItems ========*========
-[01:02:31 INFO]: ExecutableItems Amount of Executable Items configurations loaded: 192
-[01:02:31 INFO]: ExecutableItems Items with display conditions :  
-[01:02:31 INFO]: ========*======== ExecutableItems ========*========
-[01:02:31 INFO]: [PlaceholderAPI] Successfully registered internal expansion: ExecutableItems [1.0.0]
-[01:02:31 INFO]: [BruhFunClan] Enabling BruhFunClan v1.4.12
-[01:02:32 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfunclan [1.0.0]
-[01:02:32 INFO]: [BruhFunDungeon] Enabling BruhFunDungeon v1.0.1
-[01:02:33 INFO]: [BruhFunCase] Enabling BruhFunCase v1.0.1
-[01:02:33 INFO]: [BruhFunCase] Совместимость EI stored enchant: sweeping -> minecraft:sweeping_edge
-[01:02:33 INFO]: [BruhFunCase] Совместимость stored-книг из наград кейсов: 29 EI определений
-[01:02:33 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfuncase [1.0.1]
-[01:02:33 INFO]: [BruhFunRegions] Enabling BruhFunRegions v1.0.0
-[01:02:33 INFO]: [BruhFunRegions] Конфигурации загружены
-[01:02:33 INFO]: [com.j256.ormlite.table.TableUtils] creating table 'regions'
-[01:02:33 INFO]: [com.j256.ormlite.table.TableUtils] executed create table statement changed 0 rows: CREATE TABLE IF NOT EXISTS `regions` (`id` VARCHAR , `ownerRegionIndex` INTEGER , `name` VARCHAR NOT NULL , `ownerId` VARCHAR NOT NULL , `world` VARCHAR NOT NULL , `centerX` INTEGER NOT NULL , `centerY` INTEGER NOT NULL , `centerZ` INTEGER NOT NULL , `minX` INTEGER NOT NULL , `minY` INTEGER NOT NULL , `minZ` INTEGER NOT NULL , `maxX` INTEGER NOT NULL , `maxY` INTEGER NOT NULL , `maxZ` INTEGER NOT NULL , PRIMARY KEY (`id`) ) 
-[01:02:33 INFO]: [com.j256.ormlite.table.TableUtils] creating table 'region_members'
-[01:02:33 INFO]: [com.j256.ormlite.table.TableUtils] executed create table statement changed 0 rows: CREATE TABLE IF NOT EXISTS `region_members` (`region_id` VARCHAR , `memberId` INTEGER PRIMARY KEY AUTOINCREMENT , `id` VARCHAR NOT NULL ) 
-[01:02:33 INFO]: [com.j256.ormlite.table.TableUtils] creating table 'region_users'
-[01:02:33 INFO]: [com.j256.ormlite.table.TableUtils] executed create table statement changed 0 rows: CREATE TABLE IF NOT EXISTS `region_users` (`id` VARCHAR , `autoAddClanMembersToRegion` BOOLEAN , `canPlaceWithoutCreatingRegion` BOOLEAN , PRIMARY KEY (`id`) ) 
-[01:02:33 INFO]: [BruhFunRegions] Слушатели зарегистрированы
-[01:02:34 INFO]: [BruhFunRegions] Команды зарегистрированы
-[01:02:34 INFO]: [BruhFunUtils] Enabling BruhFunUtils v1.0.1
-[01:02:34 INFO]: [BruhFunUtils] включён модуль Fishing
-[01:02:34 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
-[01:02:34 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfunmonsterhunt [1.0.1]
-[01:02:34 INFO]: [BruhFunUtils] включён модуль BruhFunMonsterHunt
-[01:02:35 INFO]: [BruhFunUtils] включён модуль BruhFunStashFortune
-[01:02:35 INFO]: [BruhFunUtils] включён модуль BruhFunEnd-FT
-[01:02:35 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfunutils [1.0.1]
-[01:02:35 INFO]: [BruhFunStash] Enabling BruhFunStash v1.0.1
-[01:02:35 INFO]: [BruhFunBuyer] Enabling BruhFunBuyer v4.4
-[01:02:35 INFO]: Конфиг data.yml успешно подгружен
-[01:02:35 INFO]: [BruhFunRevise] Enabling BruhFunRevise v1.0.0
-[01:02:35 INFO]: [BruhFunRevise] Команда /anydesk зарегистрирована.
-[01:02:35 INFO]: [BruhFunRevise] Команда /discord зарегистрирована.
-[01:02:35 INFO]: [BruhFunRevise] Команда /checkback зарегистрирована.
-[01:02:35 INFO]: [BruhFunRevise] Подключён обработчик Paper AsyncChatEvent (для приват-чата проверки).
-[01:02:35 INFO]: [BruhFunRevise] BruhFunRevise включён!
-[01:02:35 INFO]: [BruhFunWinTops] Enabling BruhFunWinTops v1.0.0
-[01:02:35 INFO]: [BruhFunDuels] Enabling BruhFunDuels v1.0
-[01:02:36 INFO]: Loading 0 persistent chunks for world 'minecraft:duels'...
-[01:02:36 INFO]: Prepared spawn area in 1 ms
-[01:02:36 INFO]: [WorldGuard] (duels) TNT ignition is PERMITTED.
-[01:02:36 INFO]: [WorldGuard] (duels) Lighters are PERMITTED.
-[01:02:36 INFO]: [WorldGuard] (duels) Lava fire is PERMITTED.
-[01:02:36 INFO]: [WorldGuard] (duels) Fire spread is UNRESTRICTED.
-[01:02:36 INFO]: [WorldGuard] Loaded configuration for world 'duels'
-[01:02:36 INFO]: [BruhFunDuels] WorldGuard: защищено арен 5
-[01:02:36 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfunduels [1.0]
-[01:02:36 INFO]: [BruhFunDuels] роль standalone, сервер main
-[01:02:36 INFO]: [BruhFunMine] Enabling BruhFunMine v1.1
-[01:02:36 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfunmine [1.1]
-[01:02:36 INFO]: [BruhFunEvents] Enabling BruhFunEvents v2.0
-[01:02:38 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfunevents [2.0]
-[01:02:38 INFO]: [BruhFunEvents] включён ивент энда
-[01:02:38 INFO]: [BruhFunWeapons] Enabling BruhFunWeapons v1.0.0
-[01:02:40 INFO]: [BruhFunEnchantments] Enabling BruhFunEnchantments v2.7
-[01:02:40 INFO]: [BruhFunTalismans] Enabling BruhFunTalismans v0.9-BETA
-[01:02:40 INFO]: [BruhFunTalismans] Inventory title with support for more than 32 characters. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Hex colors are available! Ready for RGB..
-[01:02:40 INFO]: [BruhFunTalismans] Old constructor for HoverEvent found! Using it..
-[01:02:40 INFO]: [BruhFunTalismans] New sendTitle method found! Using it..
-[01:02:40 INFO]: [BruhFunTalismans] New setUnbreakable method found! Using it..
-[01:02:40 INFO]: [BruhFunTalismans] New isUnbreakable method found! Using it..
-[01:02:40 INFO]:   ___      _   _          _____     _ _                        Running v0.9-BETA [1, 21, 11]
-[01:02:40 INFO]:  | _ ) ___| |_| |_ ___ _ |_   _|_ _| (_)____ __  __ _ _ _  ___ Server Leaf v1.21.11-179-12f438e (MC: 1.21.11)
-[01:02:40 INFO]:  | _ \/ -_)  _|  _/ -_) '_|| |/ _` | | (_-< '  \/ _` | ' \(_-< Discord for support: https://t.me/bruhstudio
-[01:02:40 INFO]:  |___/\___|\__|\__\___|_|  |_|\__,_|_|_/__/_|_|_\__,_|_||_/__/ Thanks for using my plugin ❤!
-[01:02:40 INFO]:                    Developed by Lapsha
-[01:02:40 INFO]: 
-[01:02:40 INFO]: ==============================================================================================
-[01:02:40 INFO]: [BruhFunTalismans] You are using a Paper fork (Leaf), plugin should work fine!
-[01:02:40 INFO]: [BruhFunTalismans] If you have issues, join us on our official support server on t.me/bruhstudio
-[01:02:40 INFO]: ==============================================================================================
-[01:02:40 INFO]: 
-[01:02:40 INFO]: [BruhFunTalismans] Folia not detected. Using BukkitScheduler..
-[01:02:40 INFO]: [BruhFunTalismans] BungeeCord action bar available. Hooking..
-[01:02:40 INFO]: [BruhFunTalismans] ProtocolLib not found! Skipping..
-[01:02:40 INFO]: [Auto-update] File talismans.yml is up-to-date!
-[01:02:40 INFO]: [BruhFunTalismans] Old ItemStack constructor is available!
-[01:02:40 INFO]: [BruhFunTalismans] SkullMeta#setOwningPlayer method is available for heads.
-[01:02:40 INFO]: [BruhFunTalismans] SkullMeta#setOwner method is available for heads.
-[01:02:40 INFO]: [BruhFunTalismans] SkullMeta#setOwnerProfile method is available for heads. Using it for heads..
-[01:02:40 INFO]: [BruhFunTalismans] New setUnbreakable method found! Using it..
-[01:02:40 INFO]: [BruhFunTalismans] New setOwningPlayer method is available!
-[01:02:40 INFO]: [BruhFunTalismans] Old Bukkit#getOfflinePlayer(String name) method is available!
-[01:02:40 INFO]: [BruhFunTalismans] New isUnbreakable method found! Using it..
-[01:02:40 INFO]: [BruhFunTalismans] Stacking attributes is enabled. Talismans items will not be stackable..
-[01:02:40 INFO]: [BruhFunTalismans] Discovering recipes is enabled and feature is available. Checking..
-[01:02:40 INFO]: [BruhFunTalismans] [Enum] Attribute#getKey is not available. Ignoring..
-[01:02:40 INFO]: [BruhFunTalismans] [Not Enum] Attribute#getKey is available. Comparing..
-[01:02:40 INFO]: [BruhFunTalismans] [Sound.class] Class Sound recognized as new type!
-[01:02:40 INFO]: [BruhFunTalismans] [Sound.class] Successfully loaded 1838 sounds for Sound.class!
-[01:02:40 INFO]: [BruhFunTalismans] [Attribute.class] Class Attribute recognized as new type!
-[01:02:40 INFO]: [BruhFunTalismans] [Attribute.class] Successfully loaded 35 attributes for Attribute.class!
-[01:02:40 INFO]: [BruhFunTalismans] [Attribute.class] Successfully loaded 70 attributes keys for Attribute.class!
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'mraka' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'demona' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'ikara' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'erida' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'vihrya' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'gidry' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'razdora' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'tirana' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'titan' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'yarosti' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'satira' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'bestii' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'aresa' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'afiny' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'krushitelya' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'karatelya' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'grani' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'dedala' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'nishevi' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'tritona' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'garmonii' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'feniksa' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'ehidny' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'harona' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'andromedy' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'pandory' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'apollona' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'astreya' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'osirisa' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'himery' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'haosa' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Recipe of Talisman 'mamaptica' is disabled. Skipping..
-[01:02:40 INFO]: [BruhFunTalismans] Successfully loaded 32 talismans!
-[01:02:41 INFO]: [ZNPCsPlus] Enabling ZNPCsPlus v2.1.0-SNAPSHOT
-[01:02:41 INFO]:   ___       __   __  __
-[01:02:41 INFO]:    _/ |\ | |__) |   (__` __|__   ZNPCsPlus v2.1.0-SNAPSHOT
-[01:02:41 INFO]:   /__ | \| |    |__ .__)   |     Maintained with ❤  by Pyrbu
-[01:02:41 INFO]: 
-[01:02:41 INFO]:  * Initializing libraries...
-[01:02:41 INFO]:  * Initializing components...
-[01:02:41 INFO]:  * Registering components...
-[01:02:41 INFO]:  * Starting tasks...
-[01:02:41 INFO]:  * Loading data...
-[01:02:41 INFO]:  * Loading complete! (654ms)
-[01:02:41 INFO]: 
-[01:02:41 INFO]: [BruhFunReports] Enabling BruhFunReports v1.0
-[01:02:41 INFO]: [PL-Hide] Enabling PL-Hide v1.5.22
-[01:02:41 INFO]: [EssentialsSpawn] Enabling EssentialsSpawn v2.22.0
-[01:02:42 INFO]: [EssentialsSpawn] Starting Metrics. Opt-out using the global bStats config.
-[01:02:42 INFO]: [Multiverse-NetherPortals] Enabling Multiverse-NetherPortals v4.2.1-b786
-[01:02:42 INFO]: [Multiverse-NetherPortals 4.2.1-b786]  Enabled - By Rigby and fernferret
-[01:02:42 INFO]: [BruhFunCrafts] Enabling BruhFunCrafts v2.6.0.2
-[01:02:42 INFO]: [t.me.bruhstudio.bruhfuncrafts.libs.menu.RegisterMenuAPI] Now starting MenuApi.. Will check server version and what modules is included.
-[01:02:42 INFO]: [NBTAPI] [NBTAPI] Found Minecraft: 1.21.11! Trying to find NMS support
-[01:02:42 INFO]: [NBTAPI] [NBTAPI] NMS support 'MC1_21_R7' loaded!
-[01:02:42 INFO]: [NBTAPI] [NBTAPI] Using the plugin 'BruhFunCrafts' to create a bStats instance!
-[01:02:42 INFO]: [BruhFunCrafts] container-owners.yml doesn't exist... creating it.
-[01:02:42 INFO]: [CraftEnhance] BruhFunCrafts is managed and developed by Lapsha.
-[01:02:42 INFO]: [CraftEnhance] If you find a bug in the plugin, please report it to https://github.com/broken1arrow/CraftEnhance/issues.
-[01:02:42 INFO]: [CraftEnhance] Running a version check to check that the server is compatible with game version 1.9, 1.10, 1.11, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.19, 1.20, 1.21.
-[01:02:42 INFO]: [CraftEnhance] The correct version is installed.
-[01:02:42 INFO]: [BruhFunTops] Enabling BruhFunTops v1.0.1
-[01:02:42 INFO]: [BruhFunExchanger] Enabling BruhFunExchanger v1.0.0
-[01:02:42 INFO]: [GroundedGrim] Enabling GroundedGrim v2.3.75-372da05
-[01:02:42 INFO]: [GroundedGrim] Registering packets...
-[01:02:42 INFO]: [GroundedGrim] Registering tick schedulers...
-[01:02:43 INFO]: [grim-datastore] [grim-datastore] disabled in database.yml - skipping storage init
-[01:02:43 WARN]: [GroundedGrim] GrimAC has detected that you have installed ViaBackwards on a 1.21.2+ server.
-[01:02:43 WARN]: [GroundedGrim] This setup is currently unsupported and you will experience issues with older clients using vehicles.
-[01:02:43 INFO]: [GroundedGrim] LuckPerms detected
-[01:02:43 INFO]: [PlaceholderAPI] Successfully registered internal expansion: grim [2.3.75-372da05]
-[01:02:43 INFO]: [PissPlugin] Enabling PissPlugin v1.21.11
-[01:02:43 INFO]: [PissPlugin] ========================================
-[01:02:43 INFO]: [PissPlugin]  PissPlugin v1.21.11 загружен!
-[01:02:43 INFO]: [PissPlugin]  Совместимость: Leaf 1.21.11 / Paper 1.21.1
-[01:02:43 INFO]: [PissPlugin]  Автор: c4
-[01:02:43 INFO]: [PissPlugin] ========================================
-[01:02:43 INFO]: [TPSBar] Enabling TPSBar v1.1
-[01:02:43 INFO]: [voicechat] Enabling voicechat v2.6.17
-[01:02:43 INFO]: [voicechat] Initializing compatibility for version 1.21.11-R0.1
-[01:02:43 INFO]: [voicechat] Compatibility version 20
-[01:02:43 INFO]: [voicechat] Successfully initialized commodore command completion
-[01:02:43 INFO]: [PlaceholderAPI] Successfully registered internal expansion: voicechat [2.6.17]
-[01:02:43 INFO]: [voicechat] Successfully registered PlaceholderAPI expansion
-[01:02:43 INFO]: [voicechat] Successfully added ViaVersion mappings
-[01:02:43 INFO]: [BruhFunRTP] Enabling BruhFunRTP v2.0
-[01:02:43 INFO]: [BruhFunPotions] Enabling BruhFunPotions v1.0
-[01:02:43 INFO]: [BruhFunWinter] Enabling BruhFunWinter v1.0.0
-[01:02:44 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfunwinter [1.0.0]
-[01:02:44 INFO]: [BruhFunWinter] Loaded 31-day advent, 25 toys and configurable Zhmurik tutorials.
-[01:02:44 INFO]: [GSit] Enabling GSit v3.3.3
-[01:02:44 INFO]: [PlaceholderAPI] Successfully registered internal expansion: gsit [3.3.3]
-[01:02:44 INFO]: [WorldGuard] Registering session handler dev.geco.gsit.link.worldguard.RegionFlagHandler
-[01:02:44 INFO]: [GSit] The plugin was successfully enabled.
-[01:02:44 INFO]: [GSit] Link with PlaceholderAPI successful!
-[01:02:44 INFO]: [GSit] Link with WorldGuard successful!
-[01:02:44 INFO]: [WGExtender] Enabling WGExtender v3.2.0-fork-SNAPSHOT
-[01:02:44 INFO]: [BruhFunGreatKits] Enabling BruhFunGreatKits v1.0
-[01:02:44 WARN]: [BruhFunGreatKits] кулдауны не найдены
-[01:02:44 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfungreatkits [1.0]
-[01:02:44 INFO]: [Images] Enabling Images v2.5.12
-[01:02:44 INFO]: [Images] PaperMC server detected. Adjustments will be made to accommodate...
-[01:02:45 INFO]: [BruhFunSub] Enabling BruhFunSub v1.0.0
-[01:02:45 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfunsub [1.0.0]
-[01:02:45 INFO]: [BruhFunArena] Enabling BruhFunArena v1.0.0
-[01:02:45 INFO]: [BruhFunLottery] Enabling BruhFunLottery v1.0.0
-[01:02:45 INFO]: [Chunky] Enabling Chunky v1.4.40
-[01:02:45 INFO]: [TAB] Enabling TAB v5.4.0
-[01:02:45 INFO]: [PlaceholderAPI] Successfully registered internal expansion: tab [5.4.0]
-[01:02:46 INFO]: [TAB] Enabled in 472ms
-[01:02:46 INFO]: [BruhFunExtraRepair] Enabling BruhFunExtraRepair v2.0.0
-[01:02:46 INFO]: [AuraSkills] Enabling AuraSkills v2.3.12
-[01:02:47 INFO]: [AuraSkills] Loaded 21 message files
-[01:02:47 INFO]: [AuraSkills] Successfully registered hook LuckPerms
-[01:02:47 INFO]: [PlaceholderAPI] Successfully registered internal expansion: auraskills [2.3.12]
-[01:02:47 INFO]: [PlaceholderAPI] Successfully registered internal expansion: aureliumskills [2.3.12]
-[01:02:47 INFO]: [AuraSkills] Successfully registered hook PlaceholderAPI
-[01:02:47 INFO]: [AuraSkills] Successfully registered hook packetevents
-[01:02:47 INFO]: [AuraSkills] Successfully registered hook Vault
-[01:02:47 INFO]: [AuraSkills] Successfully registered hook WorldGuard
-[01:02:47 INFO]: [AuraSkills] Loaded 160 config options in 34 ms
-[01:02:47 INFO]: [NBTAPI] [NBTAPI] Found Minecraft: 1.21.11! Trying to find NMS support
-[01:02:47 INFO]: [NBTAPI] [NBTAPI] NMS support 'MC1_21_R7' loaded!
-[01:02:47 INFO]: [NBTAPI] [NBTAPI] Using the plugin 'AuraSkills' to create a bStats instance!
-[01:02:47 INFO]: [AuraSkills] Loaded 3 blocked/disabled worlds
-[01:02:47 INFO]: [AuraSkills] [ACF] Enabled Asynchronous Tab Completion Support!
-[01:02:48 INFO]: [CombineDeluxe] Enabling CombineDeluxe v3.2.5
-[01:02:48 INFO]: [CombineDeluxe] Has been enabled v3.2.5
-[01:02:48 INFO]: [ClearLag] Enabling ClearLag v3.2.2
-[01:02:48 INFO]: [ClearLag] Using version-adapter: LatestVersionAdapter
-[01:02:48 INFO]: [ClearLag] Loading modules...
-[01:02:48 INFO]: [ClearLag] Modules enabed, loading config values
-[01:02:48 INFO]: [ClearLag] Modules have been loaded!
-[01:02:48 INFO]: [ClearLag] Clearlag is now enabled!
-[01:02:48 INFO]: [BruhImages] Enabling BruhImages v1.0.0
-[01:02:48 INFO]: [ajLeaderboards] Enabling ajLeaderboards v2.8.0
-[01:02:48 INFO]: [ajLeaderboards] Using H2 flatfile for board cache. (h2)
-[01:02:48 INFO]: [ajLeaderboards] Loaded 0 boards
-[01:02:48 INFO]: [PlaceholderAPI] Successfully registered internal expansion: ajlb [2.8.0]
-[01:02:48 INFO]: [ajLeaderboards] PAPI placeholders successfully registered!
-[01:02:48 INFO]: [ajLeaderboards] ajLeaderboards v2.8.0 by ajgeiss0702 enabled!
-[01:02:48 INFO]: [BruhFunCasino] Enabling BruhFunCasino v2.0.0
-[01:02:48 INFO]: [BruhFunRaids] Enabling BruhFunRaids v1.0.0
-[01:02:49 INFO]: [spark] Starting background profiler...
-[01:02:50 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfunsettings [${project.version}]
-[01:02:50 INFO]: [PlaceholderAPI] Placeholder expansion registration initializing...
-[01:02:50 INFO]: Running delayed init tasks
-[01:02:50 INFO]: [DecentHolograms] Loading animations...
-[01:02:50 INFO]: [DecentHolograms] Loading holograms... 
-[01:02:50 INFO]: [ViaVersion] Finished mapping loading, shutting down loader executor.
-[01:02:50 INFO]: [DecentHolograms] Loaded 3 animations!
-[01:02:50 INFO]: [PlaceholderAPI] Successfully registered internal expansion: playerpoints [3.2.7]
-[01:02:50 INFO]: [DecentHolograms] Loaded 15 holograms!
-[01:02:50 INFO]: [BruhFunStash] загружено переводов: 4810
-[01:02:51 INFO]: [Essentials] Essentials found a compatible payment resolution method: Vault Compatibility Layer (v1.7.3-b131)!
-[01:02:52 INFO]: [AuraSkills] Loaded 15 skills with 327 total sources
-[01:02:52 INFO]: [AuraSkills] Loaded 9 stats and 17 traits
-[01:02:52 INFO]: [AuraSkills] Loaded 18 pattern rewards and 0 level rewards
-[01:02:52 INFO]: [AuraSkills] Loaded 32 loot entries in 4 pools and 2 tables
-[01:02:52 INFO]: [AuraSkills] Loaded 7 menus
-[01:02:52 INFO]: ---------------------------------------------------------------------
-[01:02:52 INFO]:  
-[01:02:52 INFO]: Pl-Hide ▎ Update available: 2.0.8. You are on 1.5.22!
-[01:02:52 INFO]:  
-[01:02:52 INFO]: ---------------------------------------------------------------------
-[01:02:53 INFO]: Done (66.533s)! For help, type "help"
-[01:02:53 INFO]: [voicechat] Loading plugins
-[01:02:53 INFO]: [voicechat] Loaded 0 plugin(s)
-[01:02:53 INFO]: [voicechat] Initializing plugins
-[01:02:53 INFO]: [voicechat] Initialized 0 plugin(s)
-[01:02:53 WARN]: [voicechat] Running in offline mode - Voice chat encryption is not secure!
-[01:02:53 INFO]: [PlaceholderAPI] Successfully registered external expansion: player [2.0.8]
-[01:02:53 INFO]: [PlaceholderAPI] Successfully registered external expansion: math [2.0.2]
-[01:02:53 INFO]: [voicechat] Voice chat server started at port 24454
-[01:02:53 INFO]: [PAPI] [Javascript-Expansion] 11 scripts loaded!
-[01:02:53 INFO]: [PlaceholderAPI] Successfully registered external expansion: javascript [2.1.3]
-[01:02:53 INFO]: [PlaceholderAPI] Successfully registered external expansion: parseother [2.0.0]
-[01:02:53 INFO]: [PlaceholderAPI] Successfully registered external expansion: sound [1.1.0]
-[01:02:53 INFO]: [PlaceholderAPI] Successfully registered external expansion: server [2.7.3]
-[01:02:53 INFO]: [PlaceholderAPI] Successfully registered external expansion: armor [1.0.0]
-[01:02:53 INFO]: [PlaceholderAPI] Successfully registered external expansion: vault [1.8.3]
-[01:02:53 INFO]: [PlaceholderAPI] Successfully registered external expansion: essentials [1.5.2]
-[01:02:53 INFO]: [PlaceholderAPI] Successfully registered external expansion: checkitem [2.7.8]
-[01:02:53 INFO]: [PlaceholderAPI] Successfully registered external expansion: luckperms [5.1-R2]
-[01:02:53 INFO]: [PlaceholderAPI] Successfully registered external expansion: expirytime [1.2]
-[01:02:53 INFO]: [PlaceholderAPI] Successfully registered external expansion: statistic [2.0.1]
-[01:02:53 INFO]: 13 placeholder hook(s) registered!
-[01:02:54 INFO]: [BruhImages] map_2026-11-26_01-19-39_3x1_WEST_9745 → spawn: добавлено рамок 0, уже на месте 3.
-[01:02:55 INFO]: [Images] Loaded 0 images...
-[01:02:57 INFO]: [BruhImages] map_2026-11-26_01-19-40_3x1_WEST_0513 → spawn: добавлено рамок 0, уже на месте 3.
-[01:03:00 INFO]: [BruhImages] map_2026-11-26_01-19-40_3x1_WEST_0a8b → spawn: добавлено рамок 0, уже на месте 3.
-[01:03:03 INFO]: [BruhImages] map_2026-11-26_01-19-40_3x1_WEST_65f9 → spawn: добавлено рамок 0, уже на месте 3.
-[01:03:06 INFO]: [BruhImages] map_2026-11-26_01-19-41_3x1_EAST_ec19 → spawn: добавлено рамок 0, уже на месте 3.
-[01:03:10 INFO]: [BruhImages] map_2026-11-26_01-19-41_3x1_SOUTH_517b → spawn: добавлено рамок 0, уже на месте 3.
-[01:03:12 INFO]: [BruhImages] map_2026-11-26_01-19-42_3x1_EAST_69f6 → spawn: добавлено рамок 0, уже на месте 3.
-[01:03:12 INFO]: UUID of player Camera is a0649c04-1b3b-37ee-9972-ff17a6e1af19
-[01:03:12 INFO]: [HorriblePlayerLoginEventHack] You have plugins listening to the PlayerLoginEvent, this will cause re-configuration APIs to be unavailable: [LuckPerms, BruhTriton, PL-Hide, WorldGuard]
-[01:03:15 INFO]: [BruhImages] map_2026-11-26_01-19-42_3x1_EAST_bd95 → spawn: добавлено рамок 0, уже на месте 3.
-[01:03:17 INFO]: Camera[/127.0.0.1:45962] logged in with entity id 290 at ([world]-0.5, 63.0, 5.5)
-[01:03:17 INFO]: Camera has made the advancement [Getting an Upgrade]
-[01:03:20 INFO]: [BruhImages] map_2026-11-26_01-19-42_3x1_NORTH_673e → spawn: добавлено рамок 0, уже на месте 3.
-[01:03:23 INFO]: [BruhImages] map_2026-11-26_01-19-43_3x1_EAST_f495 → spawn: добавлено рамок 0, уже на месте 3.
-[01:03:43 INFO]: [BruhFunDuels] арена farm-0 построена
-[01:03:52 INFO]: [BruhFunDuels] арена farm-1 построена
-[01:03:54 INFO]: Camera lost connection: Disconnected
-[01:03:54 INFO]: [voicechat] Disconnecting client Camera
-[01:03:56 INFO]: Stopping server
-[01:03:56 INFO]: [BruhFunRaids] Disabling BruhFunRaids v1.0.0
-[01:03:56 INFO]: [BruhFunCasino] Disabling BruhFunCasino v2.0.0
-[01:03:56 INFO]: [ajLeaderboards] Disabling ajLeaderboards v2.8.0
-[01:03:56 INFO]: [ajLeaderboards] Shutting down cache method..
-[01:03:56 INFO]: [ajLeaderboards] Cache method shut down
-[01:03:56 INFO]: [ajLeaderboards] Killing remaining workers
-[01:03:56 INFO]: [ajLeaderboards] Remaining workers killed
-[01:03:56 INFO]: [ajLeaderboards] ajLeaderboards v2.8.0 disabled.
-[01:03:56 INFO]: [BruhImages] Disabling BruhImages v1.0.0
-[01:03:56 INFO]: [ClearLag] Disabling ClearLag v3.2.2
-[01:03:56 INFO]: [ClearLag] Clearlag is now disabled!
-[01:03:56 INFO]: [CombineDeluxe] Disabling CombineDeluxe v3.2.5
-[01:03:56 INFO]: [CombineDeluxe] Has been disabled v3.2.5
-[01:03:56 INFO]: [AuraSkills] Disabling AuraSkills v2.3.12
-[01:03:56 INFO]: [BruhFunExtraRepair] Disabling BruhFunExtraRepair v2.0.0
-[01:03:56 INFO]: [TAB] Disabling TAB v5.4.0
-[01:03:56 INFO]: [TAB] Disabled in 3ms
-[01:03:56 INFO]: [Chunky] Disabling Chunky v1.4.40
-[01:03:56 INFO]: [BruhFunLottery] Disabling BruhFunLottery v1.0.0
-[01:03:56 INFO]: [BruhFunArena] Disabling BruhFunArena v1.0.0
-[01:03:56 INFO]: [BruhFunSub] Disabling BruhFunSub v1.0.0
-[01:03:56 INFO]: [Images] Disabling Images v2.5.12
-[01:03:56 INFO]: [BruhFunGreatKits] Disabling BruhFunGreatKits v1.0
-[01:03:56 INFO]: [WGExtender] Disabling WGExtender v3.2.0-fork-SNAPSHOT
-[01:03:56 INFO]: [GSit] Disabling GSit v3.3.3
-[01:03:56 INFO]: [WorldGuard] Unregistering session handler dev.geco.gsit.link.worldguard.RegionFlagHandler
-[01:03:56 INFO]: [GSit] The plugin was successfully disabled.
-[01:03:56 INFO]: [BruhFunWinter] Disabling BruhFunWinter v1.0.0
-[01:03:56 INFO]: [BruhFunPotions] Disabling BruhFunPotions v1.0
-[01:03:56 INFO]: [BruhFunRTP] Disabling BruhFunRTP v2.0
-[01:03:56 INFO]: [voicechat] Disabling voicechat v2.6.17
-[01:03:56 INFO]: [SKLibrary] Disabling SKLibrary v1.15.3
-[01:03:56 INFO]: [TPSBar] Disabling TPSBar v1.1
-[01:03:56 INFO]: [PissPlugin] Disabling PissPlugin v1.21.11
-[01:03:56 INFO]: [PissPlugin] PissPlugin выгружен, все капли и лужи очищены.
-[01:03:56 INFO]: [GroundedGrim] Disabling GroundedGrim v2.3.75-372da05
-[01:03:56 INFO]: [GroundedGrim] Terminating PacketEvents...
-[01:03:56 INFO]: [BruhFunExchanger] Disabling BruhFunExchanger v1.0.0
-[01:03:56 INFO]: [BruhFunTops] Disabling BruhFunTops v1.0.1
-[01:03:56 INFO]: [BruhFunCrafts] Disabling BruhFunCrafts v2.6.0.2
-[01:03:57 INFO]: Loaded 1470 recipes
-[01:03:57 INFO]: Loaded 1584 advancements
-[01:03:57 INFO]: Resource reload finished after 225 ms
-[01:03:57 INFO]: RecipeManager took approximately 2 tasks/95 ms (1 tasks/95 ms preparing, 1 tasks/0 ms applying)
-[01:03:57 INFO]: ServerFunctionLibrary took approximately 3 tasks/0 ms (2 tasks/0 ms preparing, 1 tasks/0 ms applying)
-[01:03:57 INFO]: ServerAdvancementManager took approximately 0 tasks/0 ms (0 tasks/0 ms preparing, 0 tasks/0 ms applying)
-[01:03:57 INFO]: Total blocking time: 0 ms
-[01:03:57 INFO]: [BruhFunCrafts] [DEBUG] Saving all data...
-[01:03:57 INFO]: [BruhFunCrafts] [DEBUG] Finish saving.
-[01:03:57 INFO]: [Multiverse-NetherPortals] Disabling Multiverse-NetherPortals v4.2.1-b786
-[01:03:57 INFO]: [Multiverse-NetherPortals] - Disabled
-[01:03:57 INFO]: [EssentialsSpawn] Disabling EssentialsSpawn v2.22.0
-[01:03:57 INFO]: [BruhFunBlocks] Disabling BruhFunBlocks v1.0.0
-[01:03:57 INFO]: [PL-Hide] Disabling PL-Hide v1.5.22
-[01:03:57 INFO]: [SkinsRestorer] Disabling SkinsRestorer v15.12.6
-[01:03:57 INFO]: [BruhFunReports] Disabling BruhFunReports v1.0
-[01:03:57 INFO]: [ZNPCsPlus] Disabling ZNPCsPlus v2.1.0-SNAPSHOT
-[01:03:57 INFO]: [BruhFunTalismans] Disabling BruhFunTalismans v0.9-BETA
-[01:03:57 INFO]:  
-[01:03:57 INFO]: [BruhFunTalismans] Plugin has been disabled!
-[01:03:57 INFO]: [BruhFunTalismans] Thank you for using my plugin!
-[01:03:57 INFO]:  
-[01:03:57 INFO]: [BruhFunEnchantments] Disabling BruhFunEnchantments v2.7
-[01:03:57 INFO]: [BruhFunBattlepass] Disabling BruhFunBattlepass v1.0.0
-[01:03:57 INFO]: [BruhFunWeapons] Disabling BruhFunWeapons v1.0.0
-[01:03:57 INFO]: [BruhFunEvents] Disabling BruhFunEvents v2.0
-[01:03:57 INFO]: [BruhFunMine] Disabling BruhFunMine v1.1
-[01:03:57 INFO]: [BruhFunDuels] Disabling BruhFunDuels v1.0
-[01:03:57 INFO]: [BruhFunWinTops] Disabling BruhFunWinTops v1.0.0
-[01:03:57 INFO]: [PlugManX] Disabling PlugManX v3.0.2
-[01:03:57 INFO]: [BruhFunRevise] Disabling BruhFunRevise v1.0.0
-[01:03:57 INFO]: [BruhFunRevise] BruhFunRevise выключен.
-[01:03:57 INFO]: [BruhFunBuyer] Disabling BruhFunBuyer v4.4
-[01:03:57 INFO]: [BruhFunStash] Disabling BruhFunStash v1.0.1
-[01:03:57 INFO]: [BruhFunUtils] Disabling BruhFunUtils v1.0.1
-[01:03:57 INFO]: [TerraformGenerator] Disabling TerraformGenerator v26.1.0
-[01:03:57 INFO]: [BruhFunItems] Disabling BruhFunItems v1.0.0
-[01:03:57 INFO]: [BruhFunDMarket] Disabling BruhFunDMarket v1.0.0
-[01:03:57 INFO]: [BruhFunRegions] Disabling BruhFunRegions v1.0.0
-[01:03:57 INFO]: [BruhFunCase] Disabling BruhFunCase v1.0.1
-[01:03:57 INFO]: [BruhFunDungeon] Disabling BruhFunDungeon v1.0.1
-[01:03:57 INFO]: [BruhFunClan] Disabling BruhFunClan v1.4.12
-[01:03:57 INFO]: [ExecutableItems] Disabling ExecutableItems v7.24.12.7
-[01:03:57 INFO]: [SCore] Disabling SCore v5.24.12.7
-[01:03:57 INFO]: SCore Save UsagePerDay....
-[01:03:57 INFO]: SCore Save UsagePerDay done !
-[01:03:57 INFO]: SCore Save Commands...
-[01:03:57 INFO]: SCore Save Commands done !
-[01:03:57 INFO]: SCore Save Cooldowns...
-[01:03:57 INFO]: SCore 0 cooldowns saved
-[01:03:57 INFO]: SCore Save Cooldowns done !
-[01:03:57 INFO]: SCore Run delayed saving tasks...
-[01:03:57 INFO]: SCore Run delayed saving tasks done !
-[01:03:57 INFO]: [BruhFunProfile] Disabling BruhFunProfile v1.0.0
-[01:03:57 INFO]: [BruhFunLoots] Disabling BruhFunLoots v1.0
-[01:03:57 INFO]: [BruhFunCharges] Disabling BruhFunCharges v1.0
-[01:03:57 INFO]: [BruhFunCraftUtil] Disabling BruhFunCraftUtil v1.0
-[01:03:57 INFO]: [BruhFunDesign] Disabling BruhFunDesign v1.0.3
-[01:03:57 INFO]: [BruhFunAuction] Disabling BruhFunAuction v1.1.1
-[01:03:57 INFO]: [BruhFunModificators] Disabling BruhFunModificators v1.0.0
-[01:03:57 INFO]: [NBTAPI] Disabling NBTAPI v2.15.7
-[01:03:57 INFO]: [DecentHolograms] Disabling DecentHolograms v2.9.9
-[01:03:57 INFO]: [Multiverse-Core] Disabling Multiverse-Core v4.3.1-b861
-[01:03:57 INFO]: [VirtualEntityApi] Disabling VirtualEntityApi v1.0
-[01:03:57 INFO]: [AntiRelog] Disabling AntiRelog v3.0.13
-[01:03:57 INFO]: [BruhFunSettings] Disabling BruhFunSettings v${project.version}
-[01:03:57 INFO]: [BMenu] Disabling BMenu v2.3
-[01:03:57 INFO]: [packetevents] Disabling packetevents v2.12.1
-[01:03:57 INFO]: [WorldGuard] Disabling WorldGuard v7.0.18-SNAPSHOT+no.git.id
-[01:03:57 INFO]: [WorldGuard] Shutting down executor and cancelling any pending tasks...
-[01:03:57 INFO]: [Essentials] Disabling Essentials v2.22.0-dev+null-unknown
-[01:03:57 INFO]: [Vault] [Economy] Essentials Economy unhooked.
-[01:03:57 INFO]: [BLib] Disabling BLib v1.7.5
-[01:03:57 INFO]: [ViaBackwards] Disabling ViaBackwards v5.10.0
-[01:03:57 INFO]: [WorldEdit] Disabling WorldEdit v7.4.2+7450-eb8e82c
-[01:03:57 INFO]: Unregistering com.sk89q.worldedit.bukkit.BukkitServerInterface from WorldEdit
-[01:03:57 INFO]: [Chatty] Disabling Chatty v3.0.0-SNAPSHOT
-[01:03:57 INFO]: [ru.brikster.chatty.shaded.com.zaxxer.hikari.HikariDataSource] Chatty - Shutdown initiated...
-[01:03:57 INFO]: [ru.brikster.chatty.shaded.com.zaxxer.hikari.HikariDataSource] Chatty - Shutdown completed.
-[01:03:57 INFO]: [LiteBans] Disabling LiteBans v2.17.1
-[01:03:58 INFO]: [LiteBans] v2.17.1 disabled.
-[01:03:58 INFO]: [IDKPool] Disabling IDKPool v1.0
-[01:03:58 INFO]: [BruhTriton] Disabling BruhTriton v1.1.3
-[01:03:58 INFO]: [PlayerPoints] Disabling PlayerPoints v3.2.7
-[01:03:58 INFO]: [Vault] Disabling Vault v1.7.3-b131
-[01:03:58 INFO]: [PlaceholderAPI] Unregistered placeholder expansion vault
-[01:03:58 INFO]: [PlaceholderAPI] Reason: required plugin Vault was disabled.
-[01:03:58 INFO]: [PlaceholderAPI] Disabling PlaceholderAPI v2.12.2
-[01:03:58 INFO]: [LuckPerms] Disabling LuckPerms v5.4.150
-[01:03:58 INFO]: [LuckPerms] Starting shutdown process...
-[01:03:58 INFO]: [LuckPerms] Closing storage...
-[01:03:58 INFO]: [LuckPerms] Goodbye!
-[01:03:58 INFO]: [ViaVersion] Disabling ViaVersion v5.10.0
-[01:03:58 INFO]: [ViaVersion] ViaVersion has been disabled; uninjected the platform and shut down the scheduler.
-[01:03:58 INFO]: Saving players
-[01:03:58 INFO]: Saving worlds
-[01:03:58 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
-[01:03:58 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world'
-[01:03:58 INFO]: [ChunkHolderManager] Halted chunk system for world 'world'
-[01:03:58 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world'
-[01:03:58 INFO]: [ChunkHolderManager] Saved 5 block chunks, 5 entity chunks, 0 poi chunks in world 'world' in 0.02s
-[01:03:58 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world'
-[01:03:58 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world'
-[01:03:58 INFO]: Saving chunks for level 'ServerLevel[world_nether]'/minecraft:the_nether
-[01:03:58 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_nether'
-[01:03:58 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_nether'
-[01:03:58 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_nether'
-[01:03:58 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world_nether' in 0.00s
-[01:03:58 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_nether'
-[01:03:58 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_nether'
-[01:03:58 INFO]: Saving chunks for level 'ServerLevel[world_the_end]'/minecraft:the_end
-[01:03:58 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_the_end'
-[01:03:58 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_the_end'
-[01:03:58 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_the_end'
-[01:03:58 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world_the_end' in 0.00s
-[01:03:58 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_the_end'
-[01:03:58 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_the_end'
-[01:03:58 INFO]: Saving chunks for level 'ServerLevel[spawn]'/minecraft:spawn
-[01:03:58 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'spawn'
-[01:03:58 INFO]: [ChunkHolderManager] Halted chunk system for world 'spawn'
-[01:03:58 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'spawn'
-[01:03:59 INFO]: [ChunkHolderManager] Saved 444 block chunks, 444 entity chunks, 0 poi chunks in world 'spawn' in 0.45s
-[01:03:59 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'spawn'
-[01:03:59 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'spawn'
-[01:03:59 INFO]: Saving chunks for level 'ServerLevel[event]'/minecraft:event
-[01:03:59 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'event'
-[01:03:59 INFO]: [ChunkHolderManager] Halted chunk system for world 'event'
-[01:03:59 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'event'
-[01:03:59 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'event' in 0.00s
-[01:03:59 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'event'
-[01:03:59 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'event'
-[01:03:59 INFO]: Saving chunks for level 'ServerLevel[duels]'/minecraft:duels
-[01:03:59 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'duels'
-[01:03:59 INFO]: [ChunkHolderManager] Halted chunk system for world 'duels'
-[01:03:59 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'duels'
-[01:03:59 INFO]: [ChunkHolderManager] Saved 241 block chunks, 241 entity chunks, 0 poi chunks in world 'duels' in 0.14s
-[01:03:59 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'duels'
-[01:03:59 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'duels'
-[01:03:59 INFO]: ThreadedChunkStorage (world): All chunks are saved
-[01:03:59 INFO]: ThreadedChunkStorage (DIM-1): All chunks are saved
-[01:03:59 INFO]: ThreadedChunkStorage (DIM1): All chunks are saved
-[01:03:59 INFO]: ThreadedChunkStorage (spawn): All chunks are saved
-[01:03:59 INFO]: ThreadedChunkStorage (event): All chunks are saved
-[01:03:59 INFO]: ThreadedChunkStorage (duels): All chunks are saved
-[01:03:59 INFO]: ThreadedChunkStorage: All dimensions are saved
-[01:03:59 INFO]: Waiting for all RegionFile I/O tasks to complete...
-[01:03:59 INFO]: All RegionFile I/O tasks to complete
-[01:03:59 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
-[01:03:59 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
-[01:03:59 INFO]: [Leaf] Waiting for mob spawning thread to shutdown...
-[01:03:59 INFO]: [Leaf] Waiting for entity tracker executor to shutdown...
-[01:03:59 INFO]: [Leaf] Waiting for mob pathfinding executor to shutdown...
+[01:12:50 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[01:12:52 INFO]: Loaded 1470 recipes
+[01:12:52 INFO]: Loaded 1584 advancements
+[01:12:52 INFO]: Resource reload finished after 257 ms
+[01:12:52 INFO]: RecipeManager took approximately 2 tasks/87 ms (1 tasks/87 ms preparing, 1 tasks/0 ms applying)
+[01:12:52 INFO]: ServerFunctionLibrary took approximately 3 tasks/0 ms (2 tasks/0 ms preparing, 1 tasks/0 ms applying)
+[01:12:52 INFO]: ServerAdvancementManager took approximately 2 tasks/162 ms (1 tasks/145 ms preparing, 1 tasks/17 ms applying)
+[01:12:52 INFO]: Total blocking time: 17 ms
+[01:12:52 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[01:12:52 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 275.6ms
+[01:12:52 INFO]: Starting minecraft server version 1.21.11
+[01:12:52 INFO]: Loading properties
+[01:12:52 INFO]: This server is running Leaf version 1.21.11-179-ver/1.21.11@12f438e (2026-09-12T15:19:05Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
+[01:12:52 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[01:12:52 INFO]: Server Ping Player Sample Count: 12
+[01:12:52 INFO]: Using 4 threads for Netty based IO
+[01:12:53 INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[01:12:53 INFO]: Default game type: SURVIVAL
+[01:12:53 INFO]: Generating keypair
+[01:12:53 INFO]: Starting Minecraft server on *:27148
+[01:12:53 INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
+[01:12:53 INFO]: Paper: Using OpenSSL 3.x.x (Linux x86_64) cipher from Velocity.
+[01:12:54 INFO]: [BDevCore] Loading library plugins/BLib/.bridges/.fixed/1.21.11/bridge-1.7.5+1.21.11.jar
+[01:12:54 INFO]: [BDevCore] Loading library plugins/BLib/.bridges/.fixed/1.21.11/BLib-bridge-1.9.7.jar
+[01:12:54 INFO]: [BDevCore] Loading library plugins/BMenu/.libraries/org/by1337/bmenu/BMenu/1.7+legacy/.fixed/1.21.11/BMenu-1.7+legacy.jar
+[01:12:54 INFO]: [SpigotLibraryLoader] [BruhFunDesign] Loading 1 libraries... please wait
+[01:12:54 INFO]: [SpigotLibraryLoader] [BruhFunDesign] Loaded library /home/runner/work/server-minecraft/server-minecraft/work/BRUH/libraries/org/xerial/sqlite-jdbc/3.46.1.3/sqlite-jdbc-3.46.1.3.jar
+[01:12:55 INFO]: [SpigotLibraryLoader] [BruhFunCasino] Loading 1 libraries... please wait
+[01:12:55 INFO]: [SpigotLibraryLoader] [BruhFunCasino] Loaded library /home/runner/work/server-minecraft/server-minecraft/work/BRUH/libraries/org/jetbrains/kotlin/kotlin-stdlib/2.3.21/kotlin-stdlib-2.3.21.jar
+[01:12:55 INFO]: [SpigotLibraryLoader] [BruhFunCasino] Loaded library /home/runner/work/server-minecraft/server-minecraft/work/BRUH/libraries/org/jetbrains/annotations/13.0/annotations-13.0.jar
+[01:12:55 INFO]: [SpigotLibraryLoader] [SKLibrary] Loading 1 libraries... please wait
+[01:12:55 INFO]: [SpigotLibraryLoader] [SKLibrary] Loaded library /home/runner/work/server-minecraft/server-minecraft/work/BRUH/libraries/org/postgresql/postgresql/42.3.3/postgresql-42.3.3.jar
+[01:12:55 INFO]: [SpigotLibraryLoader] [SKLibrary] Loaded library /home/runner/work/server-minecraft/server-minecraft/work/BRUH/libraries/org/checkerframework/checker-qual/3.5.0/checker-qual-3.5.0.jar
+[01:12:55 INFO]: [ViaVersion] Loading server plugin ViaVersion v5.10.0
+[01:12:55 INFO]: [ViaVersion] ViaVersion 5.10.0 is now loaded. Registering protocol transformers and injecting...
+[01:12:56 INFO]: [ViaVersion] Loading block connection mappings ...
+[01:12:56 INFO]: [ViaBackwards] Loading translations...
+[01:12:56 INFO]: [ViaBackwards] Registering protocols...
+[01:12:56 INFO]: [LuckPerms] Loading server plugin LuckPerms v5.4.150
+[01:12:57 INFO]: [PlaceholderAPI] Loading server plugin PlaceholderAPI v2.12.2
+[01:12:57 INFO]: [Vault] Loading server plugin Vault v1.7.3-b131
+[01:12:57 INFO]: [PlayerPoints] Loading server plugin PlayerPoints v3.2.7
+[01:12:57 INFO]: [PlayerPoints] Initializing using RoseGarden v1.3.0.36-DEV-SNAPSHOT
+[01:12:57 INFO]: [BruhTriton] Loading server plugin BruhTriton v1.1.3
+[01:12:57 INFO]: [IDKPool] Loading server plugin IDKPool v1.0
+[01:12:57 INFO]: [LiteBans] Loading server plugin LiteBans v2.17.1
+[01:12:57 INFO]: [Chatty] Loading server plugin Chatty v3.0.0-SNAPSHOT
+[01:12:57 INFO]: [WorldEdit] Loading server plugin WorldEdit v7.4.2+7450-eb8e82c
+[01:12:58 INFO]: Got request to register class com.sk89q.worldedit.bukkit.BukkitServerInterface with WorldEdit [com.sk89q.worldedit.extension.platform.PlatformManager@b099f5d]
+[01:12:58 INFO]: [ViaBackwards] Loading server plugin ViaBackwards v5.10.0
+[01:12:58 INFO]: [BLib] Loading server plugin BLib v1.7.5
+[01:12:58 INFO]: [Essentials] Loading server plugin Essentials v2.22.0-dev+null-unknown
+[01:12:58 INFO]: [WorldGuard] Loading server plugin WorldGuard v7.0.18-SNAPSHOT+no.git.id
+[01:12:58 INFO]: [packetevents] Loading server plugin packetevents v2.12.1
+[01:12:59 INFO]: [BMenu] Loading server plugin BMenu v2.3
+[01:13:00 INFO]: [BruhFunSettings] Loading server plugin BruhFunSettings v${project.version}
+[01:13:00 INFO]: [AntiRelog] Loading server plugin AntiRelog v3.0.13
+[01:13:00 INFO]: [VirtualEntityApi] Loading server plugin VirtualEntityApi v1.0
+[01:13:00 INFO]: [Multiverse-Core] Loading server plugin Multiverse-Core v4.3.1-b861
+[01:13:00 INFO]: [DecentHolograms] Loading server plugin DecentHolograms v2.9.9
+[01:13:00 INFO]: [NBTAPI] Loading server plugin NBTAPI v2.15.7
+[01:13:00 INFO]: [NBTAPI] bStats disabled
+[01:13:00 INFO]: [NBTAPI] Update check disabled
+[01:13:00 INFO]: [NBTAPI] [NBTAPI] Found Minecraft: 1.21.11! Trying to find NMS support
+[01:13:00 INFO]: [NBTAPI] [NBTAPI] NMS support 'MC1_21_R7' loaded!
+[01:13:00 INFO]: [BruhFunModificators] Loading server plugin BruhFunModificators v1.0.0
+[01:13:00 INFO]: [BruhFunAuction] Loading server plugin BruhFunAuction v1.1.1
+[01:13:00 INFO]: [BruhFunDesign] Loading server plugin BruhFunDesign v1.0.3
+[01:13:00 INFO]: [SCore] Loading server plugin SCore v5.24.12.7
+[01:13:00 INFO]: [BruhFunCraftUtil] Loading server plugin BruhFunCraftUtil v1.0
+[01:13:01 INFO]: [BruhFunCharges] Loading server plugin BruhFunCharges v1.0
+[01:13:01 INFO]: [BruhFunLoots] Loading server plugin BruhFunLoots v1.0
+[01:13:01 INFO]: [BruhFunProfile] Loading server plugin BruhFunProfile v1.0.0
+[01:13:01 INFO]: [ExecutableItems] Loading server plugin ExecutableItems v7.24.12.7
+[01:13:01 INFO]: [BruhFunClan] Loading server plugin BruhFunClan v1.4.12
+[01:13:01 INFO]: [BruhFunDungeon] Loading server plugin BruhFunDungeon v1.0.1
+[01:13:01 INFO]: [BruhFunCase] Loading server plugin BruhFunCase v1.0.1
+[01:13:01 INFO]: [BruhFunRegions] Loading server plugin BruhFunRegions v1.0.0
+[01:13:01 INFO]: [BruhFunDMarket] Loading server plugin BruhFunDMarket v1.0.0
+[01:13:01 INFO]: [BruhFunItems] Loading server plugin BruhFunItems v1.0.0
+[01:13:01 INFO]: [BruhFunStash] Loading server plugin BruhFunStash v1.0.1
+[01:13:01 INFO]: [TerraformGenerator] Loading server plugin TerraformGenerator v26.1.0
+[01:13:01 INFO]: [BruhFunUtils] Loading server plugin BruhFunUtils v1.0.1
+[01:13:01 INFO]: [BruhFunRevise] Loading server plugin BruhFunRevise v1.0.0
+[01:13:01 INFO]: [BruhFunBuyer] Loading server plugin BruhFunBuyer v4.4
+[01:13:01 INFO]: [BruhFunBattlepass] Loading server plugin BruhFunBattlepass v1.0.0
+[01:13:01 INFO]: [BruhFunEvents] Loading server plugin BruhFunEvents v2.0
+[01:13:01 INFO]: [ZNPCsPlus] Loading server plugin ZNPCsPlus v2.1.0-SNAPSHOT
+[01:13:01 INFO]: [packetevents] Loading packetevents...
+[01:13:02 INFO]: [packetevents] Loaded packetevents v2.13.0 for ZNPCsPlus
+[01:13:02 INFO]: [SkinsRestorer] Loading server plugin SkinsRestorer v15.12.6
+[01:13:02 INFO]: [BruhFunReports] Loading server plugin BruhFunReports v1.0
+[01:13:02 INFO]: [BruhFunMine] Loading server plugin BruhFunMine v1.1
+[01:13:02 INFO]: [PlugManX] Loading server plugin PlugManX v3.0.2
+[01:13:02 INFO]: [BruhFunWeapons] Loading server plugin BruhFunWeapons v1.0.0
+[01:13:02 INFO]: [BruhFunEnchantments] Loading server plugin BruhFunEnchantments v2.7
+[01:13:02 INFO]: [BruhFunTalismans] Loading server plugin BruhFunTalismans v0.9-BETA
+[01:13:02 INFO]: [BruhFunDuels] Loading server plugin BruhFunDuels v1.0
+[01:13:02 INFO]: [BruhFunWinTops] Loading server plugin BruhFunWinTops v1.0.0
+[01:13:02 INFO]: [Chunky] Loading server plugin Chunky v1.4.40
+[01:13:02 INFO]: [BruhFunSub] Loading server plugin BruhFunSub v1.0.0
+[01:13:02 INFO]: [Images] Loading server plugin Images v2.5.12
+[01:13:02 INFO]: [BruhImages] Loading server plugin BruhImages v1.0.0
+[01:13:02 INFO]: [WGExtender] Loading server plugin WGExtender v3.2.0-fork-SNAPSHOT
+[01:13:02 INFO]: [BruhFunCasino] Loading server plugin BruhFunCasino v2.0.0
+[01:13:02 INFO]: [TPSBar] Loading server plugin TPSBar v1.1
+[01:13:02 INFO]: [BruhFunArena] Loading server plugin BruhFunArena v1.0.0
+[01:13:02 INFO]: [PissPlugin] Loading server plugin PissPlugin v1.21.11
+[01:13:02 INFO]: [GSit] Loading server plugin GSit v3.3.3
+[01:13:02 INFO]: [BruhFunExchanger] Loading server plugin BruhFunExchanger v1.0.0
+[01:13:02 INFO]: [ajLeaderboards] Loading server plugin ajLeaderboards v2.8.0
+[01:13:02 INFO]: [ajLeaderboards] Verifying checksum for gson
+[01:13:02 INFO]: [ajLeaderboards] Checksum matched for gson
+[01:13:02 INFO]: [ajLeaderboards] Verifying checksum for jar-relocator
+[01:13:02 INFO]: [ajLeaderboards] Checksum matched for jar-relocator
+[01:13:02 INFO]: [ajLeaderboards] Verifying checksum for asm
+[01:13:02 INFO]: [ajLeaderboards] Checksum matched for asm
+[01:13:02 INFO]: [ajLeaderboards] Verifying checksum for asm-commons
+[01:13:02 INFO]: [ajLeaderboards] Checksum matched for asm-commons
+[01:13:02 INFO]: [ajLeaderboards] Verifying checksum for gson
+[01:13:02 INFO]: [ajLeaderboards] Checksum matched for gson
+[01:13:02 INFO]: [ajLeaderboards] Verifying checksum for HikariCP
+[01:13:02 INFO]: [ajLeaderboards] Checksum matched for HikariCP
+[01:13:02 INFO]: [ajLeaderboards] Verifying checksum for slf4j-api
+[01:13:02 INFO]: [ajLeaderboards] Checksum matched for slf4j-api
+[01:13:02 INFO]: [ajLeaderboards] Verifying checksum for h2
+[01:13:02 INFO]: [ajLeaderboards] Checksum matched for h2
+[01:13:02 INFO]: [BruhFunRaids] Loading server plugin BruhFunRaids v1.0.0
+[01:13:02 INFO]: [CombineDeluxe] Loading server plugin CombineDeluxe v3.2.5
+[01:13:02 INFO]: [GroundedGrim] Loading server plugin GroundedGrim v2.3.75-372da05
+[01:13:02 INFO]: [GroundedGrim] Loading PacketEvents...
+[01:13:02 INFO]: [packetevents] Loading packetevents...
+[01:13:03 INFO]: [packetevents] Loading block mappings for V_26_3/23...
+[01:13:03 INFO]: [packetevents] Finished loading block mappings for V_26_3/23 in 224.463701ms
+[01:13:04 INFO]: [packetevents] Loaded packetevents v2.14.1+addb80e-SNAPSHOT for GroundedGrim
+[01:13:04 INFO]: [packetevents] Loading block mappings for V_1_21_9/20...
+[01:13:04 INFO]: [EssentialsSpawn] Loading server plugin EssentialsSpawn v2.22.0
+[01:13:04 INFO]: [PL-Hide] Loading server plugin PL-Hide v1.5.22
+[01:13:04 INFO]: [BruhFunBlocks] Loading server plugin BruhFunBlocks v1.0.0
+[01:13:04 INFO]: [ClearLag] Loading server plugin ClearLag v3.2.2
+[01:13:04 INFO]: [BruhFunLottery] Loading server plugin BruhFunLottery v1.0.0
+[01:13:04 INFO]: [BruhFunCrafts] Loading server plugin BruhFunCrafts v2.6.0.2
+[01:13:04 INFO]: [SKLibrary] Loading server plugin SKLibrary v1.15.3
+[01:13:04 INFO]: [BruhFunWinter] Loading server plugin BruhFunWinter v1.0.0
+[01:13:04 INFO]: [Multiverse-NetherPortals] Loading server plugin Multiverse-NetherPortals v4.2.1-b786
+[01:13:04 INFO]: [TAB] Loading server plugin TAB v5.4.0
+[01:13:04 INFO]: [BruhFunExtraRepair] Loading server plugin BruhFunExtraRepair v2.0.0
+[01:13:04 INFO]: [AuraSkills] Loading server plugin AuraSkills v2.3.12
+[01:13:04 INFO]: [voicechat] Loading server plugin voicechat v2.6.17
+[01:13:04 INFO]: [BruhFunGreatKits] Loading server plugin BruhFunGreatKits v1.0
+[01:13:04 INFO]: [BruhFunPotions] Loading server plugin BruhFunPotions v1.0
+[01:13:04 INFO]: [BruhFunRTP] Loading server plugin BruhFunRTP v2.0
+[01:13:04 INFO]: [BruhFunTops] Loading server plugin BruhFunTops v1.0.1
+[01:13:04 INFO]: Server permissions file permissions.yml is empty, ignoring it
+[01:13:04 INFO]: [LuckPerms] Enabling LuckPerms v5.4.150
+[01:13:04 INFO]: [packetevents] Finished loading block mappings for V_1_21_9/20 in 205.497022ms
+[01:13:04 INFO]:         __    
+[01:13:04 INFO]:   |    |__)   LuckPerms v5.4.150
+[01:13:04 INFO]:   |___ |      Running on Bukkit - Leaf
+[01:13:04 INFO]: 
+[01:13:04 INFO]: [LuckPerms] Loading configuration...
+[01:13:05 INFO]: [LuckPerms] Loading storage provider... [H2]
+[01:13:06 INFO]: [LuckPerms] Loading internal permission managers...
+[01:13:06 INFO]: [LuckPerms] Performing initial data load...
+[01:13:06 INFO]: [LuckPerms] Successfully enabled. (took 2369ms)
+[01:13:06 INFO]: [Vault] Enabling Vault v1.7.3-b131
+[01:13:06 INFO]: [Vault] [Economy] Essentials Economy found: Waiting
+[01:13:06 INFO]: [Vault] [Permission] SuperPermissions loaded as backup permission system.
+[01:13:06 INFO]: [Vault] Enabled Version 1.7.3-b131
+[01:13:06 INFO]: [LuckPerms] Registered Vault permission & chat hook.
+[01:13:06 INFO]: [PlayerPoints] Enabling PlayerPoints v3.2.7
+[01:13:06 INFO]: [PlayerPoints] Data handler connected using SQLite.
+[01:13:06 INFO]: [WorldEdit] Enabling WorldEdit v7.4.2+7450-eb8e82c
+[01:13:07 INFO]: Registering commands with com.sk89q.worldedit.bukkit.BukkitServerInterface
+[01:13:07 INFO]: WEPIF: Vault detected! Using Vault for permissions
+[01:13:07 INFO]: Using com.sk89q.worldedit.bukkit.adapter.impl.v1_21_11.PaperweightAdapter as the Bukkit adapter
+[01:13:07 INFO]: [BruhFunSettings] Enabling BruhFunSettings v${project.version}
+[01:13:07 INFO]: [BruhFunSettings] Игровые настройки перенесены в SQL: 0 записей
+[01:13:07 INFO]: [BruhFunDMarket] Enabling BruhFunDMarket v1.0.0
+[01:13:08 INFO]: [BruhFunItems] Enabling BruhFunItems v1.0.0
+[01:13:08 INFO]: [TerraformGenerator] Enabling TerraformGenerator v26.1.0
+[01:13:08 INFO]: [TerraformGenerator] Custom Logger Initialized
+[01:13:08 INFO]: [TerraformGenerator] bStats Metrics disabled.
+[01:13:08 INFO]: [TerraformGenerator] Detected version: v1_21_R7, packName: v1_21_R7
+[01:13:08 INFO]: [BruhFunBattlepass] Enabling BruhFunBattlepass v1.0.0
+[01:13:09 INFO]: [SkinsRestorer] Enabling SkinsRestorer v15.12.6
+[01:13:09 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1mRunning on Minecraft [33;1m1.21.11[32;1m.[0;39m
+[01:13:09 INFO]: [PlaceholderAPI] Successfully registered internal expansion: skinsrestorer [15.12.6]
+[01:13:09 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39mPlaceholderAPI expansion registered![0;39m
+[01:13:09 INFO]: [PlugManX] Enabling PlugManX v3.0.2
+[01:13:10 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m----------------------------------------------[0;39m
+[01:13:10 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m    +===================+[0;39m
+[01:13:10 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m    |   SkinsRestorer   |[0;39m
+[01:13:10 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m    |-------------------|[0;39m
+[01:13:10 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m    |  [34;1m[4m[21mStandalone Mode[0;39m[32;1m  |[0;39m
+[01:13:10 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m    +===================+[0;39m
+[01:13:10 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m----------------------------------------------[0;39m
+[01:13:10 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[36;1m    Version: [32;1m15.12.6[0;39m
+[01:13:10 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[36;1m    Commit: [32;1mc8c321f[0;39m
+[01:13:10 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m    This is the latest version![0;39m
+[01:13:10 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m----------------------------------------------[0;39m
+[01:13:10 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[34;1mDo you have issues? Read our troubleshooting guide: [33;1mhttps://skinsrestorer.net/docs/troubleshooting[0;39m
+[01:13:10 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[34;1mWant to support SkinsRestorer or receive priority support? Become a supporter: [33;1mhttps://skinsrestorer.net/pricing[0;39m
+[01:13:10 INFO]: [BruhFunBlocks] Enabling BruhFunBlocks v1.0.0
+[01:13:11 INFO]: [SKLibrary] Enabling SKLibrary v1.15.3
+[01:13:11 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[01:13:11 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[01:13:11 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[01:13:11 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[01:13:11 INFO]: Preparing level "world"
+[01:13:11 INFO]: [ca.spottedleaf.moonrise.common.util.MoonriseConstants] NUMA enable flag is not set; however there is NUMA interaction support for this OS.
+[01:13:11 INFO]: [ca.spottedleaf.moonrise.common.util.MoonriseConstants] Detected 1 NUMA nodes.
+[01:13:11 INFO]: Loading 0 persistent chunks for world 'minecraft:overworld'...
+[01:13:11 INFO]: Prepared spawn area in 1 ms
+[01:13:11 INFO]: Loading 0 persistent chunks for world 'minecraft:the_nether'...
+[01:13:11 INFO]: Preparing spawn area: 100%
+[01:13:11 INFO]: Prepared spawn area in 1 ms
+[01:13:11 INFO]: Loading 0 persistent chunks for world 'minecraft:the_end'...
+[01:13:11 INFO]: Prepared spawn area in 1 ms
+[01:13:11 INFO]: Done preparing level "world" (0.559s)
+[01:13:11 INFO]: [ViaVersion] Enabling ViaVersion v5.10.0
+[01:13:11 INFO]: [ViaVersion] ViaVersion detected server version: 1.21.11 (774)
+[01:13:11 INFO]: [PlaceholderAPI] Enabling PlaceholderAPI v2.12.2
+[01:13:11 INFO]: [BruhTriton] Enabling BruhTriton v1.1.3
+[01:13:11 INFO]: [PlaceholderAPI] Successfully registered internal expansion: triton [1.1.3]
+[01:13:11 INFO]: 
+[01:13:11 INFO]:   ╔══════════════════════════════════════════════╗
+[01:13:11 INFO]:   ║       ✦  BRUHTRITON  1.1.3  ✦             ║
+[01:13:11 INFO]:   ║       BruhStudio  •  Whonde                 ║
+[01:13:11 INFO]:   ╠══════════════════════════════════════════════╣
+[01:13:11 INFO]:   ║  ✔ Плагин загружен                           ║
+[01:13:11 INFO]:   ║  ✔ Меню /admin всегда доступно               ║
+[01:13:11 INFO]:   ║  ✔ Начальная настройка завершена             ║
+[01:13:11 INFO]:   ╚══════════════════════════════════════════════╝
+[01:13:11 INFO]: 
+[01:13:11 INFO]: [IDKPool] Enabling IDKPool v1.0
+[01:13:11 INFO]: [LiteBans] Enabling LiteBans v2.17.1
+[01:13:12 INFO]: [LiteBans] Using default database drivers (version:8).
+[01:13:12 INFO]: [LiteBans] Using system locale (en)
+[01:13:12 INFO]: [LiteBans] Loaded 2 templates from templates.yml!
+[01:13:12 INFO]: [LiteBans] Loading: h2 1.4.197
+[01:13:12 INFO]: [LiteBans] Connecting to database...
+[01:13:12 INFO]: [LiteBans] Connected to H2 database successfully (83 ms).
+[01:13:12 INFO]: [LiteBans] Database connection fully initialized (100.1 ms).
+[01:13:12 INFO]: [LiteBans] v2.17.1 enabled. Startup took 106 ms.
+[01:13:12 INFO]: [Chatty] Enabling Chatty v3.0.0-SNAPSHOT
+[01:13:12 INFO]: [Chatty] Using native Adventure audience provider
+[01:13:12 INFO]: [ru.brikster.chatty.shaded.com.zaxxer.hikari.HikariDataSource] Chatty - Starting...
+[01:13:12 INFO]: [ru.brikster.chatty.shaded.com.zaxxer.hikari.pool.HikariPool] Chatty - Added connection org.sqlite.jdbc4.JDBC4Connection@33310051
+[01:13:12 INFO]: [ru.brikster.chatty.shaded.com.zaxxer.hikari.HikariDataSource] Chatty - Start completed.
+[01:13:12 INFO]: [org.flywaydb.core.internal.license.VersionPrinter] Flyway Community Edition 9.22.3 by Redgate
+[01:13:12 INFO]: [org.flywaydb.core.internal.license.VersionPrinter] See release notes here: https://rd.gt/416ObMi
+[01:13:12 INFO]: [org.flywaydb.core.internal.license.VersionPrinter] 
+[01:13:12 INFO]: [org.flywaydb.core.FlywayExecutor] Database: jdbc:sqlite:plugins/Chatty/database.sqlite (SQLite 3.47)
+[01:13:12 INFO]: [org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory] Schema history table "main"."flyway_schema_history" does not exist yet
+[01:13:12 INFO]: [org.flywaydb.core.internal.command.DbValidate] Successfully validated 3 migrations (execution time 00:00.010s)
+[01:13:12 INFO]: [org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory] Creating Schema History table "main"."flyway_schema_history" ...
+[01:13:12 INFO]: [org.flywaydb.core.internal.command.DbMigrate] Current version of schema "main": << Empty Schema >>
+[01:13:12 INFO]: [org.flywaydb.core.internal.command.DbMigrate] Migrating schema "main" to version "1 - init"
+[01:13:12 INFO]: [org.flywaydb.core.internal.command.DbMigrate] Migrating schema "main" to version "2 - add spy mode column"
+[01:13:12 INFO]: [org.flywaydb.core.internal.command.DbMigrate] Migrating schema "main" to version "3 - add mute columns"
+[01:13:12 INFO]: [org.flywaydb.core.internal.command.DbMigrate] Successfully applied 3 migrations to schema "main", now at version v3 (execution time 00:00.001s)
+[01:13:13 INFO]: [Chatty] Using LuckPerms as prefix provider
+[01:13:13 INFO]: [PlaceholderAPI] Successfully registered internal expansion: chatty [3.0.0-SNAPSHOT]
+[01:13:13 INFO]: [ViaBackwards] Enabling ViaBackwards v5.10.0
+[01:13:13 INFO]: [BLib] Enabling BLib v1.7.5
+[01:13:13 INFO]: [Essentials] Enabling Essentials v2.22.0-dev+null-unknown
+[01:13:13 INFO]: [Essentials] Attempting to convert old kits in config.yml to new kits.yml
+[01:13:13 INFO]: [Essentials] No kits found to migrate.
+[01:13:13 INFO]: [Essentials] Selected Paper 1.13+ Tile Entity Provider as the provider for TileEntityProvider
+[01:13:13 INFO]: [Essentials] Selected 1.12.2+ Player Locale Provider as the provider for PlayerLocaleProvider
+[01:13:13 INFO]: [Essentials] Selected 1.21.4+ Sync Commands Provider as the provider for SyncCommandsProvider
+[01:13:13 INFO]: [Essentials] Selected Paper Container Provider as the provider for ContainerProvider
+[01:13:13 INFO]: [Essentials] Selected 1.8.3+ Spawner Item Provider as the provider for SpawnerItemProvider
+[01:13:13 INFO]: [Essentials] Selected 1.14+ Sign Data Provider as the provider for SignDataProvider
+[01:13:13 INFO]: [Essentials] Selected 1.17.1+ World Info Provider as the provider for WorldInfoProvider
+[01:13:13 INFO]: [Essentials] Selected Reflection Online Mode Provider as the provider for OnlineModeProvider
+[01:13:13 INFO]: [Essentials] Selected 1.21+ InventoryView Interface ABI Provider as the provider for InventoryViewProvider
+[01:13:13 INFO]: [Essentials] Selected 1.20.4+ Damage Event Provider as the provider for DamageEventProvider
+[01:13:13 INFO]: [Essentials] Selected 1.13+ Spawn Egg Provider as the provider for SpawnEggProvider
+[01:13:13 INFO]: [Essentials] Selected Paper Known Commands Provider as the provider for KnownCommandsProvider
+[01:13:13 INFO]: [Essentials] Selected Paper Serialization Provider as the provider for SerializationProvider
+[01:13:13 INFO]: [Essentials] Selected 1.12+ Spawner Block Provider as the provider for SpawnerBlockProvider
+[01:13:13 INFO]: [Essentials] Selected Paper Server State Provider as the provider for ServerStateProvider
+[01:13:13 INFO]: [Essentials] Selected Paper Biome Key Provider as the provider for BiomeKeyProvider
+[01:13:13 INFO]: [Essentials] Selected 1.14.4+ Persistent Data Container Provider as the provider for PersistentDataProvider
+[01:13:13 INFO]: [Essentials] Selected 1.20.6+ Potion Meta Provider as the provider for PotionMetaProvider
+[01:13:13 INFO]: [Essentials] Selected Paper Tick Count Provider as the provider for TickCountProvider
+[01:13:13 INFO]: [Essentials] Selected 1.11+ Item Unbreakable Provider as the provider for ItemUnbreakableProvider
+[01:13:13 INFO]: [Essentials] Selected 1.20.5+ Banner Data Provider as the provider for BannerDataProvider
+[01:13:13 INFO]: [Essentials] Selected Legacy Biome Name Provider as the provider for BiomeNameProvider
+[01:13:13 INFO]: [Essentials] Selected Paper Material Tag Provider as the provider for MaterialTagProvider
+[01:13:13 INFO]: [Essentials] Selected Reflection Formatted Command Alias Provider as the provider for FormattedCommandAliasProvider
+[01:13:14 INFO]: [Essentials] Loaded 46312 items from items.json.
+[01:13:14 INFO]: [Essentials] Using locale ru
+[01:13:14 INFO]: [Essentials] ServerListPingEvent: Spigot iterator API
+[01:13:14 INFO]: [Essentials] Starting Metrics. Opt-out using the global bStats config.
+[01:13:14 INFO]: [Vault] [Economy] Essentials Economy hooked.
+[01:13:14 INFO]: [Essentials] Using Vault based permissions (LuckPerms)
+[01:13:14 INFO]: [WorldGuard] Enabling WorldGuard v7.0.18-SNAPSHOT+no.git.id
+[01:13:14 INFO]: [WorldGuard] (world) TNT ignition is PERMITTED.
+[01:13:14 INFO]: [WorldGuard] (world) Lighters are PERMITTED.
+[01:13:14 INFO]: [WorldGuard] (world) Lava fire is PERMITTED.
+[01:13:14 INFO]: [WorldGuard] (world) Fire spread is UNRESTRICTED.
+[01:13:14 INFO]: [WorldGuard] Loaded configuration for world 'world'
+[01:13:14 INFO]: [WorldGuard] (world_nether) TNT ignition is PERMITTED.
+[01:13:14 INFO]: [WorldGuard] (world_nether) Lighters are PERMITTED.
+[01:13:14 INFO]: [WorldGuard] (world_nether) Lava fire is PERMITTED.
+[01:13:14 INFO]: [WorldGuard] (world_nether) Fire spread is UNRESTRICTED.
+[01:13:14 INFO]: [WorldGuard] Loaded configuration for world 'world_nether'
+[01:13:14 INFO]: [WorldGuard] (world_the_end) TNT ignition is PERMITTED.
+[01:13:14 INFO]: [WorldGuard] (world_the_end) Lighters are PERMITTED.
+[01:13:14 INFO]: [WorldGuard] (world_the_end) Lava fire is PERMITTED.
+[01:13:14 INFO]: [WorldGuard] (world_the_end) Fire spread is UNRESTRICTED.
+[01:13:14 INFO]: [WorldGuard] Loaded configuration for world 'world_the_end'
+[01:13:14 INFO]: [WorldGuard] Loading region data...
+[01:13:14 INFO]: [packetevents] Enabling packetevents v2.12.1
+[01:13:14 INFO]: [packetevents] Checking for updates, please wait...
+[01:13:14 INFO]: [BMenu] Enabling BMenu v2.3
+[01:13:14 INFO]: [packetevents] There is an update available for PacketEvents! Your build: (2.12.1) | Latest release: (2.15.0)
+[01:13:15 INFO]: [AntiRelog] Enabling AntiRelog v3.0.13
+[01:13:15 INFO]: [AntiRelog] Конфиг успешно загружен
+[01:13:15 INFO]: [AntiRelog] Определена версия: 1.21.11
+[01:13:15 INFO]: [VirtualEntityApi] Enabling VirtualEntityApi v1.0
+[01:13:15 INFO]: [Multiverse-Core] Enabling Multiverse-Core v4.3.1-b861
+[01:13:15 INFO]: Loading 0 persistent chunks for world 'minecraft:spawn'...
+[01:13:15 INFO]: Prepared spawn area in 0 ms
+[01:13:15 INFO]: [WorldGuard] (spawn) TNT ignition is PERMITTED.
+[01:13:15 INFO]: [WorldGuard] (spawn) Lighters are PERMITTED.
+[01:13:15 INFO]: [WorldGuard] (spawn) Lava fire is PERMITTED.
+[01:13:15 INFO]: [WorldGuard] (spawn) Fire spread is UNRESTRICTED.
+[01:13:15 INFO]: [WorldGuard] Loaded configuration for world 'spawn'
+[01:13:15 INFO]: Loading 0 persistent chunks for world 'minecraft:event'...
+[01:13:15 INFO]: Prepared spawn area in 1 ms
+[01:13:15 INFO]: [WorldGuard] (event) TNT ignition is PERMITTED.
+[01:13:15 INFO]: [WorldGuard] (event) Lighters are PERMITTED.
+[01:13:15 INFO]: [WorldGuard] (event) Lava fire is PERMITTED.
+[01:13:15 INFO]: [WorldGuard] (event) Fire spread is UNRESTRICTED.
+[01:13:15 INFO]: [WorldGuard] Loaded configuration for world 'event'
+[01:13:15 INFO]: [Multiverse-Core] 5 - World(s) loaded.
+[01:13:15 INFO]: [Multiverse-Core] Version 4.3.1-b861 (API v24) Enabled - By dumptruckman, Rigby, fernferret, lithium3141 and main--
+[01:13:15 INFO]: [DecentHolograms] Enabling DecentHolograms v2.9.9
+[01:13:15 INFO]: [DecentHolograms] Initialized NMS adapter for paper_v1_21_R7 (1.21.11).
+[01:13:15 INFO]: [NBTAPI] [NBTAPI] Found Minecraft: 1.21.11! Trying to find NMS support
+[01:13:15 INFO]: [NBTAPI] [NBTAPI] NMS support 'MC1_21_R7' loaded!
+[01:13:15 INFO]: [NBTAPI] [NBTAPI] Using the plugin 'DecentHolograms' to create a bStats instance!
+[01:13:16 INFO]: [DecentHolograms] NBT-API loaded successfully.
+[01:13:16 INFO]: [NBTAPI] Enabling NBTAPI v2.15.7
+[01:13:16 INFO]: [NBTAPI] Checking bindings...
+[01:13:16 INFO]: [NBTAPI] All Classes were able to link!
+[01:13:16 INFO]: [NBTAPI] All Methods were able to link!
+[01:13:16 INFO]: [NBTAPI] Running NBT reflection test...
+[01:13:17 INFO]: [NBTAPI] Success! This version of NBT-API is compatible with your server.
+[01:13:17 INFO]: [BruhFunModificators] Enabling BruhFunModificators v1.0.0
+[01:13:17 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfunmodificators [1.0.0]
+[01:13:17 INFO]: [BruhFunAuction] Enabling BruhFunAuction v1.1.1
+[01:13:17 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfunauction [1.1.1]
+[01:13:17 INFO]: [t.me.bruhstudio.bruhfunauction.common.backend.lot.LotsRepositoryBackend] loaded 0 lots & 0 vault lots
+[01:13:17 INFO]: [BruhFunDesign] Enabling BruhFunDesign v1.0.3
+[01:13:18 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfundesign [1.0.0]
+[01:13:18 INFO]: [SCore] Enabling SCore v5.24.12.7
+[01:13:18 INFO]: ================ SCore ================
+[01:13:18 INFO]: SCore is running on Folia
+[01:13:18 INFO]: SCore is running on Paper or fork
+[01:13:18 INFO]: SCore Version of the server 1.21.11-179-12f438e (MC: 1.21.11) !
+[01:13:18 INFO]: SCore ExecutableItems hooked !  (7.24.12.7) Load After
+[01:13:18 INFO]: SCore PlaceholderAPI hooked !  (2.12.2)  Load Before
+[01:13:18 INFO]: SCore WorldGuard hooked !  (7.0.18-SNAPSHOT+no.git.id)  Load Before
+[01:13:18 INFO]: SCore Vault hooked !  (1.7.3-b131)  Load Before
+[01:13:18 INFO]: SCore Multiverse-Core hooked !  (4.3.1-b861)  Load Before
+[01:13:18 INFO]: SCore NBTAPI hooked !  (2.15.7)  Load Before
+[01:13:18 INFO]: SCore DecentHolograms hooked !  (2.9.9)  Load Before
+[01:13:18 INFO]: SCore TAB hooked !  (5.4.0) Load After
+[01:13:18 INFO]: SCore WorldEdit hooked !  (7.4.2+7450-eb8e82c)  Load Before
+[01:13:18 INFO]: SCore Locale setup: EN
+[01:13:18 INFO]: SCore Language of the editor setup on EN
+[01:13:18 INFO]: SCore Language for in-game messages setup on EN
+[01:13:18 INFO]: SCore will connect to the database hosted: In Local
+[01:13:18 INFO]: SCore Connection to the db...
+[01:13:18 INFO]: SCore will connect to the database hosted: In Local
+[01:13:18 INFO]: SCore Creating table SecurityOP if not exists...
+[01:13:18 INFO]: SCore Creating table Commands if not exists...
+[01:13:18 INFO]: SCore Creating table Cooldowns if not exists...
+[01:13:18 INFO]: SCore Creating table Commands Player if not exists...
+[01:13:18 INFO]: SCore Creating table Commands Entity if not exists...
+[01:13:18 INFO]: SCore Creating table Commands Block if not exists...
+[01:13:18 INFO]: SCore Creating table UsePerDay if not exists...
+[01:13:18 INFO]: SCore SCore loaded 1 variables from local files !
+[01:13:18 INFO]: SCore SCore loaded 0 delayed commands saved
+[01:13:18 INFO]: [PlaceholderAPI] Successfully registered internal expansion: SCore [1.0.0]
+[01:13:18 INFO]: ================ SCore ================
+[01:13:18 INFO]: [BruhFunCraftUtil] Enabling BruhFunCraftUtil v1.0
+[01:13:18 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfuncraftutil [1.0]
+[01:13:18 INFO]: [BruhFunCharges] Enabling BruhFunCharges v1.0
+[01:13:18 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfuncharges [1.0]
+[01:13:18 INFO]: [BruhFunLoots] Enabling BruhFunLoots v1.0
+[01:13:19 INFO]: [BruhFunProfile] Enabling BruhFunProfile v1.0.0
+[01:13:19 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfunprofile [1.0.0]
+[01:13:19 INFO]: [ExecutableItems] Enabling ExecutableItems v7.24.12.7
+[01:13:19 INFO]: ========*======== ExecutableItems ========*========
+[01:13:19 INFO]: ExecutableItems Amount of Executable Items configurations loaded: 192
+[01:13:19 INFO]: ExecutableItems Items with display conditions :  
+[01:13:19 INFO]: ========*======== ExecutableItems ========*========
+[01:13:19 INFO]: [PlaceholderAPI] Successfully registered internal expansion: ExecutableItems [1.0.0]
+[01:13:19 INFO]: [BruhFunClan] Enabling BruhFunClan v1.4.12
+[01:13:20 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfunclan [1.0.0]
+[01:13:20 INFO]: [BruhFunDungeon] Enabling BruhFunDungeon v1.0.1
+[01:13:21 INFO]: [BruhFunCase] Enabling BruhFunCase v1.0.1
+[01:13:21 INFO]: [BruhFunCase] Совместимость EI stored enchant: sweeping -> minecraft:sweeping_edge
+[01:13:21 INFO]: [BruhFunCase] Совместимость stored-книг из наград кейсов: 29 EI определений
+[01:13:21 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfuncase [1.0.1]
+[01:13:21 INFO]: [BruhFunRegions] Enabling BruhFunRegions v1.0.0
+[01:13:21 INFO]: [BruhFunRegions] Конфигурации загружены
+[01:13:21 INFO]: [com.j256.ormlite.table.TableUtils] creating table 'regions'
+[01:13:21 INFO]: [com.j256.ormlite.table.TableUtils] executed create table statement changed 0 rows: CREATE TABLE IF NOT EXISTS `regions` (`id` VARCHAR , `ownerRegionIndex` INTEGER , `name` VARCHAR NOT NULL , `ownerId` VARCHAR NOT NULL , `world` VARCHAR NOT NULL , `centerX` INTEGER NOT NULL , `centerY` INTEGER NOT NULL , `centerZ` INTEGER NOT NULL , `minX` INTEGER NOT NULL , `minY` INTEGER NOT NULL , `minZ` INTEGER NOT NULL , `maxX` INTEGER NOT NULL , `maxY` INTEGER NOT NULL , `maxZ` INTEGER NOT NULL , PRIMARY KEY (`id`) ) 
+[01:13:21 INFO]: [com.j256.ormlite.table.TableUtils] creating table 'region_members'
+[01:13:21 INFO]: [com.j256.ormlite.table.TableUtils] executed create table statement changed 0 rows: CREATE TABLE IF NOT EXISTS `region_members` (`region_id` VARCHAR , `memberId` INTEGER PRIMARY KEY AUTOINCREMENT , `id` VARCHAR NOT NULL ) 
+[01:13:21 INFO]: [com.j256.ormlite.table.TableUtils] creating table 'region_users'
+[01:13:21 INFO]: [com.j256.ormlite.table.TableUtils] executed create table statement changed 0 rows: CREATE TABLE IF NOT EXISTS `region_users` (`id` VARCHAR , `autoAddClanMembersToRegion` BOOLEAN , `canPlaceWithoutCreatingRegion` BOOLEAN , PRIMARY KEY (`id`) ) 
+[01:13:21 INFO]: [BruhFunRegions] Слушатели зарегистрированы
+[01:13:21 INFO]: [BruhFunRegions] Команды зарегистрированы
+[01:13:21 INFO]: [BruhFunStash] Enabling BruhFunStash v1.0.1
+[01:13:21 INFO]: [BruhFunUtils] Enabling BruhFunUtils v1.0.1
+[01:13:22 INFO]: [BruhFunUtils] включён модуль Fishing
+[01:13:22 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[01:13:22 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfunmonsterhunt [1.0.1]
+[01:13:22 INFO]: [BruhFunUtils] включён модуль BruhFunMonsterHunt
+[01:13:22 INFO]: [BruhFunUtils] включён модуль BruhFunStashFortune
+[01:13:22 INFO]: [BruhFunUtils] включён модуль BruhFunEnd-FT
+[01:13:22 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfunutils [1.0.1]
+[01:13:22 INFO]: [BruhFunRevise] Enabling BruhFunRevise v1.0.0
+[01:13:23 INFO]: [BruhFunRevise] Команда /anydesk зарегистрирована.
+[01:13:23 INFO]: [BruhFunRevise] Команда /discord зарегистрирована.
+[01:13:23 INFO]: [BruhFunRevise] Команда /checkback зарегистрирована.
+[01:13:23 INFO]: [BruhFunRevise] Подключён обработчик Paper AsyncChatEvent (для приват-чата проверки).
+[01:13:23 INFO]: [BruhFunRevise] BruhFunRevise включён!
+[01:13:23 INFO]: [BruhFunBuyer] Enabling BruhFunBuyer v4.4
+[01:13:23 INFO]: Конфиг data.yml успешно подгружен
+[01:13:23 INFO]: [BruhFunEvents] Enabling BruhFunEvents v2.0
+[01:13:24 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfunevents [2.0]
+[01:13:24 INFO]: [BruhFunEvents] включён ивент энда
+[01:13:24 INFO]: [ZNPCsPlus] Enabling ZNPCsPlus v2.1.0-SNAPSHOT
+[01:13:24 INFO]:   ___       __   __  __
+[01:13:24 INFO]:    _/ |\ | |__) |   (__` __|__   ZNPCsPlus v2.1.0-SNAPSHOT
+[01:13:24 INFO]:   /__ | \| |    |__ .__)   |     Maintained with ❤  by Pyrbu
+[01:13:24 INFO]: 
+[01:13:24 INFO]:  * Initializing libraries...
+[01:13:25 INFO]:  * Initializing components...
+[01:13:25 INFO]:  * Registering components...
+[01:13:25 INFO]:  * Starting tasks...
+[01:13:25 INFO]:  * Loading data...
+[01:13:25 INFO]:  * Loading complete! (730ms)
+[01:13:25 INFO]: 
+[01:13:25 INFO]: [BruhFunReports] Enabling BruhFunReports v1.0
+[01:13:25 INFO]: [BruhFunMine] Enabling BruhFunMine v1.1
+[01:13:25 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfunmine [1.1]
+[01:13:25 INFO]: [BruhFunWeapons] Enabling BruhFunWeapons v1.0.0
+[01:13:26 INFO]: [BruhFunEnchantments] Enabling BruhFunEnchantments v2.7
+[01:13:26 INFO]: [BruhFunTalismans] Enabling BruhFunTalismans v0.9-BETA
+[01:13:26 INFO]: [BruhFunTalismans] Inventory title with support for more than 32 characters. Skipping..
+[01:13:26 INFO]: [BruhFunTalismans] Hex colors are available! Ready for RGB..
+[01:13:26 INFO]: [BruhFunTalismans] Old constructor for HoverEvent found! Using it..
+[01:13:26 INFO]: [BruhFunTalismans] New sendTitle method found! Using it..
+[01:13:26 INFO]: [BruhFunTalismans] New setUnbreakable method found! Using it..
+[01:13:26 INFO]: [BruhFunTalismans] New isUnbreakable method found! Using it..
+[01:13:26 INFO]:   ___      _   _          _____     _ _                        Running v0.9-BETA [1, 21, 11]
+[01:13:26 INFO]:  | _ ) ___| |_| |_ ___ _ |_   _|_ _| (_)____ __  __ _ _ _  ___ Server Leaf v1.21.11-179-12f438e (MC: 1.21.11)
+[01:13:26 INFO]:  | _ \/ -_)  _|  _/ -_) '_|| |/ _` | | (_-< '  \/ _` | ' \(_-< Discord for support: https://t.me/bruhstudio
+[01:13:26 INFO]:  |___/\___|\__|\__\___|_|  |_|\__,_|_|_/__/_|_|_\__,_|_||_/__/ Thanks for using my plugin ❤!
+[01:13:26 INFO]:                    Developed by Lapsha
+[01:13:26 INFO]: 
+[01:13:26 INFO]: ==============================================================================================
+[01:13:26 INFO]: [BruhFunTalismans] You are using a Paper fork (Leaf), plugin should work fine!
+[01:13:26 INFO]: [BruhFunTalismans] If you have issues, join us on our official support server on t.me/bruhstudio
+[01:13:26 INFO]: ==============================================================================================
+[01:13:26 INFO]: 
+[01:13:26 INFO]: [BruhFunTalismans] Folia not detected. Using BukkitScheduler..
+[01:13:26 INFO]: [BruhFunTalismans] BungeeCord action bar available. Hooking..
+[01:13:26 INFO]: [BruhFunTalismans] ProtocolLib not found! Skipping..
+[01:13:26 INFO]: [Auto-update] File talismans.yml is up-to-date!
+[01:13:26 INFO]: [BruhFunTalismans] Old ItemStack constructor is available!
+[01:13:26 INFO]: [BruhFunTalismans] SkullMeta#setOwningPlayer method is available for heads.
+[01:13:26 INFO]: [BruhFunTalismans] SkullMeta#setOwner method is available for heads.
+[01:13:26 INFO]: [BruhFunTalismans] SkullMeta#setOwnerProfile method is available for heads. Using it for heads..
+[01:13:26 INFO]: [BruhFunTalismans] New setUnbreakable method found! Using it..
+[01:13:26 INFO]: [BruhFunTalismans] New setOwningPlayer method is available!
+[01:13:26 INFO]: [BruhFunTalismans] Old Bukkit#getOfflinePlayer(String name) method is available!
+[01:13:26 INFO]: [BruhFunTalismans] New isUnbreakable method found! Using it..
+[01:13:26 INFO]: [BruhFunTalismans] Stacking attributes is enabled. Talismans items will not be stackable..
+[01:13:26 INFO]: [BruhFunTalismans] Discovering recipes is enabled and feature is available. Checking..
+[01:13:26 INFO]: [BruhFunTalismans] [Enum] Attribute#getKey is not available. Ignoring..
+[01:13:26 INFO]: [BruhFunTalismans] [Not Enum] Attribute#getKey is available. Comparing..
+[01:13:26 INFO]: [BruhFunTalismans] [Sound.class] Class Sound recognized as new type!
+[01:13:27 INFO]: [BruhFunTalismans] [Sound.class] Successfully loaded 1838 sounds for Sound.class!
+[01:13:27 INFO]: [BruhFunTalismans] [Attribute.class] Class Attribute recognized as new type!
+[01:13:27 INFO]: [BruhFunTalismans] [Attribute.class] Successfully loaded 35 attributes for Attribute.class!
+[01:13:27 INFO]: [BruhFunTalismans] [Attribute.class] Successfully loaded 70 attributes keys for Attribute.class!
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'mraka' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'demona' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'ikara' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'erida' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'vihrya' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'gidry' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'razdora' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'tirana' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'titan' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'yarosti' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'satira' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'bestii' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'aresa' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'afiny' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'krushitelya' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'karatelya' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'grani' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'dedala' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'nishevi' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'tritona' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'garmonii' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'feniksa' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'ehidny' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'harona' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'andromedy' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'pandory' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'apollona' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'astreya' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'osirisa' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'himery' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'haosa' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Recipe of Talisman 'mamaptica' is disabled. Skipping..
+[01:13:27 INFO]: [BruhFunTalismans] Successfully loaded 32 talismans!
+[01:13:27 INFO]: [BruhFunDuels] Enabling BruhFunDuels v1.0
+[01:13:27 INFO]: Loading 0 persistent chunks for world 'minecraft:duels'...
+[01:13:27 INFO]: Prepared spawn area in 55 ms
+[01:13:27 INFO]: [WorldGuard] (duels) TNT ignition is PERMITTED.
+[01:13:27 INFO]: [WorldGuard] (duels) Lighters are PERMITTED.
+[01:13:27 INFO]: [WorldGuard] (duels) Lava fire is PERMITTED.
+[01:13:27 INFO]: [WorldGuard] (duels) Fire spread is UNRESTRICTED.
+[01:13:27 INFO]: [WorldGuard] Loaded configuration for world 'duels'
+[01:13:27 INFO]: [BruhFunDuels] WorldGuard: защищено арен 5
+[01:13:28 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfunduels [1.0]
+[01:13:28 INFO]: [BruhFunDuels] роль standalone, сервер main
+[01:13:28 INFO]: [BruhFunWinTops] Enabling BruhFunWinTops v1.0.0
+[01:13:28 INFO]: [Chunky] Enabling Chunky v1.4.40
+[01:13:28 INFO]: [BruhFunSub] Enabling BruhFunSub v1.0.0
+[01:13:28 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfunsub [1.0.0]
+[01:13:28 INFO]: [Images] Enabling Images v2.5.12
+[01:13:28 INFO]: [Images] PaperMC server detected. Adjustments will be made to accommodate...
+[01:13:28 INFO]: [BruhImages] Enabling BruhImages v1.0.0
+[01:13:28 INFO]: [WGExtender] Enabling WGExtender v3.2.0-fork-SNAPSHOT
+[01:13:28 INFO]: [BruhFunCasino] Enabling BruhFunCasino v2.0.0
+[01:13:28 INFO]: [TPSBar] Enabling TPSBar v1.1
+[01:13:28 INFO]: [BruhFunArena] Enabling BruhFunArena v1.0.0
+[01:13:28 INFO]: [PissPlugin] Enabling PissPlugin v1.21.11
+[01:13:28 INFO]: [PissPlugin] ========================================
+[01:13:28 INFO]: [PissPlugin]  PissPlugin v1.21.11 загружен!
+[01:13:28 INFO]: [PissPlugin]  Совместимость: Leaf 1.21.11 / Paper 1.21.1
+[01:13:28 INFO]: [PissPlugin]  Автор: c4
+[01:13:28 INFO]: [PissPlugin] ========================================
+[01:13:28 INFO]: [GSit] Enabling GSit v3.3.3
+[01:13:28 INFO]: [PlaceholderAPI] Successfully registered internal expansion: gsit [3.3.3]
+[01:13:28 INFO]: [WorldGuard] Registering session handler dev.geco.gsit.link.worldguard.RegionFlagHandler
+[01:13:28 INFO]: [GSit] The plugin was successfully enabled.
+[01:13:28 INFO]: [GSit] Link with PlaceholderAPI successful!
+[01:13:28 INFO]: [GSit] Link with WorldGuard successful!
+[01:13:28 INFO]: [BruhFunExchanger] Enabling BruhFunExchanger v1.0.0
+[01:13:28 INFO]: [ajLeaderboards] Enabling ajLeaderboards v2.8.0
+[01:13:29 INFO]: [ajLeaderboards] Using H2 flatfile for board cache. (h2)
+[01:13:29 INFO]: [ajLeaderboards] Loaded 0 boards
+[01:13:29 INFO]: [PlaceholderAPI] Successfully registered internal expansion: ajlb [2.8.0]
+[01:13:29 INFO]: [ajLeaderboards] PAPI placeholders successfully registered!
+[01:13:29 INFO]: [ajLeaderboards] ajLeaderboards v2.8.0 by ajgeiss0702 enabled!
+[01:13:29 INFO]: [BruhFunRaids] Enabling BruhFunRaids v1.0.0
+[01:13:29 INFO]: [CombineDeluxe] Enabling CombineDeluxe v3.2.5
+[01:13:29 INFO]: [CombineDeluxe] Has been enabled v3.2.5
+[01:13:29 INFO]: [GroundedGrim] Enabling GroundedGrim v2.3.75-372da05
+[01:13:29 INFO]: [GroundedGrim] Registering packets...
+[01:13:30 INFO]: [GroundedGrim] Registering tick schedulers...
+[01:13:30 INFO]: [grim-datastore] [grim-datastore] disabled in database.yml - skipping storage init
+[01:13:30 WARN]: [GroundedGrim] GrimAC has detected that you have installed ViaBackwards on a 1.21.2+ server.
+[01:13:30 WARN]: [GroundedGrim] This setup is currently unsupported and you will experience issues with older clients using vehicles.
+[01:13:30 INFO]: [GroundedGrim] LuckPerms detected
+[01:13:30 INFO]: [PlaceholderAPI] Successfully registered internal expansion: grim [2.3.75-372da05]
+[01:13:30 INFO]: [EssentialsSpawn] Enabling EssentialsSpawn v2.22.0
+[01:13:30 INFO]: [EssentialsSpawn] Starting Metrics. Opt-out using the global bStats config.
+[01:13:30 INFO]: [PL-Hide] Enabling PL-Hide v1.5.22
+[01:13:30 INFO]: [ClearLag] Enabling ClearLag v3.2.2
+[01:13:30 INFO]: [ClearLag] Using version-adapter: LatestVersionAdapter
+[01:13:30 INFO]: [ClearLag] Loading modules...
+[01:13:30 INFO]: [ClearLag] Modules enabed, loading config values
+[01:13:30 INFO]: [ClearLag] Modules have been loaded!
+[01:13:30 INFO]: [ClearLag] Clearlag is now enabled!
+[01:13:30 INFO]: [BruhFunLottery] Enabling BruhFunLottery v1.0.0
+[01:13:30 INFO]: [BruhFunCrafts] Enabling BruhFunCrafts v2.6.0.2
+[01:13:31 INFO]: [t.me.bruhstudio.bruhfuncrafts.libs.menu.RegisterMenuAPI] Now starting MenuApi.. Will check server version and what modules is included.
+[01:13:31 INFO]: [NBTAPI] [NBTAPI] Found Minecraft: 1.21.11! Trying to find NMS support
+[01:13:31 INFO]: [NBTAPI] [NBTAPI] NMS support 'MC1_21_R7' loaded!
+[01:13:31 INFO]: [NBTAPI] [NBTAPI] Using the plugin 'BruhFunCrafts' to create a bStats instance!
+[01:13:31 INFO]: [BruhFunCrafts] container-owners.yml doesn't exist... creating it.
+[01:13:31 INFO]: [CraftEnhance] BruhFunCrafts is managed and developed by Lapsha.
+[01:13:31 INFO]: [CraftEnhance] If you find a bug in the plugin, please report it to https://github.com/broken1arrow/CraftEnhance/issues.
+[01:13:31 INFO]: [CraftEnhance] Running a version check to check that the server is compatible with game version 1.9, 1.10, 1.11, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.19, 1.20, 1.21.
+[01:13:31 INFO]: [CraftEnhance] The correct version is installed.
+[01:13:31 INFO]: [BruhFunWinter] Enabling BruhFunWinter v1.0.0
+[01:13:31 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfunwinter [1.0.0]
+[01:13:31 INFO]: [BruhFunWinter] Loaded 31-day advent, 25 toys and configurable Zhmurik tutorials.
+[01:13:31 INFO]: [Multiverse-NetherPortals] Enabling Multiverse-NetherPortals v4.2.1-b786
+[01:13:31 INFO]: [Multiverse-NetherPortals 4.2.1-b786]  Enabled - By Rigby and fernferret
+[01:13:31 INFO]: [TAB] Enabling TAB v5.4.0
+[01:13:31 INFO]: [PlaceholderAPI] Successfully registered internal expansion: tab [5.4.0]
+[01:13:31 INFO]: [TAB] Enabled in 299ms
+[01:13:31 INFO]: [BruhFunExtraRepair] Enabling BruhFunExtraRepair v2.0.0
+[01:13:32 INFO]: [AuraSkills] Enabling AuraSkills v2.3.12
+[01:13:33 INFO]: [AuraSkills] Loaded 21 message files
+[01:13:33 INFO]: [AuraSkills] Successfully registered hook LuckPerms
+[01:13:33 INFO]: [PlaceholderAPI] Successfully registered internal expansion: auraskills [2.3.12]
+[01:13:33 INFO]: [PlaceholderAPI] Successfully registered internal expansion: aureliumskills [2.3.12]
+[01:13:33 INFO]: [AuraSkills] Successfully registered hook PlaceholderAPI
+[01:13:33 INFO]: [AuraSkills] Successfully registered hook packetevents
+[01:13:33 INFO]: [AuraSkills] Successfully registered hook Vault
+[01:13:33 INFO]: [AuraSkills] Successfully registered hook WorldGuard
+[01:13:33 INFO]: [AuraSkills] Loaded 160 config options in 67 ms
+[01:13:33 INFO]: [NBTAPI] [NBTAPI] Found Minecraft: 1.21.11! Trying to find NMS support
+[01:13:33 INFO]: [NBTAPI] [NBTAPI] NMS support 'MC1_21_R7' loaded!
+[01:13:33 INFO]: [NBTAPI] [NBTAPI] Using the plugin 'AuraSkills' to create a bStats instance!
+[01:13:34 INFO]: [AuraSkills] Loaded 3 blocked/disabled worlds
+[01:13:34 INFO]: [AuraSkills] [ACF] Enabled Asynchronous Tab Completion Support!
+[01:13:34 INFO]: [voicechat] Enabling voicechat v2.6.17
+[01:13:34 INFO]: [voicechat] Initializing compatibility for version 1.21.11-R0.1
+[01:13:34 INFO]: [voicechat] Compatibility version 20
+[01:13:34 INFO]: [voicechat] Successfully initialized commodore command completion
+[01:13:34 INFO]: [PlaceholderAPI] Successfully registered internal expansion: voicechat [2.6.17]
+[01:13:34 INFO]: [voicechat] Successfully registered PlaceholderAPI expansion
+[01:13:34 INFO]: [voicechat] Successfully added ViaVersion mappings
+[01:13:34 INFO]: [BruhFunGreatKits] Enabling BruhFunGreatKits v1.0
+[01:13:35 WARN]: [BruhFunGreatKits] кулдауны не найдены
+[01:13:35 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfungreatkits [1.0]
+[01:13:35 INFO]: [BruhFunPotions] Enabling BruhFunPotions v1.0
+[01:13:35 INFO]: [BruhFunRTP] Enabling BruhFunRTP v2.0
+[01:13:35 INFO]: [BruhFunTops] Enabling BruhFunTops v1.0.1
+[01:13:36 INFO]: [PlaceholderAPI] Successfully registered internal expansion: bruhfunsettings [${project.version}]
+[01:13:36 INFO]: [PlaceholderAPI] Placeholder expansion registration initializing...
+[01:13:36 INFO]: Running delayed init tasks
+[01:13:36 INFO]: [ViaVersion] Finished mapping loading, shutting down loader executor.
+[01:13:36 INFO]: [PlaceholderAPI] Successfully registered internal expansion: playerpoints [3.2.7]
+[01:13:36 INFO]: [DecentHolograms] Loading animations...
+[01:13:36 INFO]: [DecentHolograms] Loaded 3 animations!
+[01:13:36 INFO]: [DecentHolograms] Loading holograms... 
+[01:13:36 INFO]: [DecentHolograms] Loaded 15 holograms!
+[01:13:36 INFO]: [BruhFunStash] загружено переводов: 4810
+[01:13:37 INFO]: [Essentials] Essentials found a compatible payment resolution method: Vault Compatibility Layer (v1.7.3-b131)!
+[01:13:37 INFO]: [AuraSkills] Loaded 15 skills with 327 total sources
+[01:13:37 INFO]: [AuraSkills] Loaded 9 stats and 17 traits
+[01:13:37 INFO]: [AuraSkills] Loaded 18 pattern rewards and 0 level rewards
+[01:13:37 INFO]: [AuraSkills] Loaded 32 loot entries in 4 pools and 2 tables
+[01:13:38 INFO]: [AuraSkills] Loaded 7 menus
+[01:13:38 INFO]: ---------------------------------------------------------------------
+[01:13:38 INFO]:  
+[01:13:38 INFO]: Pl-Hide ▎ Update available: 2.0.8. You are on 1.5.22!
+[01:13:38 INFO]:  
+[01:13:38 INFO]: ---------------------------------------------------------------------
+[01:13:39 INFO]: Done (56.098s)! For help, type "help"
+[01:13:39 INFO]: [voicechat] Loading plugins
+[01:13:39 INFO]: [voicechat] Loaded 0 plugin(s)
+[01:13:39 INFO]: [voicechat] Initializing plugins
+[01:13:39 INFO]: [voicechat] Initialized 0 plugin(s)
+[01:13:39 WARN]: [voicechat] Running in offline mode - Voice chat encryption is not secure!
+[01:13:39 INFO]: [PlaceholderAPI] Successfully registered external expansion: luckperms [5.1-R2]
+[01:13:39 INFO]: [PAPI] [Javascript-Expansion] 11 scripts loaded!
+[01:13:39 INFO]: [PlaceholderAPI] Successfully registered external expansion: javascript [2.1.3]
+[01:13:39 INFO]: [voicechat] Voice chat server started at port 24454
+[01:13:39 INFO]: [PlaceholderAPI] Successfully registered external expansion: essentials [1.5.2]
+[01:13:39 INFO]: [PlaceholderAPI] Successfully registered external expansion: player [2.0.8]
+[01:13:39 INFO]: [PlaceholderAPI] Successfully registered external expansion: math [2.0.2]
+[01:13:39 INFO]: [PlaceholderAPI] Successfully registered external expansion: server [2.7.3]
+[01:13:39 INFO]: [PlaceholderAPI] Successfully registered external expansion: vault [1.8.3]
+[01:13:39 INFO]: [PlaceholderAPI] Successfully registered external expansion: checkitem [2.7.8]
+[01:13:39 INFO]: [PlaceholderAPI] Successfully registered external expansion: statistic [2.0.1]
+[01:13:39 INFO]: [PlaceholderAPI] Successfully registered external expansion: parseother [2.0.0]
+[01:13:39 INFO]: [PlaceholderAPI] Successfully registered external expansion: expirytime [1.2]
+[01:13:39 INFO]: [PlaceholderAPI] Successfully registered external expansion: armor [1.0.0]
+[01:13:39 INFO]: [PlaceholderAPI] Successfully registered external expansion: sound [1.1.0]
+[01:13:39 INFO]: 13 placeholder hook(s) registered!
+[01:13:40 INFO]: [BruhImages] map_2026-11-26_01-19-39_3x1_WEST_9745 → spawn: добавлено рамок 0, уже на месте 3.
+[01:13:41 INFO]: [Images] Loaded 0 images...
+[01:13:43 INFO]: [BruhImages] map_2026-11-26_01-19-40_3x1_WEST_0513 → spawn: добавлено рамок 0, уже на месте 3.
+[01:13:46 INFO]: [BruhImages] map_2026-11-26_01-19-40_3x1_WEST_0a8b → spawn: добавлено рамок 0, уже на месте 3.
+[01:13:49 INFO]: [BruhImages] map_2026-11-26_01-19-40_3x1_WEST_65f9 → spawn: добавлено рамок 0, уже на месте 3.
+[01:13:52 INFO]: [BruhImages] map_2026-11-26_01-19-41_3x1_EAST_ec19 → spawn: добавлено рамок 0, уже на месте 3.
+[01:13:55 INFO]: [BruhImages] map_2026-11-26_01-19-41_3x1_SOUTH_517b → spawn: добавлено рамок 0, уже на месте 3.
+[01:13:57 INFO]: UUID of player Camera is a0649c04-1b3b-37ee-9972-ff17a6e1af19
+[01:13:57 INFO]: [HorriblePlayerLoginEventHack] You have plugins listening to the PlayerLoginEvent, this will cause re-configuration APIs to be unavailable: [LuckPerms, BruhTriton, PL-Hide, WorldGuard]
+[01:13:58 INFO]: [BruhImages] map_2026-11-26_01-19-42_3x1_EAST_69f6 → spawn: добавлено рамок 0, уже на месте 3.
+[01:14:00 INFO]: Camera[/127.0.0.1:55690] logged in with entity id 330 at ([world]6.5, 63.0, -6.5)
+[01:14:00 INFO]: Camera has made the advancement [Getting an Upgrade]
+[01:14:02 INFO]: [BruhImages] map_2026-11-26_01-19-42_3x1_EAST_bd95 → spawn: добавлено рамок 0, уже на месте 3.
+[01:14:05 INFO]: [BruhImages] map_2026-11-26_01-19-42_3x1_NORTH_673e → spawn: добавлено рамок 0, уже на месте 3.
+[01:14:08 INFO]: [BruhImages] map_2026-11-26_01-19-43_3x1_EAST_f495 → spawn: добавлено рамок 0, уже на месте 3.
+[01:14:19 INFO]: [BruhFunDuels] арена farm-0 построена
+[01:14:23 INFO]: [BruhFunDuels] арена farm-1 построена
+[01:14:28 INFO]: [BruhFunDuels] арена jungle-2 построена
+[01:14:33 INFO]: [BruhFunDuels] арена jungle-3 построена
+[01:14:36 INFO]: Camera lost connection: Disconnected
+[01:14:36 INFO]: [voicechat] Disconnecting client Camera
+[01:14:38 INFO]: Stopping server
+[01:14:38 INFO]: [BruhFunTops] Disabling BruhFunTops v1.0.1
+[01:14:38 INFO]: [BruhFunRTP] Disabling BruhFunRTP v2.0
+[01:14:38 INFO]: [BruhFunPotions] Disabling BruhFunPotions v1.0
+[01:14:38 INFO]: [BruhFunGreatKits] Disabling BruhFunGreatKits v1.0
+[01:14:38 INFO]: [voicechat] Disabling voicechat v2.6.17
+[01:14:38 INFO]: [AuraSkills] Disabling AuraSkills v2.3.12
+[01:14:38 INFO]: [BruhFunExtraRepair] Disabling BruhFunExtraRepair v2.0.0
+[01:14:38 INFO]: [TAB] Disabling TAB v5.4.0
+[01:14:38 INFO]: [TAB] Disabled in 2ms
+[01:14:38 INFO]: [Multiverse-NetherPortals] Disabling Multiverse-NetherPortals v4.2.1-b786
+[01:14:38 INFO]: [Multiverse-NetherPortals] - Disabled
+[01:14:38 INFO]: [BruhFunWinter] Disabling BruhFunWinter v1.0.0
+[01:14:38 INFO]: [SKLibrary] Disabling SKLibrary v1.15.3
+[01:14:38 INFO]: [BruhFunCrafts] Disabling BruhFunCrafts v2.6.0.2
+[01:14:38 INFO]: Loaded 1470 recipes
+[01:14:38 INFO]: Loaded 1584 advancements
+[01:14:38 INFO]: Resource reload finished after 167 ms
+[01:14:38 INFO]: RecipeManager took approximately 2 tasks/58 ms (1 tasks/58 ms preparing, 1 tasks/0 ms applying)
+[01:14:38 INFO]: ServerFunctionLibrary took approximately 3 tasks/0 ms (2 tasks/0 ms preparing, 1 tasks/0 ms applying)
+[01:14:38 INFO]: ServerAdvancementManager took approximately 0 tasks/0 ms (0 tasks/0 ms preparing, 0 tasks/0 ms applying)
+[01:14:38 INFO]: Total blocking time: 0 ms
+[01:14:38 INFO]: [BruhFunCrafts] [DEBUG] Saving all data...
+[01:14:38 INFO]: [BruhFunCrafts] [DEBUG] Finish saving.
+[01:14:38 INFO]: [BruhFunLottery] Disabling BruhFunLottery v1.0.0
+[01:14:38 INFO]: [ClearLag] Disabling ClearLag v3.2.2
+[01:14:38 INFO]: [ClearLag] Clearlag is now disabled!
+[01:14:38 INFO]: [BruhFunBlocks] Disabling BruhFunBlocks v1.0.0
+[01:14:38 INFO]: [PL-Hide] Disabling PL-Hide v1.5.22
+[01:14:38 INFO]: [EssentialsSpawn] Disabling EssentialsSpawn v2.22.0
+[01:14:38 INFO]: [GroundedGrim] Disabling GroundedGrim v2.3.75-372da05
+[01:14:38 INFO]: [GroundedGrim] Terminating PacketEvents...
+[01:14:38 INFO]: [CombineDeluxe] Disabling CombineDeluxe v3.2.5
+[01:14:38 INFO]: [CombineDeluxe] Has been disabled v3.2.5
+[01:14:38 INFO]: [BruhFunRaids] Disabling BruhFunRaids v1.0.0
+[01:14:38 INFO]: [ajLeaderboards] Disabling ajLeaderboards v2.8.0
+[01:14:38 INFO]: [ajLeaderboards] Shutting down cache method..
+[01:14:38 INFO]: [ajLeaderboards] Cache method shut down
+[01:14:38 INFO]: [ajLeaderboards] Killing remaining workers
+[01:14:38 INFO]: [ajLeaderboards] Remaining workers killed
+[01:14:38 INFO]: [ajLeaderboards] ajLeaderboards v2.8.0 disabled.
+[01:14:38 INFO]: [BruhFunExchanger] Disabling BruhFunExchanger v1.0.0
+[01:14:38 INFO]: [GSit] Disabling GSit v3.3.3
+[01:14:38 INFO]: [WorldGuard] Unregistering session handler dev.geco.gsit.link.worldguard.RegionFlagHandler
+[01:14:38 INFO]: [GSit] The plugin was successfully disabled.
+[01:14:38 INFO]: [PissPlugin] Disabling PissPlugin v1.21.11
+[01:14:38 INFO]: [PissPlugin] PissPlugin выгружен, все капли и лужи очищены.
+[01:14:38 INFO]: [BruhFunArena] Disabling BruhFunArena v1.0.0
+[01:14:38 INFO]: [TPSBar] Disabling TPSBar v1.1
+[01:14:38 INFO]: [BruhFunCasino] Disabling BruhFunCasino v2.0.0
+[01:14:38 INFO]: [WGExtender] Disabling WGExtender v3.2.0-fork-SNAPSHOT
+[01:14:38 INFO]: [BruhImages] Disabling BruhImages v1.0.0
+[01:14:38 INFO]: [Images] Disabling Images v2.5.12
+[01:14:38 INFO]: [BruhFunSub] Disabling BruhFunSub v1.0.0
+[01:14:38 INFO]: [Chunky] Disabling Chunky v1.4.40
+[01:14:38 INFO]: [BruhFunWinTops] Disabling BruhFunWinTops v1.0.0
+[01:14:38 INFO]: [BruhFunDuels] Disabling BruhFunDuels v1.0
+[01:14:38 INFO]: [BruhFunTalismans] Disabling BruhFunTalismans v0.9-BETA
+[01:14:38 INFO]:  
+[01:14:38 INFO]: [BruhFunTalismans] Plugin has been disabled!
+[01:14:38 INFO]: [BruhFunTalismans] Thank you for using my plugin!
+[01:14:38 INFO]:  
+[01:14:38 INFO]: [BruhFunEnchantments] Disabling BruhFunEnchantments v2.7
+[01:14:38 INFO]: [BruhFunWeapons] Disabling BruhFunWeapons v1.0.0
+[01:14:38 INFO]: [PlugManX] Disabling PlugManX v3.0.2
+[01:14:38 INFO]: [BruhFunMine] Disabling BruhFunMine v1.1
+[01:14:38 INFO]: [BruhFunReports] Disabling BruhFunReports v1.0
+[01:14:38 INFO]: [SkinsRestorer] Disabling SkinsRestorer v15.12.6
+[01:14:38 INFO]: [ZNPCsPlus] Disabling ZNPCsPlus v2.1.0-SNAPSHOT
+[01:14:39 INFO]: [BruhFunEvents] Disabling BruhFunEvents v2.0
+[01:14:39 INFO]: [BruhFunBattlepass] Disabling BruhFunBattlepass v1.0.0
+[01:14:39 INFO]: [BruhFunBuyer] Disabling BruhFunBuyer v4.4
+[01:14:39 INFO]: [BruhFunRevise] Disabling BruhFunRevise v1.0.0
+[01:14:39 INFO]: [BruhFunRevise] BruhFunRevise выключен.
+[01:14:39 INFO]: [BruhFunUtils] Disabling BruhFunUtils v1.0.1
+[01:14:39 INFO]: [TerraformGenerator] Disabling TerraformGenerator v26.1.0
+[01:14:39 INFO]: [BruhFunStash] Disabling BruhFunStash v1.0.1
+[01:14:39 INFO]: [BruhFunItems] Disabling BruhFunItems v1.0.0
+[01:14:39 INFO]: [BruhFunDMarket] Disabling BruhFunDMarket v1.0.0
+[01:14:39 INFO]: [BruhFunRegions] Disabling BruhFunRegions v1.0.0
+[01:14:39 INFO]: [BruhFunCase] Disabling BruhFunCase v1.0.1
+[01:14:39 INFO]: [BruhFunDungeon] Disabling BruhFunDungeon v1.0.1
+[01:14:39 INFO]: [BruhFunClan] Disabling BruhFunClan v1.4.12
+[01:14:39 INFO]: [ExecutableItems] Disabling ExecutableItems v7.24.12.7
+[01:14:39 INFO]: [SCore] Disabling SCore v5.24.12.7
+[01:14:39 INFO]: SCore Save UsagePerDay....
+[01:14:39 INFO]: SCore Save UsagePerDay done !
+[01:14:39 INFO]: SCore Save Commands...
+[01:14:39 INFO]: SCore Save Commands done !
+[01:14:39 INFO]: SCore Save Cooldowns...
+[01:14:39 INFO]: SCore 0 cooldowns saved
+[01:14:39 INFO]: SCore Save Cooldowns done !
+[01:14:39 INFO]: SCore Run delayed saving tasks...
+[01:14:39 INFO]: SCore Run delayed saving tasks done !
+[01:14:39 INFO]: [BruhFunProfile] Disabling BruhFunProfile v1.0.0
+[01:14:39 INFO]: [BruhFunLoots] Disabling BruhFunLoots v1.0
+[01:14:39 INFO]: [BruhFunCharges] Disabling BruhFunCharges v1.0
+[01:14:39 INFO]: [BruhFunCraftUtil] Disabling BruhFunCraftUtil v1.0
+[01:14:39 INFO]: [BruhFunDesign] Disabling BruhFunDesign v1.0.3
+[01:14:39 INFO]: [BruhFunAuction] Disabling BruhFunAuction v1.1.1
+[01:14:39 INFO]: [BruhFunModificators] Disabling BruhFunModificators v1.0.0
+[01:14:39 INFO]: [NBTAPI] Disabling NBTAPI v2.15.7
+[01:14:39 INFO]: [DecentHolograms] Disabling DecentHolograms v2.9.9
+[01:14:39 INFO]: [Multiverse-Core] Disabling Multiverse-Core v4.3.1-b861
+[01:14:39 INFO]: [VirtualEntityApi] Disabling VirtualEntityApi v1.0
+[01:14:39 INFO]: [AntiRelog] Disabling AntiRelog v3.0.13
+[01:14:39 INFO]: [BruhFunSettings] Disabling BruhFunSettings v${project.version}
+[01:14:39 INFO]: [BMenu] Disabling BMenu v2.3
+[01:14:39 INFO]: [packetevents] Disabling packetevents v2.12.1
+[01:14:39 INFO]: [WorldGuard] Disabling WorldGuard v7.0.18-SNAPSHOT+no.git.id
+[01:14:39 INFO]: [WorldGuard] Shutting down executor and cancelling any pending tasks...
+[01:14:39 INFO]: [Essentials] Disabling Essentials v2.22.0-dev+null-unknown
+[01:14:39 INFO]: [Vault] [Economy] Essentials Economy unhooked.
+[01:14:39 INFO]: [BLib] Disabling BLib v1.7.5
+[01:14:39 INFO]: [ViaBackwards] Disabling ViaBackwards v5.10.0
+[01:14:39 INFO]: [WorldEdit] Disabling WorldEdit v7.4.2+7450-eb8e82c
+[01:14:39 INFO]: Unregistering com.sk89q.worldedit.bukkit.BukkitServerInterface from WorldEdit
+[01:14:39 INFO]: [Chatty] Disabling Chatty v3.0.0-SNAPSHOT
+[01:14:39 INFO]: [ru.brikster.chatty.shaded.com.zaxxer.hikari.HikariDataSource] Chatty - Shutdown initiated...
+[01:14:39 INFO]: [ru.brikster.chatty.shaded.com.zaxxer.hikari.HikariDataSource] Chatty - Shutdown completed.
+[01:14:39 INFO]: [LiteBans] Disabling LiteBans v2.17.1
+[01:14:40 INFO]: [LiteBans] v2.17.1 disabled.
+[01:14:40 INFO]: [IDKPool] Disabling IDKPool v1.0
+[01:14:40 INFO]: [BruhTriton] Disabling BruhTriton v1.1.3
+[01:14:40 INFO]: [PlayerPoints] Disabling PlayerPoints v3.2.7
+[01:14:40 INFO]: [Vault] Disabling Vault v1.7.3-b131
+[01:14:40 INFO]: [PlaceholderAPI] Unregistered placeholder expansion vault
+[01:14:40 INFO]: [PlaceholderAPI] Reason: required plugin Vault was disabled.
+[01:14:40 INFO]: [PlaceholderAPI] Disabling PlaceholderAPI v2.12.2
+[01:14:40 INFO]: [LuckPerms] Disabling LuckPerms v5.4.150
+[01:14:40 INFO]: [LuckPerms] Starting shutdown process...
+[01:14:40 INFO]: [LuckPerms] Closing storage...
+[01:14:40 INFO]: [LuckPerms] Goodbye!
+[01:14:40 INFO]: [ViaVersion] Disabling ViaVersion v5.10.0
+[01:14:40 INFO]: [ViaVersion] ViaVersion has been disabled; uninjected the platform and shut down the scheduler.
+[01:14:40 INFO]: Saving players
+[01:14:40 INFO]: Saving worlds
+[01:14:40 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[01:14:40 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world'
+[01:14:40 INFO]: [ChunkHolderManager] Halted chunk system for world 'world'
+[01:14:40 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world'
+[01:14:40 INFO]: [ChunkHolderManager] Saved 4 block chunks, 4 entity chunks, 0 poi chunks in world 'world' in 0.01s
+[01:14:40 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world'
+[01:14:40 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world'
+[01:14:40 INFO]: Saving chunks for level 'ServerLevel[world_nether]'/minecraft:the_nether
+[01:14:40 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_nether'
+[01:14:40 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_nether'
+[01:14:40 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_nether'
+[01:14:40 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world_nether' in 0.00s
+[01:14:40 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_nether'
+[01:14:40 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_nether'
+[01:14:40 INFO]: Saving chunks for level 'ServerLevel[world_the_end]'/minecraft:the_end
+[01:14:40 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_the_end'
+[01:14:40 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_the_end'
+[01:14:40 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_the_end'
+[01:14:40 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world_the_end' in 0.00s
+[01:14:40 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_the_end'
+[01:14:40 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_the_end'
+[01:14:40 INFO]: Saving chunks for level 'ServerLevel[spawn]'/minecraft:spawn
+[01:14:40 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'spawn'
+[01:14:40 INFO]: [ChunkHolderManager] Halted chunk system for world 'spawn'
+[01:14:40 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'spawn'
+[01:14:40 INFO]: [ChunkHolderManager] Saved 444 block chunks, 444 entity chunks, 0 poi chunks in world 'spawn' in 0.43s
+[01:14:40 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'spawn'
+[01:14:40 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'spawn'
+[01:14:40 INFO]: Saving chunks for level 'ServerLevel[event]'/minecraft:event
+[01:14:40 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'event'
+[01:14:40 INFO]: [ChunkHolderManager] Halted chunk system for world 'event'
+[01:14:40 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'event'
+[01:14:40 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'event' in 0.00s
+[01:14:40 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'event'
+[01:14:40 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'event'
+[01:14:40 INFO]: Saving chunks for level 'ServerLevel[duels]'/minecraft:duels
+[01:14:40 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'duels'
+[01:14:40 INFO]: [ChunkHolderManager] Halted chunk system for world 'duels'
+[01:14:40 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'duels'
+[01:14:40 INFO]: [ChunkHolderManager] Saved 270 block chunks, 222 entity chunks, 0 poi chunks in world 'duels' in 0.11s
+[01:14:40 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'duels'
+[01:14:40 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'duels'
+[01:14:40 INFO]: ThreadedChunkStorage (world): All chunks are saved
+[01:14:40 INFO]: ThreadedChunkStorage (DIM-1): All chunks are saved
+[01:14:40 INFO]: ThreadedChunkStorage (DIM1): All chunks are saved
+[01:14:40 INFO]: ThreadedChunkStorage (spawn): All chunks are saved
+[01:14:40 INFO]: ThreadedChunkStorage (event): All chunks are saved
+[01:14:40 INFO]: ThreadedChunkStorage (duels): All chunks are saved
+[01:14:40 INFO]: ThreadedChunkStorage: All dimensions are saved
+[01:14:40 INFO]: Waiting for all RegionFile I/O tasks to complete...
+[01:14:40 INFO]: All RegionFile I/O tasks to complete
+[01:14:40 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+[01:14:40 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
+[01:14:40 INFO]: [Leaf] Waiting for mob spawning thread to shutdown...
+[01:14:40 INFO]: [Leaf] Waiting for entity tracker executor to shutdown...
+[01:14:40 INFO]: [Leaf] Waiting for mob pathfinding executor to shutdown...
