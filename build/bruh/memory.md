@@ -1,56 +1,44 @@
-# Проверка памяти
+# Проверка памяти (реальный запуск)
 
-Сервер не поднялся с heap 1024 МБ за 300 с.
+- heap: **1536 МБ** (`start.sh`, тот же файл, что у игрока)
+- сервер поднялся за: **52 с**
+- RSS в пике на старте: **2513 МБ**
+- RSS после 30 с работы: **2560 МБ**
+- занято heap по JVM: **1430 МБ**
+- вердикт: **на грани** (порог 2380 МБ = heap × 1.55)
 
+## Как росла память
 ```
-curred while enabling SKLibrary v1.15.3 (Is it up to date?)
-java.lang.OutOfMemoryError: Metaspace
-[05:22:41 INFO]: [SKLibrary] Disabling SKLibrary v1.15.3
-[05:22:41 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
-[05:22:41 WARN]: The server will make no attempt to authenticate usernames. Beware.
-[05:22:41 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
-[05:22:41 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
-[05:22:41 INFO]: Preparing level "world"
-[05:22:42 ERROR]: Encountered an unexpected exception
-java.lang.OutOfMemoryError: Metaspace
-[05:22:42 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m----------------------------------------------[0;39m
-[05:22:42 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m    +===================+[0;39m
-[05:22:42 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m    |   SkinsRestorer   |[0;39m
-[05:22:42 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m    |-------------------|[0;39m
-[05:22:42 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m    |    [31;1mError Mode[32;1m    |[0;39m
-[05:22:42 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m    +===================+[0;39m
-[05:22:42 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m----------------------------------------------[0;39m
-[05:22:42 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[36;1m    Version: [32;1m15.12.6[0;39m
-[05:22:42 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[36;1m    Commit: [32;1mc8c321f[0;39m
-[05:22:42 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m    This is the latest version![0;39m
-[05:22:42 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m----------------------------------------------[0;39m
-[05:22:42 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[34;1mDo you have issues? Read our troubleshooting guide: [33;1mhttps://skinsrestorer.net/docs/troubleshooting[0;39m
-[05:22:42 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[34;1mWant to support SkinsRestorer or receive priority support? Become a supporter: [33;1mhttps://skinsrestorer.net/pricing[0;39m
-[05:22:43 ERROR]: This crash report has been saved to: /home/runner/work/server-minecraft/server-minecraft/work/BRUH/crash-reports/crash-2026-12-10_05.22.43-server.txt
-[05:22:43 INFO]: Stopping server
-[05:22:43 INFO]: [SkinsRestorer] Disabling SkinsRestorer v15.12.6
-[05:22:43 INFO]: [BruhFunBattlepass] Disabling BruhFunBattlepass v1.0.0
-[05:22:43 INFO]: [PlugManX] Disabling PlugManX v3.0.2
-[05:22:43 INFO]: [TerraformGenerator] Disabling TerraformGenerator v26.1.0
-[05:22:43 INFO]: [BruhFunItems] Disabling BruhFunItems v1.0.0
-[05:22:43 INFO]: [BruhFunDMarket] Disabling BruhFunDMarket v1.0.0
-[05:22:43 INFO]: [BruhFunSettings] Disabling BruhFunSettings v1.0.0
-[05:22:43 INFO]: [WorldEdit] Disabling WorldEdit v7.4.2+7450-eb8e82c
-[05:22:44 INFO]: Unregistering com.sk89q.worldedit.bukkit.BukkitServerInterface from WorldEdit
-[05:22:44 INFO]: [PlayerPoints] Disabling PlayerPoints v3.2.7
-[05:22:44 INFO]: [Vault] Disabling Vault v1.7.3-b131
-[05:22:44 INFO]: [LuckPerms] Disabling LuckPerms v5.4.150
-[05:22:44 INFO]: [LuckPerms] Starting shutdown process...
-[05:22:44 INFO]: [LuckPerms] Closing storage...
-[05:22:44 INFO]: [LuckPerms] Goodbye!
-[05:22:44 INFO]: Saving players
-[05:22:44 INFO]: Saving worlds
-[05:22:44 INFO]: ThreadedChunkStorage: All dimensions are saved
-[05:22:44 INFO]: Waiting for all RegionFile I/O tasks to complete...
-[05:22:44 INFO]: All RegionFile I/O tasks to complete
-[05:22:44 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
-[05:22:44 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
-[05:22:44 INFO]: [Leaf] Waiting for entity tracker executor to shutdown...
-[05:22:44 INFO]: [Leaf] Waiting for mob pathfinding executor to shutdown...
+  -    0 с: 0 МБ
+  -   12 с: 1052 МБ
+  -   24 с: 1495 МБ
+  -   36 с: 2154 МБ
+  -   48 с: 2466 МБ
+  -   61 с: 2542 МБ
+  -   79 с: 2560 МБ
+```
 
+## Что занимает heap (топ классов)
+```
+   146.2 МБ   1874890  [B (java.base@21.0.13.1)
+    75.0 МБ    905478  [Ljava.lang.Object; (java.base@21.0.13.1)
+    66.7 МБ   2187119  java.util.HashMap$Node (java.base@21.0.13.1)
+    41.3 МБ   1802668  java.lang.String (java.base@21.0.13.1)
+    32.4 МБ    146678  [I (java.base@21.0.13.1)
+    31.4 МБ    210513  [Ljava.util.HashMap$Node; (java.base@21.0.13.1)
+    29.6 МБ     24313  [S (java.base@21.0.13.1)
+    24.3 МБ    795228  java.util.concurrent.ConcurrentHashMap$Node (java.base@21.0.13.1)
+    21.4 МБ    544313  [J (java.base@21.0.13.1)
+    21.0 МБ    343540  net.minecraft.world.phys.AABB
+    19.4 МБ    508702  java.util.LinkedHashMap$Entry (java.base@21.0.13.1)
+    19.4 МБ    634405  com.mojang.datafixers.types.templates.Sum$SumType
+```
+
+## JVM
+```
+3984:
+ garbage-first heap   total 1572864K, used 1464061K [0x00000000a0000000, 0x0000000100000000)
+  region size 8192K, 19 young (155648K), 1 survivors (8192K)
+ Metaspace       used 428437K, committed 433792K, reserved 819200K
+  class space    used 58124K, committed 60416K, reserved 425984K
 ```
