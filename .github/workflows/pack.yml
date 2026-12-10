@@ -183,15 +183,16 @@ jobs:
           # Сначала самый жёсткий вариант — 1024 МБ (нижняя граница просьбы).
           # Если не влезает, пробуем 1536: отчёт должен показать реальный минимум,
           # а не «влезает на 2 ГБ» при просьбе «1–2 ГБ».
+          # ВАЖНО: в `if python3 ... | tee` код возврата берётся у tee (всегда 0),
+          # поэтому результат читаем через PIPESTATUS — иначе вторая проверка
+          # не запускалась бы после первой неудачи
           for h in 1024 1536; do
-            if python3 tools/ew/mem_check.py "$ROOT" --heap "$h" --wait 300 --settle 30 \
-                 --out "build/bruh/memory-${h}.md" | tee "build/bruh-memory-${h}.log"; then
-              cp "build/bruh/memory-${h}.md" build/bruh/memory.md
-              echo "MEM_OK ${h}"
-              break
-            fi
+            python3 tools/ew/mem_check.py "$ROOT" --heap "$h" --wait 300 --settle 30 \
+              --out "build/bruh/memory-${h}.md" 2>&1 | tee "build/bruh-memory-${h}.log"
+            rc=${PIPESTATUS[0]}
             cp "build/bruh/memory-${h}.md" build/bruh/memory.md 2>/dev/null || true
-            echo "MEM_FAIL ${h}"
+            if [ "$rc" = "0" ]; then echo "MEM_OK ${h}"; break; fi
+            echo "MEM_FAIL ${h} (код $rc)"
           done
           echo "MEM_CHECK_DONE"
 

@@ -33,9 +33,10 @@ JVM_FLAGS = (
     "-XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 "
     "-XX:MaxTenuringThreshold=1 -XX:+PerfDisableSharedMem "
     "-XX:+OmitStackTraceInFastThrow -Dfile.encoding=UTF-8 "
-    # Metaspace у 86 плагинов: ограничиваем класс-пространство, чтобы metaspace
-    # не рос бесконечно и не съедал RAM вне heap
-    "-XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256M -XX:CompressedClassSpaceSize=128M "
+    # Metaspace у 86 плагинов по замеру занимает ~430 МБ: лимит 256 МБ давал
+    # OutOfMemoryError: Metaspace на старте. Ставим 512 МБ — с запасом, но с потолком,
+    # чтобы metaspace не рос бесконечно и не вылезал за 2 ГБ суммарно.
+    "-XX:MetaspaceSize=256M -XX:MaxMetaspaceSize=512M "
     # GC-потоки: на 2-ядерном ПК 4 потока G1 отбирают CPU у главного тика
     "-XX:ParallelGCThreads=2 -XX:ConcGCThreads=1"
 )
