@@ -1,0 +1,2 @@
+BMenu.jar: нет 5 классов, первый — dev/by1337/cmd/Command.class
+BruhFunAuction.jar: нет 6 классов, первый — dev/by1337/plc/PlaceholderResolver.class
