@@ -1,10 +1,30 @@
-# Проверка памяти
+# Проверка памяти (реальный запуск)
 
-Сервер не поднялся с heap 1536 МБ за 300 с.
+- heap: **1536 МБ** (`start.sh`, тот же файл, что у игрока)
+- сервер поднялся за: **84 с**
+- RSS в пике на старте: **2593 МБ**
+- RSS после 30 с работы: **2680 МБ**
+- занято heap по JVM: **1251 МБ**
+- вердикт: **на грани** (порог 2380 МБ = heap × 1.55)
 
+## Как росла память
 ```
-Missing +/- setting for VM option 'OmitStackTraceInFastThrow'
-Error: Could not create the Java Virtual Machine.
-Error: A fatal exception has occurred. Program will exit.
+  -    0 с: 0 МБ
+  -   12 с: 775 МБ
+  -   24 с: 1121 МБ
+  -   36 с: 1430 МБ
+  -   48 с: 1756 МБ
+  -   60 с: 2444 МБ
+  -   72 с: 2521 МБ
+  -   84 с: 2593 МБ
+  -   99 с: 2645 МБ
+```
 
+## JVM
+```
+3697:
+ garbage-first heap   total 1572864K, used 1281360K [0x00000000a0000000, 0x0000000100000000)
+  region size 8192K, 17 young (139264K), 1 survivors (8192K)
+ Metaspace       used 430843K, committed 435712K, reserved 1441792K
+  class space    used 58305K, committed 60480K, reserved 1048576K
 ```

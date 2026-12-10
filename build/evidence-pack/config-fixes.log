@@ -12,4 +12,3 @@
   - `resource-pack=(пусто)`
   - `enforce-secure-profile=false`
   - `proxies.velocity.enabled=false`
-  - `bukkit.yml генератор мира=null`
