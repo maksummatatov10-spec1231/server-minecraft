@@ -10,10 +10,10 @@ openjdk version "21.0.13.1" 2026-11-17 LTS
 OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
 
 --- старт сервера ---
-сервер поднялся за ~84с
-[01:23:09 INFO]: Starting minecraft server version 1.21.11
-[01:23:09 INFO]: This server is running Leaf version 1.21.11-179-ver/1.21.11@12f438e (2026-09-12T15:19:05Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
-[01:24:14 INFO]: Done (77.561s)! For help, type "help"
+сервер поднялся за ~52с
+[01:40:00 INFO]: Starting minecraft server version 1.21.11
+[01:40:00 INFO]: This server is running Leaf version 1.21.11-179-ver/1.21.11@12f438e (2026-09-12T15:19:05Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
+[01:40:31 INFO]: Done (43.815s)! For help, type "help"
 MOTD RAW : A Minecraft Server
 VERSION  : Leaf 1.21.11 protocol 774
 PLAYERS  : 0 / 67
@@ -33,7 +33,11 @@ java для клиента: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.1
   + client-04-player.png
 снято кадров: 5
 --- лог клиента (почему не вошёл, если не вошёл) ---
-ate error: No such file or directory
+.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
 ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
 ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
 ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
@@ -43,7 +47,7 @@ ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
 ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
 ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
 ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
-[01:24:34] [Render thread/ERROR]: Error starting SoundSystem. Turning off sounds & music
+[01:40:44] [Render thread/ERROR]: Error starting SoundSystem. Turning off sounds & music
 java.lang.IllegalStateException: Failed to open OpenAL device
 	at fwh.a(SourceFile:292)
 	at fwh.a(SourceFile:150)
@@ -62,23 +66,23 @@ java.lang.IllegalStateException: Failed to open OpenAL device
 	at gfj.d(SourceFile:1339)
 	at gfj.j(SourceFile:966)
 	at net.minecraft.client.main.Main.main(SourceFile:250)
-[01:24:34] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
-[01:24:35] [Render thread/INFO]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
-[01:24:35] [Render thread/INFO]: Created: 2048x1024x0 minecraft:textures/atlas/armor_trims.png-atlas
-[01:24:35] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
-[01:24:35] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
-[01:24:35] [Render thread/INFO]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
-[01:24:35] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
-[01:24:35] [Render thread/INFO]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
-[01:24:35] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
-[01:24:35] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/beds.png-atlas
-[01:24:35] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
-[01:24:35] [Render thread/INFO]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
-[01:24:35] [Render thread/INFO]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
-[01:24:35] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/signs.png-atlas
-[01:24:35] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
-[01:24:36] [Render thread/INFO]: Connecting to 127.0.0.1, 27148
-[01:24:36] [Download-2/ERROR]: Failed to retrieve profile key pair
+[01:40:44] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[01:40:44] [Render thread/INFO]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[01:40:44] [Render thread/INFO]: Created: 2048x1024x0 minecraft:textures/atlas/armor_trims.png-atlas
+[01:40:44] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[01:40:44] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[01:40:44] [Render thread/INFO]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[01:40:45] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[01:40:45] [Render thread/INFO]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[01:40:45] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[01:40:45] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/beds.png-atlas
+[01:40:45] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[01:40:45] [Render thread/INFO]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[01:40:45] [Render thread/INFO]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[01:40:45] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/signs.png-atlas
+[01:40:45] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[01:40:45] [Render thread/INFO]: Connecting to 127.0.0.1, 27148
+[01:40:45] [Download-1/ERROR]: Failed to retrieve profile key pair
 com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
 	at com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:103)
 	at com.mojang.authlib.minecraft.client.MinecraftClient.post(MinecraftClient.java:64)
@@ -89,36 +93,33 @@ com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
-[01:24:41] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
-[01:24:42] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
-[01:24:42] [Render thread/WARN]: Ignoring player info update for unknown player a0649c04-1b3b-37ee-9972-ff17a6e1af19 ([UPDATE_DISPLAY_NAME])
-[01:24:42] [Render thread/INFO]: [System] [CHAT] ⚠ Some third-party launchers override SkinsRestorer skins. This includes TLauncher and SKLauncher. If you use one of these launchers, read the fix: https://skinsrestorer.net/docs/troubleshooting/launcher-issues [hide]
-[01:24:42] [Render thread/INFO]: Loaded 2 advancements
-[01:24:43] [Render thread/INFO]: [System] [CHAT] Camera has made the advancement [Getting an Upgrade]
-[01:24:43] [Render thread/INFO]: Loaded 10 advancements
-[01:24:51] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 2 reached during a single frame. New capacity will be 8.
-[01:24:52] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
-[01:24:52] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
-[01:24:53] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 32 reached during a single frame. New capacity will be 64.
-[01:24:55] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 64 reached during a single frame. New capacity will be 128.
-[01:24:58] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 128 reached during a single frame. New capacity will be 256.
-[01:25:05] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 256 reached during a single frame. New capacity will be 512.
-[01:25:17] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
-[01:25:17] [Render thread/INFO]: [System] [CHAT] [⚡] Вам начислено 100 ✦ (Топ)
+[01:40:48] [Render thread/INFO]: [System] [CHAT] ⚠ Some third-party launchers override SkinsRestorer skins. This includes TLauncher and SKLauncher. If you use one of these launchers, read the fix: https://skinsrestorer.net/docs/troubleshooting/launcher-issues [hide]
+[01:40:48] [Render thread/INFO]: Loaded 2 advancements
+[01:40:48] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[01:40:48] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[01:40:48] [Render thread/INFO]: [System] [CHAT] Camera has made the advancement [Getting an Upgrade]
+[01:40:48] [Render thread/INFO]: Loaded 10 advancements
+[01:40:50] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 2 reached during a single frame. New capacity will be 8.
+[01:40:50] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[01:40:50] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[01:40:51] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[01:40:52] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[01:40:54] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 128 reached during a single frame. New capacity will be 256.
+[01:40:58] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 256 reached during a single frame. New capacity will be 512.
 
 java.lang.IllegalStateException: Failed to open OpenAL device
 java.lang.RuntimeException: Failed to parse into SignedJWT: 0
 java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
 
 --- остановка сервера ---
-ERROR/Exception: 0, кадров клиента: 5
-- Done: 1 (Done (77.561s))
-- ERROR/SEVERE/Exception: 0
+ERROR/Exception: 62, кадров клиента: 5
+- Done: 1 (Done (43.815s))
+- ERROR/SEVERE/Exception: 62
 - Watchdog thread dump: 0
 - spark (Timed out / NaN): 0
 - grim-datastore (ownership rejected): 0
 - "lost connection: Disconnected": 1
-- версия-заглушка ${project.version}: 5
+- версия-заглушка ${project.version}: 0
 - вход клиента в мир (Camera joined): 1
 - клиент дошёл до мира (его лог): 3
 - КЛИЕНТ ВОШЁЛ: да
