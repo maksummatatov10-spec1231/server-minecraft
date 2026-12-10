@@ -134,16 +134,31 @@ def main(argv=None) -> int:
         samples.append((round(time.time() - started), round(rss)))
         time.sleep(3)
 
-    # сколько heap занято по мнению самой JVM
+    # сколько heap занято по мнению самой JVM + на что он уходит
     heap_used = ""
+    histogram = ""
     if jvm:
         try:
             r = subprocess.run([jvm, str(proc.pid), "GC.heap_info"], capture_output=True,
-                               text=True, timeout=30)
+                               text=True, timeout=60)
             jvm_out = (r.stdout or r.stderr).strip()
             m = re.search(r"used\s+(\d+)K", jvm_out)
             if m:
                 heap_used = f"{int(m.group(1)) / 1024:.0f} МБ"
+        except (OSError, subprocess.SubprocessError):
+            pass
+        # гистограмма: видно, что именно занимает память (чанки, NBT, кэши плагинов)
+        try:
+            r = subprocess.run([jvm, str(proc.pid), "GC.class_histogram"], capture_output=True,
+                               text=True, timeout=120)
+            lines = (r.stdout or "").strip().splitlines()
+            rows = []
+            for ln in lines:
+                m = re.match(r"\s*\d+:\s+(\d+)\s+(\d+)\s+(\S.*)$", ln)
+                if m:
+                    rows.append((int(m.group(2)), int(m.group(1)), m.group(3).strip()))
+            rows.sort(reverse=True)
+            histogram = "\n".join(f"{b/1048576:8.1f} МБ  {n:>8}  {name}" for b, n, name in rows[:12])
         except (OSError, subprocess.SubprocessError):
             pass
 
@@ -178,9 +193,14 @@ def main(argv=None) -> int:
         *sparse,
         "```",
         "",
+        "## Что занимает heap (топ классов)",
+        "```",
+        histogram or "гистограмма недоступна",
+        "```",
+        "",
         "## JVM",
         "```",
-        jvm_out[:1500] or "jcmd недоступен",
+        jvm_out[:1200] or "jcmd недоступен",
         "```",
         "",
     ])

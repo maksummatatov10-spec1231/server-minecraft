@@ -32,7 +32,12 @@ JVM_FLAGS = (
     "-XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90 "
     "-XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 "
     "-XX:MaxTenuringThreshold=1 -XX:+PerfDisableSharedMem "
-    "-XX:+OmitStackTraceInFastThrow -Dfile.encoding=UTF-8"
+    "-XX:+OmitStackTraceInFastThrow -Dfile.encoding=UTF-8 "
+    # Metaspace у 86 плагинов: ограничиваем класс-пространство, чтобы metaspace
+    # не рос бесконечно и не съедал RAM вне heap
+    "-XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256M -XX:CompressedClassSpaceSize=128M "
+    # GC-потоки: на 2-ядерном ПК 4 потока G1 отбирают CPU у главного тика
+    "-XX:ParallelGCThreads=2 -XX:ConcGCThreads=1"
 )
 
 START_SH = """#!/usr/bin/env bash
@@ -125,6 +130,7 @@ KEEP = [
              "(в логе: Async Pathfinding 4 потока, Async Entity Tracker 2 потока)"),
     ("ClearLag", "уже стоит и чистит дроп/стрелы — второй такой плагин не нужен"),
     ("Chunky", "предгенерация мира: заранее сгенерированные чанки грузятся быстрее"),
+    ("TerraformGenerator", "генератор в bukkit.yml уже null — плагин остаётся, но мир не генерирует"),
     ("плагины BruhFun*", "это контент сборки (кейсы, аукцион, клан, дуэли) — не выключаем"),
     ("ViaVersion/ViaBackwards", "нужны, если заходят с клиента другой версии"),
 ]
