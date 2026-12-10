@@ -473,11 +473,34 @@ def strip_libraries(yml: str) -> str:
     return "\n".join(out) + "\n"
 
 
+def bundle_report(plug: str, source_jar: str, old: str, new: str, target: str) -> str | None:
+    """Что за пакет переносится: сколько классов и откуда. Нужно, чтобы отчёт
+    оставался информативным даже когда копировать уже нечего."""
+    src = os.path.join(plug, source_jar)
+    dst = os.path.join(plug, target)
+    if not (os.path.exists(src) and os.path.exists(dst)):
+        return None
+    old = old.replace(".", "/")
+    new = new.replace(".", "/")
+    with zipfile.ZipFile(src) as zs:
+        total = sum(1 for n in zs.namelist() if n.startswith(old + "/") and n.endswith(".class"))
+    if not total:
+        return None
+    with zipfile.ZipFile(dst) as zd:
+        have = sum(1 for n in zd.namelist() if n.startswith(new + "/"))
+    if have:
+        return (f"- `{target}`: библиотека Hikari уже внутри ({have} классов, "
+                f"перенос из `{source_jar}` не нужен)")
+    return f"- `{target}`: нужно перенести {total} классов `{old}` из `{source_jar}`"
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("root")
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--append", action="store_true",
+                    help="дописать отчёт в --out, а не заменить (несколько шагов подряд)")
     ap.add_argument("--add-lib", action="append", default=[],
                     metavar="OLD:NEW:JAR:TARGET",
                     help="перенести пакет OLD→NEW из внешнего JAR внутрь TARGET")
@@ -507,6 +530,9 @@ def main(argv=None) -> int:
             print(f"плохой --bundle: {spec}", file=sys.stderr)
             continue
         if plug:
+            note = bundle_report(plug, srcjar, old, new, target)
+            if note:
+                prelog.append(note)
             bundle_from_plugin(plug, srcjar, old, new, target, prelog, a.apply)
     for spec in a.add_lib:
         try:
@@ -553,7 +579,13 @@ def main(argv=None) -> int:
     text = head + "\n\n" + ("\n".join(log) if log else "- всё в порядке: битых `libraries` нет")
     if a.out:
         os.makedirs(os.path.dirname(os.path.abspath(a.out)) or ".", exist_ok=True)
-        open(a.out, "w", encoding="utf-8").write(text + "\n")
+        # отчёт шага --bundle не должен теряться: он идёт первым, но `--apply`
+        # в том же прогоне пишет остальной отчёт. Дописываем, а не затираем.
+        mode = "a" if (a.bundle or a.add_lib or getattr(a, "append", False)) else "w"
+        with open(a.out, mode, encoding="utf-8") as f:
+            if mode == "a":
+                f.write("\n")
+            f.write(text + "\n")
     print(text)
     return 0
 

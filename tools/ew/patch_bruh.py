@@ -39,7 +39,9 @@ YAML = [
 ]
 
 # папки, для которых нет jar'а: конфиг остался от удалённого плагина
-DEAD = ["AutoRestar", "ConditionalEvents", "MyCommand", "RoseGarden", "Updater", "bStats", "spark"]
+# папки плагинов, которых в сборке нет. bStats и spark НЕ удаляем: spark встроен в ядро,
+# а config.yml bStats создаёт fix_bruh.py — иначе он же его и стирал
+DEAD = ["AutoRestar", "ConditionalEvents", "MyCommand", "RoseGarden"]
 
 
 def find_plugins_dir(root: str) -> str | None:
