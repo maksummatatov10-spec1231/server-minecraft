@@ -110,14 +110,18 @@ def class_refs(data: bytes) -> set[str]:
     try:
         if data[:4] != b"\xca\xfe\xba\xbe":
             return set()
+        # cp_count — это «число записей + 1»; раньше условие выхода было
+        # len(utf8) < n + 2, цикл всегда доходил до тегов полей и отдавал пустое
+        # множество: ремонт «не видел» ни одной ссылки на классы
         n = int.from_bytes(data[8:10], "big")
-        i, utf8 = 10, []
-        while i < len(data) and len(utf8) < n + 2:
+        i, utf8, idx = 10, [], 1
+        while idx < n and i < len(data):
             tag = data[i]
             if tag == 1:
                 ln = int.from_bytes(data[i + 1:i + 3], "big")
                 utf8.append(data[i + 3:i + 3 + ln].decode("utf-8", "replace"))
                 i += 3 + ln
+                idx += 1
                 continue
             if tag in (7, 8, 16, 19, 20):
                 i += 3
@@ -127,9 +131,13 @@ def class_refs(data: bytes) -> set[str]:
                 i += 5
             elif tag in (5, 6):
                 i += 9
+                idx += 2  # long/double занимают две записи
+                utf8.extend([None, None])
+                continue
             else:
                 return set()
             utf8.append(None)
+            idx += 1
         return {u for u in utf8 if u and "/" in u and " " not in u and
                 all(c.isalnum() or c in "_/$" for c in u)}
     except Exception:  # noqa: BLE001
@@ -235,7 +243,15 @@ def repair(root: str, apply: bool) -> list[str]:
             continue
         if not found:
             continue
-        need = [k for k, _ in found]
+        # hunt_missing(F) = классы, которых нет в F: и «добор» недостающего, и
+        # «поиск дублей» — это разные вещи. Добавляем только то, что реально
+        # отсутствует: иначе чужой плагин получает копии классов из других jar
+        with zipfile.ZipFile(os.path.join(plug, f)) as _z:
+            have = set(_z.namelist())
+        need = [k for k, _ in found if k not in have]
+        if not need:
+            continue
+        found = [(k, v) for k, v in found if k in need]
         log.append(f"- `{f}`: нашёл ещё {len(need)} нужных классов в других jar "
                    f"(например `{need[0]}`), дополняю")
         if not apply:
@@ -264,11 +280,14 @@ def repair(root: str, apply: bool) -> list[str]:
             missing = hunt_missing(plug, f)
         except (zipfile.BadZipFile, OSError):
             continue
-        for path, _owners in found_relocations(plug, f, missing):
+        # hunt_missing отдаёт пары (класс, jar'ы): дальше работаем с именами классов,
+        # иначе появлялось AttributeError: 'tuple' object has no attribute 'rsplit'
+        missing_names = [k for k, _ in missing] if missing and isinstance(missing[0], tuple) else list(missing)
+        for path, _owners in found_relocations(plug, f, missing_names):
             log.append(f"- `{f}`: `{path}` найден под чужим пакетом — переношу под нужное имя")
-        if not missing:
+        if not missing_names:
             continue
-        added = relocate_into(plug, f, missing, log, apply)
+        added = relocate_into(plug, f, missing_names, log, apply)
         if added and apply:
             log.append(f"  добавлено после переноса: {added} классов")
 
@@ -299,7 +318,11 @@ def repair(root: str, apply: bool) -> list[str]:
     return log
 
 
-def hunt_missing(plug: str, target: str) -> list[tuple[str, list[str]]]:
+# чиним только «свои» пакеты сборки: тянуть в плагин классы ядра/библиотек нельзя
+OWN_PREFIXES = ("t/me/bruhstudio/",)
+
+
+def hunt_missing(plug: str, target: str, prefixes: tuple[str, ...] = OWN_PREFIXES) -> list[tuple[str, list[str]]]:
     """Классы, на которые ссылается target, но которых нет ни в нём, ни в других jar."""
     with zipfile.ZipFile(os.path.join(plug, target)) as zt:
         have = set(zt.namelist())
@@ -307,7 +330,8 @@ def hunt_missing(plug: str, target: str) -> list[tuple[str, list[str]]]:
         for name in zt.namelist():
             if name.endswith(".class"):
                 refs |= class_refs(zt.read(name))
-    want = {r + ".class" for r in refs} - have
+    want = {r + ".class" for r in refs
+            if prefixes and r.startswith(prefixes)} - have
     found: dict[str, list[str]] = {}
     for f in sorted(os.listdir(plug)):
         if not f.endswith(".jar") or f == target:
