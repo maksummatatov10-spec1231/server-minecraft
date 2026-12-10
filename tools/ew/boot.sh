@@ -4,7 +4,9 @@
 set -uo pipefail
 SRV="${1:?нужен путь к серверу}"
 OUT="${2:-build}"
-EVID="$OUT/evidence"
+# третий аргумент — каталог доказательств: у каждого workflow он свой,
+# иначе кадры одного прогона подмешиваются в отчёт другого
+EVID="${3:-$OUT/evidence}"
 mkdir -p "$EVID"
 
 cd "$SRV" || exit 1

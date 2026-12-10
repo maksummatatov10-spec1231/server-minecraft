@@ -185,28 +185,28 @@ jobs:
           echo "корень сборки: $SRV"; ls "$SRV" | head -10
           # отчёт о правках — заново перед живым прогоном: файл в ветке мог остаться
           # от прошлого прогона, и по нему нельзя судить, что применено сейчас
-          python3 tools/ew/fix_bruh.py "$SRV" --apply --out build/evidence/config-fixes.md \
-            | tee build/evidence/config-fixes.log
-          MC_CACHE="$GITHUB_WORKSPACE/work/mc-client" bash tools/ew/live_pack.sh "$SRV" build/evidence 2>&1 | tee build/live.log
+          python3 tools/ew/fix_bruh.py "$SRV" --apply --out build/evidence-pack/config-fixes.md \
+            | tee build/evidence-pack/config-fixes.log
+          MC_CACHE="$GITHUB_WORKSPACE/work/mc-client" bash tools/ew/live_pack.sh "$SRV" build/evidence-pack 2>&1 | tee build/live.log
           {
-            if [ -f build/evidence/live-summary.txt ]; then cat build/evidence/live-summary.txt; fi
+            if [ -f build/evidence-pack/live-summary.txt ]; then cat build/evidence-pack/live-summary.txt; fi
             echo
             echo '```'
             grep -E "Done \(|ERROR|SEVERE|Caused by|Could not load plugin|not responded|lost connection|Disconnected|joined the game" \
-              build/evidence/boot-live-server.log 2>/dev/null | head -40 || echo "лога нет"
+              build/evidence-pack/boot-live-server.log 2>/dev/null | head -40 || echo "лога нет"
             echo
             echo "--- лог клиента (вход) ---"
             grep -aoE "Setting user|Connecting to|Environment|Loaded [0-9]+ advancements|Couldn't connect[^\"]*|Failed to connect[^\"]*|GLFW error[^\"]*|Exception[^\"]{0,120}" \
-              build/evidence/client.log 2>/dev/null | tail -20 || echo "лог клиента пуст"
+              build/evidence-pack/client.log 2>/dev/null | tail -20 || echo "лог клиента пуст"
             echo '```'
           } > /tmp/live-body.md
           { echo "### Живой прогон второй сборки (клиент 1.21.11)"; echo; cat /tmp/live-body.md; } > /tmp/live-comment.md
           { echo "# Живая проверка сборки BRUHSTUDIO"; echo;
             echo "Сервер поднят из этого же архива, в него зашёл настоящий клиент Minecraft 1.21.11"; echo;
-            cat build/evidence/live-summary.txt 2>/dev/null || echo "сводки нет"; echo;
+            cat build/evidence-pack/live-summary.txt 2>/dev/null || echo "сводки нет"; echo;
             echo '```';
             grep -E "Done \(|This server is running|Starting minecraft server version|joined the game" \
-              build/evidence/boot-live-server.log 2>/dev/null | head -10;
+              build/evidence-pack/boot-live-server.log 2>/dev/null | head -10;
             echo '```'; } > build/live-report.md
           gh issue comment 1 --body-file /tmp/live-comment.md || true
 
@@ -227,12 +227,12 @@ jobs:
           # доказательства живой проверки: только кадры ЭТОГО прогона и только если
           # настоящий клиент действительно вошёл в мир (иначе чужие картинки
           # выдавались за доказательство — так уже случилось один раз)
-          if grep -q "КЛИЕНТ ВОШЁЛ: да" build/evidence/live-summary.txt 2>/dev/null; then
-            gh release upload bruhstudio build/evidence/client-01-spawn.png \
-              build/evidence/client-02-tab.png build/evidence/client-03-clean.png \
-              build/evidence/client-04-player.png build/evidence/client-05-announce.png \
-              build/evidence/client-joined.txt --clobber || true
-            cp build/evidence/client-01-spawn.png build/screenshot.png
+          if grep -q "КЛИЕНТ ВОШЁЛ: да" build/evidence-pack/live-summary.txt 2>/dev/null; then
+            gh release upload bruhstudio build/evidence-pack/client-01-spawn.png \
+              build/evidence-pack/client-02-tab.png build/evidence-pack/client-03-clean.png \
+              build/evidence-pack/client-04-player.png build/evidence-pack/client-05-announce.png \
+              build/evidence-pack/client-joined.txt --clobber || true
+            cp build/evidence-pack/client-01-spawn.png build/screenshot.png
             gh release upload bruhstudio build/screenshot.png --clobber || true
           else
             echo "клиент не вошёл — кадры не публикую, чтобы не выдать чужие за доказательство"
@@ -242,9 +242,9 @@ jobs:
               gh release delete-asset bruhstudio "$f" -y 2>/dev/null || true
             done
           fi
-          tail -c 60000 build/evidence/boot-live-server.log > build/boot.log 2>/dev/null || true
+          tail -c 60000 build/evidence-pack/boot-live-server.log > build/boot.log 2>/dev/null || true
           gh release upload bruhstudio build/boot.log --clobber || true
-          gh release upload bruhstudio build/evidence/ping.txt build/evidence/live-summary.txt \
+          gh release upload bruhstudio build/evidence-pack/ping.txt build/evidence-pack/live-summary.txt \
             build/live-report.md --clobber || true
 
       - name: Отчёт разбора в ветку
@@ -259,19 +259,8 @@ jobs:
           # делят два workflow, и кадры одного затирали лог другого.
           # Копируем каждый раз заново: старые кадры из репозитория не должны
           # остаться рядом с новым логом.
-          rm -rf build/evidence-pack
-          mkdir -p build/evidence-pack
-          cp -a build/evidence/. build/evidence-pack/ 2>/dev/null || true
-          # кадры, снятые раньше этого прогона, не доказательство: оставляем только
-          # те, что появились вместе с client-joined.txt этого прогона
-          if [ -f build/evidence-pack/client-joined.txt ]; then
-            for f in build/evidence-pack/client-0*.png; do
-              [ -f "$f" ] || continue
-              if [ "$f" -ot build/evidence-pack/client-joined.txt ]; then rm -f "$f"; fi
-            done
-          else
-            rm -f build/evidence-pack/client-0*.png build/evidence-pack/screenshot*.png
-          fi
+          # каталог свой, у enderworld — build/evidence: раньше оба писали в один и
+          # кадры чужого сервера попадали в отчёт этой сборки
           ls build/evidence-pack | head -30
           git add -f build/evidence-pack 2>/dev/null || true
           if git diff --cached --quiet; then echo "нечего коммитить"; exit 0; fi

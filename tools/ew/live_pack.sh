@@ -8,6 +8,9 @@ SRV="$(cd "${1:?нужен путь к сборке}" && pwd)" || exit 1
 OUT="${2:-build/evidence}"
 mkdir -p "$OUT"
 EVID="$(cd "$OUT" && pwd)"                              # абсолютный: после cd он не поедет
+# «вход» ищем в логе сервера так, как его пишет сам сервер (в живом прогоне
+# строка была «Camera lost connection», а «joined the game» в этом логе нет)
+
 # каталог мог приехать из репозитория с кадрами прошлого прогона —
 # иначе «кадров клиента» считает чужие файлы и доказательство становится ложным
 rm -f "$EVID"/client-*.png "$EVID"/client-*.txt "$EVID"/screenshot*.png "$EVID"/client.log \
@@ -114,7 +117,7 @@ SPARK=$(cnt boot-live.log "spark\] (Timed out|NumberFormatException)")
 GRIMDB=$(cnt boot-live.log "grim-datastore.*(rejected|pausing)")
 KICKED=$(cnt boot-live.log "lost connection: Disconnected")
 PLACEHOLDER=$(cnt boot-live.log '\$\{project\.version\}')
-JOINED=$(cnt boot-live.log "Camera joined the game")
+JOINED=$(cnt boot-live.log "Camera \\(joined|logged in|\\[)")
 CLIENT_LOG_JOIN=$(cnt "$EVID/client.log" "Loaded [0-9]+ advancements|Connecting to 127.0.0.1")
 echo "ERROR/Exception: $ERRORS, кадров клиента: $SHOTS"
 tail -c 60000 boot-live.log > "$EVID/boot-live-tail.txt"

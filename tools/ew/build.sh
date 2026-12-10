@@ -75,7 +75,7 @@ log "5/8 проверка конфигов"
 python3 "$ROOT/tools/ew/check_yaml.py" "$SRV" "$OUT/evidence/yaml.txt"
 
 log "6/8 запуск сервера (Purpur) + ping"
-bash "$ROOT/tools/ew/boot.sh" "$SRV" "$OUT" || echo "boot завершился с ошибкой"
+bash "$ROOT/tools/ew/boot.sh" "$SRV" "$OUT" "$OUT/evidence" || echo "boot завершился с ошибкой"
 
 if [ -f "$OUT/evidence/.server-alive" ] && command -v Xvfb >/dev/null 2>&1; then
   log "6b/8 живой клиент Minecraft на виртуальном экране"
