@@ -243,19 +243,18 @@ def repair(root: str, apply: bool) -> list[str]:
             continue
         if not found:
             continue
-        # hunt_missing(F) = классы, которых нет в F: и «добор» недостающего, и
-        # «поиск дублей» — это разные вещи. Добавляем только то, что реально
-        # отсутствует: иначе чужой плагин получает копии классов из других jar
+        # Копировать классы между плагинами нельзя: сборка — это набор плагинов
+        # одного автора с общими пакетами, и подмешивание чужих версий ломает
+        # инициализацию (BMenu API is not enabled, zip file closed). Только отчёт.
         with zipfile.ZipFile(os.path.join(plug, f)) as _z:
             have = set(_z.namelist())
         need = [k for k, _ in found if k not in have]
         if not need:
             continue
-        found = [(k, v) for k, v in found if k in need]
-        log.append(f"- `{f}`: нашёл ещё {len(need)} нужных классов в других jar "
-                   f"(например `{need[0]}`), дополняю")
-        if not apply:
-            continue
+        log.append(f"- `{f}`: ссылается на {len(need)} классов, которых нет внутри "
+                   f"(например `{need[0]}`) — они есть в других jar сборки; "
+                   f"копирование между плагинами не делаю, чтобы не сломать инициализацию")
+        continue
         src = os.path.join(plug, f)
         tmp = src + ".tmp"
         with zipfile.ZipFile(src) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
@@ -283,11 +282,10 @@ def repair(root: str, apply: bool) -> list[str]:
         # hunt_missing отдаёт пары (класс, jar'ы): дальше работаем с именами классов,
         # иначе появлялось AttributeError: 'tuple' object has no attribute 'rsplit'
         missing_names = [k for k, _ in missing] if missing and isinstance(missing[0], tuple) else list(missing)
-        for path, _owners in found_relocations(plug, f, missing_names):
-            log.append(f"- `{f}`: `{path}` найден под чужим пакетом — переношу под нужное имя")
-        if not missing_names:
-            continue
-        added = relocate_into(plug, f, missing_names, log, apply)
+        for path, (src_jar, _src_path) in found_relocations(plug, f, missing_names):
+            log.append(f"- `{f}`: `{path}` лежит в `{src_jar}` под другим пакетом — "
+                       f"перенос не делаю (ломает загрузку плагинов)")
+        added = 0
         if added and apply:
             log.append(f"  добавлено после переноса: {added} классов")
 
