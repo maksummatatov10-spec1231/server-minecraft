@@ -1,4 +1,4 @@
-- Done: 1 (Done (75.738s))
+- Done: 1 (Done (57.600s))
 - ERROR/SEVERE/Exception: 0
 - Watchdog thread dump: 0
 - spark (Timed out / NaN): 0

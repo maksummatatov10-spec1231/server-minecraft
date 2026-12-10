@@ -1,5 +1,5 @@
 {
-  "root": "/home/runner/work/server-minecraft/server-minecraft/work/BRUH/EnderWorld/EnderWorld/EnderWorld/EnderWorld/EnderWorld/EnderWorld/EnderWorld/EnderWorld/EnderWorld",
+  "root": "/home/runner/work/server-minecraft/server-minecraft/work/BRUH/EnderWorld",
   "core": {
     "file": "server.jar",
     "size": 83953995,
@@ -988,8 +988,8 @@
     "rcon.password": "",
     "rcon.port": "25565",
     "region-file-compression": "deflate",
-    "require-resource-pack": "true",
-    "resource-pack": "https\\://www.dropbox.com/scl/fi/angw7vsk77zkcgvbeiwwz/FunTime-resource-pack-free-winter.zip?rlkey\\=uc6jleokjbr3z57659zas1vub&st\\=1z9vb3iu&dl\\=1",
+    "require-resource-pack": "false",
+    "resource-pack": "",
     "resource-pack-id": "13d4efc2-a4bd-495f-b7ad-15df2aa9d22a",
     "resource-pack-prompt": "{\"text\"\\:\"Установите ресурспак, чтобы играть на FunTime\"}",
     "resource-pack-sha1": "47c75eeebd519bd68286a779ab72c0cd1201c562",

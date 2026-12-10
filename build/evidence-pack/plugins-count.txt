@@ -1,3 +1,3 @@
-[00:29:21 INFO]: [PluginInitializerManager] Initialized 86 plugins
-[00:29:21 INFO]: [PluginInitializerManager] Paper plugins (2):
-[00:29:21 INFO]: [PluginInitializerManager] Bukkit plugins (84):
+[00:46:20 INFO]: [PluginInitializerManager] Initialized 86 plugins
+[00:46:20 INFO]: [PluginInitializerManager] Paper plugins (2):
+[00:46:20 INFO]: [PluginInitializerManager] Bukkit plugins (84):
