@@ -1,5 +1,5 @@
-- Done: 1 (Done (76.827s))
-- ERROR/SEVERE/Exception: 0
+- Done: 1 (Done (61.704s))
+- ERROR/SEVERE/Exception: 1
 - Watchdog thread dump: 0
 - spark (Timed out / NaN): 0
 - grim-datastore (ownership rejected): 0
@@ -9,3 +9,4 @@
 - клиент дошёл до мира (его лог): 3
 - КЛИЕНТ ВОШЁЛ: да
 - кадров клиента: 5
+- heap живого прогона: 1536 МБ (сборка рассчитана на 1–2 ГБ)
