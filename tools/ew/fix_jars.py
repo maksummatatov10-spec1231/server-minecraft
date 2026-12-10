@@ -252,11 +252,11 @@ def repair(root: str, apply: bool) -> list[str]:
         if not need:
             continue
         srcs = sorted({p for k, ps in found if k in need for p in ps})
-        log.append(f"- `{f}`: {len(need)} классов нет внутри, они есть в "
+        log.append(f"- `{f}`: {len(need)} классов нет внутри, есть в "
                    f"{', '.join(f'`{p}`' for p in srcs[:4])}"
-                   f"{' и др.' if len(srcs) > 4 else ''} — "
-                   f"перенос не делаю: плагины делят общий пакет и подмена классов "
-                   f"ломает инициализацию (проверено: 62 ошибки, zip file closed)")
+                   f"{' и др.' if len(srcs) > 4 else ''} — копирование между плагинами "
+                   f"не делаю: общий пакет `t/me/bruhstudio` и подмена классов ломает "
+                   f"инициализацию (проверено: 62 ошибки, `zip file closed`)")
         continue
         src = os.path.join(plug, f)
         tmp = src + ".tmp"
@@ -286,16 +286,19 @@ def repair(root: str, apply: bool) -> list[str]:
         # иначе появлялось AttributeError: 'tuple' object has no attribute 'rsplit'
         missing_names = [k for k, _ in missing] if missing and isinstance(missing[0], tuple) else list(missing)
         relocs = found_relocations(plug, f, missing_names)
-        if relocs:
-            # в отчёт — только число: детали по каждому классу не нужны и раздувают файл
-            owners_by_jar: dict[str, int] = {}
-            for _path, (src_jar, _src_path) in relocs:
-                owners_by_jar[src_jar] = owners_by_jar.get(src_jar, 0) + 1
-            top = sorted(owners_by_jar.items(), key=lambda kv: -kv[1])[:3]
+        # Совпадение по простому имени — не «чужой пакет»: у сборки общий пакет
+        # t/me/bruhstudio, и почти каждый класс есть в нескольких плагинах.
+        # Поэтому показываем только случаи, где путь внутри jar реально другой.
+        foreign = [(path, src) for path, src in relocs if src[1] != path]
+        if foreign:
+            jars: dict[str, int] = {}
+            for _path, (src_jar, _src_path) in foreign:
+                jars[src_jar] = jars.get(src_jar, 0) + 1
+            top = sorted(jars.items(), key=lambda kv: -kv[1])[:3]
             pairs = ", ".join(f"`{j}` — {n}" for j, n in top)
-            log.append(f"- `{f}`: {len(relocs)} классов с такими именами есть в чужих jar "
-                       f"({pairs}{' и др.' if len(owners_by_jar) > 3 else ''}); "
-                       f"подмену не делаю — одноимённый класс с другим содержимым ломает загрузку")
+            log.append(f"- `{f}`: {len(foreign)} классов лежат в чужих jar под другим путём "
+                       f"({pairs}{' и др.' if len(jars) > 3 else ''}) — перенос под нужное имя "
+                       f"не делаю: одноимённый класс с другим содержимым ломает загрузку")
         added = 0
         if added and apply:
             log.append(f"  добавлено после переноса: {added} классов")
