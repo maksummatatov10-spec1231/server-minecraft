@@ -1,5 +1,5 @@
-- Done: 1 (Done (43.815s))
-- ERROR/SEVERE/Exception: 62
+- Done: 1 (Done (58.711s))
+- ERROR/SEVERE/Exception: 0
 - Watchdog thread dump: 0
 - spark (Timed out / NaN): 0
 - grim-datastore (ownership rejected): 0
