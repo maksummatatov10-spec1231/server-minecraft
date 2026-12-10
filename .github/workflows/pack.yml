@@ -216,7 +216,15 @@ jobs:
               build/evidence-pack/client.log 2>/dev/null | tail -20 || echo "лог клиента пуст"
             echo '```'
           } > /tmp/live-body.md
-          { echo "### Живой прогон второй сборки (клиент 1.21.11)"; echo; cat /tmp/live-body.md; } > /tmp/live-comment.md
+          {
+            echo "### Живой прогон второй сборки (клиент 1.21.11)"; echo; cat /tmp/live-body.md; echo
+            echo "### Что исправлено в конфигах"; echo
+            sed -n '1,40p' build/bruh/config-patches.md 2>/dev/null || echo "отчёта нет"; echo
+            echo "### Правки по логу"; echo
+            sed -n '1,40p' build/bruh/log-fixes.md 2>/dev/null || echo "отчёта нет"; echo
+            echo "### Jar-файлы: что перенесено, что намеренно не трогали"; echo
+            sed -n '1,12p' build/bruh/jar-fixes.md 2>/dev/null || echo "отчёта нет"
+          } > /tmp/live-comment.md
           { echo "# Живая проверка сборки BRUHSTUDIO"; echo;
             echo "Сервер поднят из этого же архива, в него зашёл настоящий клиент Minecraft 1.21.11"; echo;
             cat build/evidence-pack/live-summary.txt 2>/dev/null || echo "сводки нет"; echo;
