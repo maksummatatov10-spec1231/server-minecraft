@@ -245,8 +245,10 @@ def repair(root: str, apply: bool) -> list[str]:
         with zipfile.ZipFile(src) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
             for it in zin.infolist():
                 zout.writestr(it, zin.read(it.filename))
-            for path, owners in found:
-                src_jar = os.path.join(plug, owners[0])
+            # имя owners нельзя переиспользовать: это словарь «пакет → jar'ы»,
+            # который нужен ниже (было AttributeError: 'tuple' has no 'rsplit')
+            for path, providers in found:
+                src_jar = os.path.join(plug, providers[0])
                 try:
                     with zipfile.ZipFile(src_jar) as zp:
                         zout.writestr(path, zp.read(path))
