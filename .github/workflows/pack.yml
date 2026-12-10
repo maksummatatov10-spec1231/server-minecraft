@@ -136,7 +136,9 @@ jobs:
       - name: Правка конфигов
         continue-on-error: true
         run: |
-          if [ -z "${ROOT:-}" ] || [ ! -d "$ROOT" ]; then exit 0; fi
+          if [ -z "${ROOT:-}" ] || [ ! -d "$ROOT" ]; then echo "корень не найден — правки пропущены"; exit 0; fi
+          # видно в логе: правки должны применяться именно к этой папке
+          echo "ROOT=$ROOT, jar'ов в plugins: $(ls "$ROOT/plugins"/*.jar 2>/dev/null | wc -l)"
           python3 tools/ew/patch_bruh.py "$ROOT" --apply --out build/bruh/config-patches.md | tee build/bruh-patch.log
           python3 tools/ew/fix_bruh.py "$ROOT" --apply --out build/bruh/log-fixes.md | tee build/bruh-logfix.log
           # HikariCP нужна модулю «тайник удачи»: она уже есть внутри Chatty.jar

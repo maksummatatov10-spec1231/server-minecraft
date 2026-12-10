@@ -29,11 +29,22 @@ SIGN = ("META-INF/MANIFEST.MF",)
 
 
 def plugins_dir(root: str) -> str | None:
-    for d in (os.path.join(root, "plugins"), *[os.path.join(root, x, "plugins")
-                                               for x in os.listdir(root) if os.path.isdir(os.path.join(root, x))]):
-        if os.path.isdir(d):
+    """Папка plugins с jar'ами. Пустую копию (вложенные EnderWorld/...) не берём:
+    в архиве их несколько, и ремонт уходил в пустышку ("папки plugins нет")."""
+    cands = [os.path.join(root, "plugins")]
+    try:
+        cands += [os.path.join(root, x, "plugins")
+                  for x in sorted(os.listdir(root)) if os.path.isdir(os.path.join(root, x))]
+    except OSError:
+        pass
+    fallback = None
+    for d in cands:
+        if not os.path.isdir(d):
+            continue
+        if any(n.endswith(".jar") for n in os.listdir(d)):
             return d
-    return None
+        fallback = fallback or d
+    return fallback
 
 
 def read_simpleyml(text: str) -> dict:

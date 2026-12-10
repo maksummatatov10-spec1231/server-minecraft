@@ -283,7 +283,33 @@ def main(argv=None) -> int:
                 text0 = text0[:m.start()] + f"{m.group(1)}generator: null" + text0[m.end():]
                 open(p, "w", encoding="utf-8", newline="").write(text0)
 
-    text = "# Правки по логу запуска\n\n" + ("\n".join(log) if log else "- всё уже соответствует")
+    # итоговое состояние ключевых настроек: при повторном прогоне правок нет,
+    # и отчёт иначе выглядит пустым, хотя сборка настроена правильно
+    state = []
+    props_text = open(props, encoding="utf-8", errors="replace").read() if os.path.exists(props) else ""
+    for key in ("server-port", "online-mode", "pause-when-empty-seconds", "max-tick-time",
+                "require-resource-pack", "resource-pack", "enforce-secure-profile"):
+        m = re.search(rf"(?m)^{re.escape(key)}=(.*)$", props_text)
+        if m:
+            state.append(f"  - `{key}={m.group(1).strip() or '(пусто)'}`")
+    pg = os.path.join(root, "config/paper-global.yml")
+    if os.path.exists(pg):
+        t = open(pg, encoding="utf-8", errors="replace").read()
+        m = re.search(r"(?ms)^proxies:.*?(?=^\S|\Z)", t)
+        if m:
+            v = re.search(r"(?m)^\s+velocity:\s*\r?\n\s+enabled:\s*(\S+)", m.group(0))
+            if v:
+                state.append(f"  - `proxies.velocity.enabled={v.group(1)}`")
+    bk = os.path.join(root, "bukkit.yml")
+    if os.path.exists(bk):
+        t = open(bk, encoding="utf-8", errors="replace").read()
+        m = re.search(r"(?m)^\s+generator:\s*(\S+)", t)
+        if m:
+            state.append(f"  - `bukkit.yml генератор мира={m.group(1)}`")
+
+    text = "# Правки по логу запуска\n\n" + ("\n".join(log) if log else "- новых правок не потребовалось: сборка уже настроена")
+    if state:
+        text += "\n\n## Итоговое состояние\n\n" + "\n".join(state)
     if a.out:
         os.makedirs(os.path.dirname(os.path.abspath(a.out)) or ".", exist_ok=True)
         open(a.out, "w", encoding="utf-8").write(text + "\n")
