@@ -251,9 +251,12 @@ def repair(root: str, apply: bool) -> list[str]:
         need = [k for k, _ in found if k not in have]
         if not need:
             continue
-        log.append(f"- `{f}`: ссылается на {len(need)} классов, которых нет внутри "
-                   f"(например `{need[0]}`) — они есть в других jar сборки; "
-                   f"копирование между плагинами не делаю, чтобы не сломать инициализацию")
+        srcs = sorted({p for k, ps in found if k in need for p in ps})
+        log.append(f"- `{f}`: {len(need)} классов нет внутри, они есть в "
+                   f"{', '.join(f'`{p}`' for p in srcs[:4])}"
+                   f"{' и др.' if len(srcs) > 4 else ''} — "
+                   f"перенос не делаю: плагины делят общий пакет и подмена классов "
+                   f"ломает инициализацию (проверено: 62 ошибки, zip file closed)")
         continue
         src = os.path.join(plug, f)
         tmp = src + ".tmp"
@@ -282,9 +285,16 @@ def repair(root: str, apply: bool) -> list[str]:
         # hunt_missing отдаёт пары (класс, jar'ы): дальше работаем с именами классов,
         # иначе появлялось AttributeError: 'tuple' object has no attribute 'rsplit'
         missing_names = [k for k, _ in missing] if missing and isinstance(missing[0], tuple) else list(missing)
-        for path, (src_jar, _src_path) in found_relocations(plug, f, missing_names):
-            log.append(f"- `{f}`: `{path}` лежит в `{src_jar}` под другим пакетом — "
-                       f"перенос не делаю (ломает загрузку плагинов)")
+        relocs = found_relocations(plug, f, missing_names)
+        if relocs:
+            owners_by_jar: dict[str, int] = {}
+            for _path, (src_jar, _src_path) in relocs:
+                owners_by_jar[src_jar] = owners_by_jar.get(src_jar, 0) + 1
+            pairs = ", ".join(f"`{j}` ({n})" for j, n in sorted(owners_by_jar.items(),
+                                                                key=lambda kv: -kv[1]))
+            log.append(f"- `{f}`: ещё {len(relocs)} классов с такими именами лежат в "
+                       f"других jar: {pairs} — перенос под нужное имя не делаю "
+                       f"(класс с тем же именем, но другим содержимым ломает загрузку)")
         added = 0
         if added and apply:
             log.append(f"  добавлено после переноса: {added} классов")

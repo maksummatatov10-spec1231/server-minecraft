@@ -142,6 +142,8 @@ jobs:
           python3 tools/ew/patch_bruh.py "$ROOT" --apply --out build/bruh/config-patches.md | tee build/bruh-patch.log
           python3 tools/ew/fix_bruh.py "$ROOT" --apply --out build/bruh/log-fixes.md | tee build/bruh-logfix.log
           # HikariCP нужна модулю «тайник удачи»: она уже есть внутри Chatty.jar
+          # отчёт не должен накапливаться между прогонами (--append пишет в файл из ветки)
+          rm -f build/bruh/jar-fixes.md
           # (если внешняя загрузка сработала, сначала подставляем свежую 5.1.0)
           if [ -s work/HikariCP.jar ]; then
             python3 tools/ew/fix_jars.py "$ROOT" --add-lib \
