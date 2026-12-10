@@ -91,55 +91,75 @@ jobs:
           ls -lh work/pack.zip
           sha256sum work/pack.zip | tee build/pack.sha256
 
-      - name: Распаковать и разобрать
+      - name: Распаковать и найти настоящий корень сборки
         run: |
           if [ ! -f work/pack.zip ]; then echo "архива нет"; exit 0; fi
           if ! unzip -tq work/pack.zip >/dev/null 2>&1; then echo "архив битый — разбор пропущен"; exit 0; fi
+          rm -rf work/BRUH
           python3 tools/ew/analyze_pack.py unpack work/pack.zip work/BRUH
-          python3 tools/ew/analyze_pack.py analyze work/BRUH --out build/bruh | tee build/bruh.log
+          # В архиве несколько копий server.properties (вложенные EnderWorld/...),
+          # причём пустые. Корень — тот, где есть непустая папка plugins.
+          ROOT=""
+          while IFS= read -r p; do
+            d=$(dirname "$p")
+            if [ -d "$d/plugins" ] && [ -n "$(ls -A "$d/plugins" 2>/dev/null)" ]; then ROOT="$d"; break; fi
+          done < <(find work/BRUH -name server.properties -not -path "*/_backup/*" | sort)
+          if [ -z "$ROOT" ]; then
+            # архив может быть без обёртки: корень = первый каталог с plugins
+            ROOT=$(find work/BRUH -maxdepth 3 -type d -name plugins -not -path "*/_backup/*" | head -1 | xargs -r dirname)
+          fi
+          if [ -z "$ROOT" ]; then echo "корень сборки не найден"; find work/BRUH -maxdepth 3 -type d | head -20; exit 0; fi
+          ROOT="$(cd "$ROOT" && pwd)"
+          echo "ROOT=$ROOT" >> "$GITHUB_ENV"
+          echo "корень сборки: $ROOT"
+          ls "$ROOT" | head -10
+          echo "плагинов: $(ls "$ROOT/plugins"/*.jar 2>/dev/null | wc -l)"
+
+      - name: Разобрать сборку
+        env:
+          ROOT: ${{ env.ROOT }}
+        run: |
+          if [ -z "${ROOT:-}" ]; then echo "корня нет"; exit 0; fi
+          python3 tools/ew/analyze_pack.py analyze "$ROOT" --out build/bruh | tee build/bruh.log
 
       - name: Проверить YAML во всех конфигах
         run: |
-          if [ ! -d work/BRUH ]; then exit 0; fi
-          python3 tools/ew/check_yaml.py work/BRUH build/bruh-yaml.txt || true
+          if [ -z "${ROOT:-}" ] || [ ! -d "$ROOT" ]; then exit 0; fi
+          python3 tools/ew/check_yaml.py "$ROOT" build/bruh-yaml.txt || true
 
       - name: Аудит плагинов и конфигов
         continue-on-error: true
         run: |
-          if [ ! -d work/BRUH ]; then echo "сборки нет"; exit 0; fi
-          python3 tools/ew/audit_pack.py work/BRUH --out build/bruh | tee build/bruh-audit.log
+          if [ -z "${ROOT:-}" ] || [ ! -d "$ROOT" ]; then echo "сборки нет"; exit 0; fi
+          python3 tools/ew/audit_pack.py "$ROOT" --out build/bruh | tee build/bruh-audit.log
 
       - name: Правка конфигов
         continue-on-error: true
         run: |
-          if [ ! -d work/BRUH ]; then exit 0; fi
-          python3 tools/ew/patch_bruh.py work/BRUH --apply --out build/bruh/config-patches.md | tee build/bruh-patch.log
-          python3 tools/ew/fix_bruh.py work/BRUH --apply --out build/bruh/log-fixes.md | tee build/bruh-logfix.log
+          if [ -z "${ROOT:-}" ] || [ ! -d "$ROOT" ]; then exit 0; fi
+          python3 tools/ew/patch_bruh.py "$ROOT" --apply --out build/bruh/config-patches.md | tee build/bruh-patch.log
+          python3 tools/ew/fix_bruh.py "$ROOT" --apply --out build/bruh/log-fixes.md | tee build/bruh-logfix.log
           # HikariCP нужна модулю «тайник удачи»: она уже есть внутри Chatty.jar
           # (если внешняя загрузка сработала, сначала подставляем свежую 5.1.0)
           if [ -s work/HikariCP.jar ]; then
-            python3 tools/ew/fix_jars.py work/BRUH --add-lib \
+            python3 tools/ew/fix_jars.py "$ROOT" --add-lib \
               "com/zaxxer/hikari:/tmp/hikari:t.me.bruhstudio.bruhfunutils.stashfortune.libs.hikari:work/HikariCP.jar:BruhFunUtils.jar" \
               --out build/bruh/jar-fixes.md | tee build/bruh-jarfix.log
           else
-            python3 tools/ew/fix_jars.py work/BRUH --bundle \
+            python3 tools/ew/fix_jars.py "$ROOT" --bundle \
               "Chatty.jar:ru/brikster/chatty/shaded/com/zaxxer/hikari:t.me.bruhstudio.bruhfunutils.stashfortune.libs.hikari:BruhFunUtils.jar" \
               --apply --out build/bruh/jar-fixes.md | tee build/bruh-jarfix.log
           fi
-          python3 tools/ew/fix_jars.py work/BRUH --apply --out build/bruh/jar-fixes.md | tee -a build/bruh-jarfix.log
-          python3 tools/ew/fix_jars.py work/BRUH --report-missing > build/bruh/missing-classes.txt 2>&1 || true
-          python3 tools/ew/audit_pack.py work/BRUH --out build/bruh >/dev/null || true
+          python3 tools/ew/fix_jars.py "$ROOT" --apply --out build/bruh/jar-fixes.md | tee -a build/bruh-jarfix.log
+          python3 tools/ew/fix_jars.py "$ROOT" --report-missing > build/bruh/missing-classes.txt 2>&1 || true
+          python3 tools/ew/audit_pack.py "$ROOT" --out build/bruh >/dev/null || true
 
       - name: Собрать архив исправленной сборки
         continue-on-error: true
         run: |
-          if [ ! -d work/BRUH ]; then echo "нечего упаковывать"; exit 0; fi
-          # архив — всегда корень BRUH: в прошлых прогонах в него попадала
-          # вложенная пустая копия с одним server.properties
-          ROOTDIR=$(find work/BRUH -maxdepth 2 -name plugins -type d -not -path "*/_backup/*" | head -1)
-          if [ -n "$ROOTDIR" ]; then ROOTDIR=$(dirname "$ROOTDIR"); else ROOTDIR=work/BRUH; fi
-          echo "упаковываю: $ROOTDIR"
-          python3 tools/ew/pack.py "$ROOTDIR" build/BRUHSTUDIO-patched.zip | tee build/pack-zip.log
+          if [ -z "${ROOT:-}" ] || [ ! -d "$ROOT" ]; then echo "нечего упаковывать"; exit 0; fi
+          echo "упаковываю: $ROOT"
+          python3 tools/ew/pack.py "$ROOT" build/BRUHSTUDIO-patched.zip | tee build/pack-zip.log
 
       - name: Сохранить отчёт
         if: always()
@@ -171,17 +191,8 @@ jobs:
           EW_CLIENT_JAVA: ${{ env.JAVA_HOME_21_X64 }}
           EW_SERVER_JAVA: ${{ env.JAVA_HOME_21_X64 }}/bin/java
         run: |
-          if [ ! -d work/BRUH ]; then echo "сборки нет"; exit 0; fi
-          # корень — где лежат И server.properties, И непустая папка plugins:
-          # в архиве есть вложенные пустые копии (EnderWorld/EnderWorld/...),
-          # и find брал первую из них — живой тест шёл не по той сборке
-          SRV=""
-          while IFS= read -r p; do
-            d=$(dirname "$p")
-            if [ -d "$d/plugins" ] && [ -n "$(ls -A "$d/plugins" 2>/dev/null)" ]; then SRV="$d"; break; fi
-          done < <(find work/BRUH -name server.properties -not -path "*/_backup/*" | sort)
-          if [ -z "$SRV" ]; then echo "корень сборки не найден"; find work/BRUH -maxdepth 3 -type d | head -20; exit 0; fi
-          SRV="$(cd "$SRV" && pwd)"
+          if [ -z "${ROOT:-}" ] || [ ! -d "$ROOT" ]; then echo "корень сборки не найден"; exit 0; fi
+          SRV="$ROOT"
           echo "корень сборки: $SRV"; ls "$SRV" | head -10
           # отчёт о правках — заново перед живым прогоном: файл в ветке мог остаться
           # от прошлого прогона, и по нему нельзя судить, что применено сейчас
