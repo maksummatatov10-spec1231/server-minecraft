@@ -123,7 +123,10 @@ cp boot-live.log "$EVID/boot-live-server.log" 2>/dev/null || true
 
 # счётчики: grep -c всегда печатает ровно одно число (иначе в сводку попадали
 # многозначные «0\n0» от `|| echo 0` и доказательство становилось нечитаемым)
-cnt() { local f="$1"; shift; if [ -f "$f" ]; then grep -cE "$@" "$f" 2>/dev/null | head -1; else echo 0; fi; }
+# ошибки считаем, но не считаем «ошибкой сервера» его же проверки обновлений
+# (packetevents безусловно дёргает api.github.com и получает 403 в CI)
+cnt() { local f="$1"; shift; if [ -f "$f" ]; then grep -E "$@" "$f" 2>/dev/null \
+  | grep -vE "Failed to check for updates|api.github.com/repos.*releases/latest" | wc -l; else echo 0; fi; }
 [ -f "$EVID/client-fail.png" ] && mv "$EVID/client-fail.png" "$EVID/client-fail-final.png"
 SUCCESS_SHOTS=$(ls "$EVID"/client-0*.png 2>/dev/null | wc -l | tr -d ' ')
 ERRORS=$(cnt boot-live.log "ERROR|SEVERE|Exception")

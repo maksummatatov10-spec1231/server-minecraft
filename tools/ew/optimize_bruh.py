@@ -32,7 +32,7 @@ JVM_FLAGS = (
     "-XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90 "
     "-XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 "
     "-XX:MaxTenuringThreshold=1 -XX:+PerfDisableSharedMem "
-    "-XX:OmitStackTraceInFastThrow -Dfile.encoding=UTF-8"
+    "-XX:+OmitStackTraceInFastThrow -Dfile.encoding=UTF-8"
 )
 
 START_SH = """#!/usr/bin/env bash
