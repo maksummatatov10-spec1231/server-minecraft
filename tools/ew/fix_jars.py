@@ -77,7 +77,7 @@ def jar_plugin_yml(z: zipfile.ZipFile) -> tuple[str, str] | tuple[None, None]:
     return None, None
 
 
-def scan(plug: str) -> tuple[list[dict], dict[str, list[str]]]:
+def scan(plug: str, log: list[str] | None = None) -> tuple[list[dict], dict[str, list[str]]]:
     info, owners = [], {}
     for f in sorted(os.listdir(plug)):
         if not f.endswith(".jar"):
@@ -96,8 +96,12 @@ def scan(plug: str) -> tuple[list[dict], dict[str, list[str]]]:
                 for name in z.namelist():
                     if name.endswith(".class") and name.startswith("t/me/bruhstudio/"):
                         owners.setdefault(name.rsplit("/", 1)[0], []).append(f)
-        except (zipfile.BadZipFile, OSError):
+        except (zipfile.BadZipFile, OSError) as ex:
             info.append({"file": f, "meta": {}, "libraries": [], "yml_name": None})
+            if log is not None:
+                # в архиве пака есть jar'ы, которые не читаются как zip целиком
+                # (FancyNpcs, Overlapped entries) — это не повод падать
+                log.append(f"- `{f}`: jar не читается ({type(ex).__name__}) — пропускаю")
     return info, owners
 
 
@@ -167,7 +171,7 @@ def repair(root: str, apply: bool) -> list[str]:
         return ["папки plugins нет — нечего чинить"]
     log: list[str] = []
     repaired: set[str] = set()
-    info, owners = scan(plug)
+    info, owners = scan(plug, log)
 
     for item in info:
         if not item["libraries"]:
@@ -583,7 +587,12 @@ def main(argv=None) -> int:
         prelog.append(f"- `{target}`: добавлено {n} классов из `{os.path.basename(libjar)}` "
                       f"(`{old}` → `{new_pkg}`)")
 
-    log = prelog + repair(a.root, a.apply)
+    try:
+        repaired = repair(a.root, a.apply)
+    except Exception as ex:  # noqa: BLE001 — один битый jar не должен обрывать отчёт
+        repaired = [f"- ремонт прерван на {type(ex).__name__}: {ex}",
+                    "- что успело примениться — в списках выше; повтори запуск"]
+    log = prelog + repaired
     head = "# Ремонт jar'ов" + ("" if a.apply else " (пробный прогон, без записи)")
     for line in prelog:
         print(line)
