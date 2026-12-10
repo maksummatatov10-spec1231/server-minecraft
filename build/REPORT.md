@@ -2,7 +2,7 @@
 
 ## Сервер поднялся
 
-- Done (53.720s)
+- Done (55.479s)
 - ядро: `Purpur 1.21.11-2568-HEAD@f57bd86 (2026-04-04T22:25:54Z) for Minecraft 1.21.11`
 - `Starting minecraft server version 1.21.11`
 - версия по ping: **Purpur 1.21.11**, protocol `774`
@@ -77,7 +77,7 @@ ARM-TnT  AdvancedPortals  AutoMine  AxShulkers  BeastLib  BeastWithdraw  BetterT
 
 ## Архив
 
-`6d2287578d12d0ed7b00d1074ea45cf247b87501a78fc3b435007cd7b6922694  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
+`38ee2265688c34936b1618e461e33644b09c22740c5355b6a267f57d13e53b4e  /home/runner/work/server-minecraft/server-minecraft/build/EnderWorld-1.21.11.zip`
 
 
 ## Скриншоты
