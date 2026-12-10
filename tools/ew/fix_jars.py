@@ -287,14 +287,15 @@ def repair(root: str, apply: bool) -> list[str]:
         missing_names = [k for k, _ in missing] if missing and isinstance(missing[0], tuple) else list(missing)
         relocs = found_relocations(plug, f, missing_names)
         if relocs:
+            # в отчёт — только число: детали по каждому классу не нужны и раздувают файл
             owners_by_jar: dict[str, int] = {}
             for _path, (src_jar, _src_path) in relocs:
                 owners_by_jar[src_jar] = owners_by_jar.get(src_jar, 0) + 1
-            pairs = ", ".join(f"`{j}` ({n})" for j, n in sorted(owners_by_jar.items(),
-                                                                key=lambda kv: -kv[1]))
-            log.append(f"- `{f}`: ещё {len(relocs)} классов с такими именами лежат в "
-                       f"других jar: {pairs} — перенос под нужное имя не делаю "
-                       f"(класс с тем же именем, но другим содержимым ломает загрузку)")
+            top = sorted(owners_by_jar.items(), key=lambda kv: -kv[1])[:3]
+            pairs = ", ".join(f"`{j}` — {n}" for j, n in top)
+            log.append(f"- `{f}`: {len(relocs)} классов с такими именами есть в чужих jar "
+                       f"({pairs}{' и др.' if len(owners_by_jar) > 3 else ''}); "
+                       f"подмену не делаю — одноимённый класс с другим содержимым ломает загрузку")
         added = 0
         if added and apply:
             log.append(f"  добавлено после переноса: {added} классов")
@@ -633,13 +634,21 @@ def main(argv=None) -> int:
     text = head + "\n\n" + ("\n".join(log) if log else "- всё в порядке: битых `libraries` нет")
     if a.out:
         os.makedirs(os.path.dirname(os.path.abspath(a.out)) or ".", exist_ok=True)
-        # отчёт шага --bundle не должен теряться: он идёт первым, но `--apply`
-        # в том же прогоне пишет остальной отчёт. Дописываем, а не затираем.
-        mode = "a" if (a.bundle or a.add_lib or getattr(a, "append", False)) else "w"
-        with open(a.out, mode, encoding="utf-8") as f:
-            if mode == "a":
+        # Шаги идут подряд (--bundle, затем --apply --append) и пишут один файл.
+        # Строки, уже записанные прошлым шагом, повторно не добавляем — иначе
+        # отчёт дублируется и пухнет.
+        seen = set()
+        if a.append and os.path.exists(a.out):
+            with open(a.out, encoding="utf-8") as f:
+                seen = {ln.strip() for ln in f if ln.strip()}
+        lines = [ln for ln in text.split("\n") if ln.strip() and ln.strip() not in seen]
+        if not lines:
+            print(text)
+            return 0
+        with open(a.out, "a" if a.append else "w", encoding="utf-8") as f:
+            if a.append:
                 f.write("\n")
-            f.write(text + "\n")
+            f.write("\n".join(lines) + "\n")
     print(text)
     return 0
 
