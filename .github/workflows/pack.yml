@@ -24,6 +24,12 @@ permissions:
   contents: write
   issues: write
 
+# оптимизированная сборка публикуется ОТДЕЛЬНЫМ релизом: старый bruhstudio
+# остаётся на месте, чтобы можно было сравнить и откатиться
+env:
+  REL: bruhstudio-optimized
+  REL_TITLE: BRUHSTUDIO V3.1 — оптимизированная (1–2 ГБ RAM)
+
 concurrency:
   group: pack
   cancel-in-progress: true
@@ -159,6 +165,35 @@ jobs:
           python3 tools/ew/fix_jars.py "$ROOT" --report-missing > build/bruh/missing-classes.txt 2>&1 || true
           python3 tools/ew/audit_pack.py "$ROOT" --out build/bruh >/dev/null || true
 
+      - name: Оптимизация под 1–2 ГБ (heap, конфиги, плагины)
+        continue-on-error: true
+        run: |
+          if [ -z "${ROOT:-}" ] || [ ! -d "$ROOT" ]; then echo "корня нет"; exit 0; fi
+          python3 tools/ew/optimize_bruh.py "$ROOT" --heap 1536 --apply \
+            --out build/bruh/optimization.md | tee build/bruh-optimize.log
+
+      - name: Проверить память живым запуском (heap 1536 МБ)
+        continue-on-error: true
+        env:
+          JAVA_HOME_21_X64: ${{ env.JAVA_HOME_21_X64 }}
+        run: |
+          if [ -z "${ROOT:-}" ] || [ ! -d "$ROOT" ]; then echo "корня нет"; exit 0; fi
+          # сервер поднимается тем же start.sh, что получит игрок: если в 1.5 ГБ
+          # не влезает — узнаём здесь, а не у пользователя на слабом ПК.
+          # Проверяем 1536, при провале — 2048 (верхняя граница «1–2 ГБ»),
+          # чтобы отчёт не был пустым при нехватке памяти ровно на 1.5 ГБ.
+          for h in 1536 2048; do
+            if python3 tools/ew/mem_check.py "$ROOT" --heap "$h" --wait 300 --settle 30 \
+                 --out "build/bruh/memory-${h}.md" | tee "build/bruh-memory-${h}.log"; then
+              cp "build/bruh/memory-${h}.md" build/bruh/memory.md
+              echo "MEM_OK ${h}"
+              break
+            fi
+            cp "build/bruh/memory-${h}.md" build/bruh/memory.md 2>/dev/null || true
+            echo "MEM_FAIL ${h}"
+          done
+          echo "MEM_CHECK_DONE"
+
       - name: Собрать архив исправленной сборки
         continue-on-error: true
         run: |
@@ -241,34 +276,35 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ ! -f build/BRUHSTUDIO-patched.zip ]; then echo "архива нет"; exit 0; fi
-          gh release view bruhstudio >/dev/null 2>&1 || \
-            gh release create bruhstudio --title "BRUHSTUDIO V3.1 (правленые конфиги)" \
-              --notes "Оригинальное ядро 1.21.11 без замены. Исправлены конфиги, удалены мёртвые папки плагинов."
-          gh release upload bruhstudio build/BRUHSTUDIO-patched.zip --clobber
-          gh release upload bruhstudio build/bruh/INVENTORY.md build/bruh/config-patches.md \
+          gh release view "$REL" >/dev/null 2>&1 || \
+            gh release create "$REL" --title "$REL_TITLE" \
+              --notes "Оригинальное ядро 1.21.11 без замены. Конфиги и плагины оптимизированы под 1–2 ГБ RAM, контент сохранён."
+          gh release upload "$REL" build/BRUHSTUDIO-patched.zip --clobber
+          gh release upload "$REL" build/bruh/INVENTORY.md build/bruh/config-patches.md \
             build/bruh/config-issues.md build/bruh/configs.zip \
-            build/bruh/jar-fixes.md build/bruh/log-fixes.md --clobber || true
+            build/bruh/jar-fixes.md build/bruh/log-fixes.md \
+            build/bruh/optimization.md build/bruh/memory.md --clobber || true
           # доказательства живой проверки: только кадры ЭТОГО прогона и только если
           # настоящий клиент действительно вошёл в мир (иначе чужие картинки
           # выдавались за доказательство — так уже случилось один раз)
           if grep -q "КЛИЕНТ ВОШЁЛ: да" build/evidence-pack/live-summary.txt 2>/dev/null; then
-            gh release upload bruhstudio build/evidence-pack/client-01-spawn.png \
+            gh release upload "$REL" build/evidence-pack/client-01-spawn.png \
               build/evidence-pack/client-02-tab.png build/evidence-pack/client-03-clean.png \
               build/evidence-pack/client-04-player.png build/evidence-pack/client-05-announce.png \
               build/evidence-pack/client-joined.txt --clobber || true
             cp build/evidence-pack/client-01-spawn.png build/screenshot.png
-            gh release upload bruhstudio build/screenshot.png --clobber || true
+            gh release upload "$REL" build/screenshot.png --clobber || true
           else
             echo "клиент не вошёл — кадры не публикую, чтобы не выдать чужие за доказательство"
             # убираем прошлые скриншоты из релиза
             for f in client-01-spawn.png client-02-tab.png client-03-clean.png \
                      client-04-player.png client-05-announce.png screenshot.png; do
-              gh release delete-asset bruhstudio "$f" -y 2>/dev/null || true
+              gh release delete-asset "$REL" "$f" -y 2>/dev/null || true
             done
           fi
           tail -c 60000 build/evidence-pack/boot-live-server.log > build/boot.log 2>/dev/null || true
-          gh release upload bruhstudio build/boot.log --clobber || true
-          gh release upload bruhstudio build/evidence-pack/ping.txt build/evidence-pack/live-summary.txt \
+          gh release upload "$REL" build/boot.log --clobber || true
+          gh release upload "$REL" build/evidence-pack/ping.txt build/evidence-pack/live-summary.txt \
             build/live-report.md --clobber || true
 
       - name: Отчёт разбора в ветку

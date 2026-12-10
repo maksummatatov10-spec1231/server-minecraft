@@ -22,7 +22,7 @@ echo; echo "--- java ---"
 
 echo; echo "--- старт ---"
 # shellcheck disable=SC2086
-nohup "$JAVA_BIN" -Xms3G -Xmx5G -XX:+UseG1GC -XX:MaxGCPauseMillis=150 \
+nohup "$JAVA_BIN" -Xms1G -Xmx${EW_HEAP:-2048}M -XX:+UseG1GC -XX:MaxGCPauseMillis=200 \
   -jar server.jar --nogui > boot.log 2>&1 &
 PID=$!
 echo "$PID" > pid.txt

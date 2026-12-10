@@ -37,17 +37,33 @@ SRV_JAVA="${EW_SERVER_JAVA:-${JAVA_HOME_21_X64:-}/bin/java}"
 echo "java сервера: $SRV_JAVA"; "$SRV_JAVA" -version 2>&1 | head -2
 
 echo; echo "--- старт сервера ---"
-nohup "$SRV_JAVA" -Xms2G -Xmx4G -XX:+UseG1GC -XX:MaxGCPauseMillis=150 \
-  -jar "$CORE" --nogui > boot-live.log 2>&1 &
-PID=$!
-echo "$PID" > live.pid
-
+# Сборка оптимизирована под 1–2 ГБ: сначала пробуем 1536 МБ (как start.sh у игрока),
+# и только если сервер не поднялся — 2048 МБ. Больше не даём: иначе доказательство
+# «работает на слабом ПК» было бы неправдой.
+HEAPS="${EW_HEAPS:-1536 2048}"
 DONE=0
-for i in $(seq 1 150); do
-  if grep -qE 'Done \(' boot-live.log 2>/dev/null; then DONE=1; echo "сервер поднялся за ~$((i * 4))с"; break; fi
-  if ! kill -0 "$PID" 2>/dev/null; then echo "процесс умер"; break; fi
-  sleep 4
+USED_HEAP=0
+for HEAP in $HEAPS; do
+  echo "попытка с heap ${HEAP}M"
+  : > boot-live.log
+  nohup "$SRV_JAVA" -Xms$((HEAP / 2))M -Xmx"${HEAP}M" -XX:+UseG1GC -XX:MaxGCPauseMillis=200 \
+    -XX:+ParallelRefProcEnabled -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1 \
+    -jar "$CORE" --nogui > boot-live.log 2>&1 &
+  PID=$!
+  echo "$PID" > live.pid
+  for i in $(seq 1 120); do
+    if grep -qE 'Done \(' boot-live.log 2>/dev/null; then
+      DONE=1; USED_HEAP=$HEAP; echo "сервер поднялся за ~$((i * 4))с на ${HEAP} МБ"; break
+    fi
+    if ! kill -0 "$PID" 2>/dev/null; then echo "процесс умер на ${HEAP} МБ"; break; fi
+    sleep 4
+  done
+  [ "$DONE" = "1" ] && break
+  # не поднялся: гасим и пробуем следующий heap
+  kill "$PID" 2>/dev/null || true; sleep 5; kill -9 "$PID" 2>/dev/null || true
+  cp boot-live.log "boot-live-${HEAP}.log" 2>/dev/null || true
 done
+echo "heap живого прогона: ${USED_HEAP} МБ" | tee "$EVID/heap.txt"
 grep -E 'Done \(|This server is running|Starting minecraft server version' boot-live.log | head -5
 if [ "$DONE" != "1" ]; then
   tail -c 20000 boot-live.log > "$EVID/boot-live-tail.txt"
@@ -133,6 +149,7 @@ tail -c 60000 boot-live.log > "$EVID/boot-live-tail.txt"
   echo "- клиент дошёл до мира (его лог): $CLIENT_LOG_JOIN"
   echo "- КЛИЕНТ ВОШЁЛ: $([ "$CLIENT_OK" = "1" ] && echo да || echo НЕТ)"
   echo "- кадров клиента: $SHOTS"
+  echo "- heap живого прогона: ${USED_HEAP} МБ (сборка рассчитана на 1–2 ГБ)"
 } > "$EVID/live-summary.txt"
 cat "$EVID/live-summary.txt"
 exit 0
