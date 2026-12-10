@@ -52,6 +52,29 @@ def children(pid: int) -> list[int]:
     return out
 
 
+def thread_count(pid: int) -> int:
+    try:
+        return len(os.listdir(f"/proc/{pid}/task"))
+    except OSError:
+        return 0
+
+
+def threads_rss_mb(pid: int) -> float:
+    """Сколько RSS занимают стеки потоков (8 МБ виртуально, но RSS реальный).
+
+    У сборки из 86 плагинов потоков много и они заметно съедают память вне heap.
+    """
+    total = 0
+    try:
+        for task in os.listdir(f"/proc/{pid}/task"):
+            with open(f"/proc/{pid}/task/{task}/statm", encoding="utf-8") as f:
+                # rss в страницах
+                total += int(f.read().split()[1]) * 4096
+    except OSError:
+        return 0.0
+    return total / 1048576
+
+
 def tree_rss_mb(pid: int) -> float:
     """RSS самого сервера и его дочерних процессов (без двойного счёта)."""
     total, seen, queue = 0.0, set(), [pid]
@@ -134,6 +157,21 @@ def main(argv=None) -> int:
         samples.append((round(time.time() - started), round(rss)))
         time.sleep(3)
 
+    # сколько потоков и сколько памяти вне heap (NMT: Java Native Memory Tracking)
+    nthreads = thread_count(proc.pid)
+    native = ""
+    if jvm:
+        try:
+            r = subprocess.run([jvm, str(proc.pid), "VM.native_memory", "summary"],
+                               capture_output=True, text=True, timeout=60)
+            raw = (r.stdout or "") + (r.stderr or "")
+            keep = [ln for ln in raw.splitlines()
+                    if re.search(r"Total: |Java Heap|Class|Thread|Code|GC |Compiler|Internal|"
+                                 r"Symbol|Native Memory Tracking|Arena", ln)]
+            native = "\n".join(keep[:14])
+        except (OSError, subprocess.SubprocessError):
+            pass
+
     # сколько heap занято по мнению самой JVM + на что он уходит
     heap_used = ""
     histogram = ""
@@ -186,6 +224,7 @@ def main(argv=None) -> int:
         f"- RSS в пике на старте: **{round(peak)} МБ**",
         f"- RSS после {a.settle} с работы: **{round(after_peak)} МБ**",
         f"- занято heap по JVM: **{heap_used or 'н/д'}**",
+        f"- потоков у сервера: **{nthreads}**",
         f"- вердикт: **{verdict}** (порог {limit} МБ = heap × 1.55)",
         "",
         "## Как росла память",
@@ -196,6 +235,11 @@ def main(argv=None) -> int:
         "## Что занимает heap (топ классов)",
         "```",
         histogram or "гистограмма недоступна",
+        "```",
+        "",
+        "## Память вне heap (Native Memory Tracking)",
+        "```",
+        native or "NMT недоступен (нужен флаг -XX:NativeMemoryTracking)",
         "```",
         "",
         "## JVM",

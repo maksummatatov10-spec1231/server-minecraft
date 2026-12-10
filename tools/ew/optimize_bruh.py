@@ -38,7 +38,10 @@ JVM_FLAGS = (
     # чтобы metaspace не рос бесконечно и не вылезал за 2 ГБ суммарно.
     "-XX:MetaspaceSize=256M -XX:MaxMetaspaceSize=512M "
     # GC-потоки: на 2-ядерном ПК 4 потока G1 отбирают CPU у главного тика
-    "-XX:ParallelGCThreads=2 -XX:ConcGCThreads=1"
+    "-XX:ParallelGCThreads=2 -XX:ConcGCThreads=1 "
+    # Стеки потоков: у сборки из 86 плагинов потоков много и дефолтные 1 МБ на поток
+    # дают сотни МБ RSS вне heap. 512 КБ на поток — безопасно для сервера.
+    "-Xss512k"
 )
 
 START_SH = """#!/usr/bin/env bash
