@@ -1,0 +1,111 @@
+name: gateway
+
+# Audit/export runs on a runner with full internet. Reports go to issue #1 and
+# to an artifact; small configs are uploaded as an artifact too (never committed).
+on:
+  push:
+    paths:
+      - 'tools/gateway/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: gateway
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SRV_CORE: '1'
+      PART1_ID: '1Uu4nQtKGZi8o6iznzdw9Fakfw2SNRisj'
+      PART2_ID: '1JvIN3hLaOxM9EH9rKwukTNKZF9b7lSt7'
+      ARCHIVE_URL: https://github.com/maksummatatov10-spec1231/server-minecraft/releases/download/arhive/Anarchy.by.Lunacy.1.21.11.zip
+      ARCHIVE_MD5: 831dab1ecf6ff6284a3d3ba8ff297b6c
+      TASK: audit
+      OUT: gateway-out
+      ISSUE: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch parts by id
+        continue-on-error: true
+        run: |
+          export PART1_SHA256="1ec8a98b8db7d982ede761f7a459f5d6162d58082cf96b46f5aca6c3896e0e20"
+          export PART2_SHA256="a18bb54aefd13416319c5e91eedad8d44db723387d8ad34b048dbd30bc29852c"
+          export SOURCE_SHA256="1d6b7724a50caafa579e503b6e5283770d8dc889cd65607a4cb446dec1b22a87"
+          bash tools/gateway/fetch_parts.sh
+      - name: Probe Drive folder
+        continue-on-error: true
+        run: |
+          python3 tools/gateway/parts_fetch.py "$PARTS_FOLDER_ID" Anarchy_part1.zip Anarchy_part2.zip MANIFEST.txt 2>&1 | tee /tmp/probe.txt || true
+          { echo "### Drive folder probe"; echo "\`\`\`"; cat /tmp/probe.txt; echo "\`\`\`"; } > /tmp/probe.md
+          gh issue comment "${ISSUE}" --body-file /tmp/probe.md || true
+      - name: Obtain + audit
+        run: bash tools/gateway/run.sh
+      - name: Include server core jars
+        if: always()
+        continue-on-error: true
+        run: |
+          mkdir -p server-config/_core
+          CORE=$(find .gateway-work/extracted -maxdepth 2 -name server.jar | head -1 || true)
+          echo "core: $CORE"
+          if [ -n "$CORE" ]; then
+            cp "$CORE" server-config/_core/server-original.jar || echo "copy original failed"
+            python3 tools/gateway/rebrand_core.py "$CORE" server-config/_core/server.jar || \
+              cp server-config/_core/server-original.jar server-config/_core/server.jar
+          fi
+          if [ -f gateway-out/hashes/purpur-1.21.11-latest.jar ]; then
+            cp gateway-out/hashes/purpur-1.21.11-latest.jar server-config/_core/purpur-1.21.11-2568.jar || true
+          fi
+          for u in "https://github.com/ViaVersion/ViaVersion/releases/download/5.12.3/ViaVersion-5.12.3.jar" \
+                   "https://github.com/ViaVersion/ViaBackwards/releases/download/5.12.3/ViaBackwards-5.12.3.jar"; do
+            f="server-config/_core/$(basename "$u")"
+            if [ ! -f "$f" ]; then curl -sL --max-time 300 -o "$f" "$u" || rm -f "$f"; fi
+          done
+          ls -lh server-config/_core || true
+          sha256sum server-config/_core/* 2>/dev/null || true
+      - name: Build and boot the server
+        if: always()
+        continue-on-error: true
+        run: bash tools/gateway/boot.sh
+      - name: Publish configs into the branch
+        if: always()
+        run: |
+          set -e
+          mkdir -p server-config
+          if [ -d gateway-out/confs ]; then
+            python3 tools/gateway/rebrand.py gateway-out/confs || echo "rebrand failed"
+            rsync -a gateway-out/confs/ server-config/
+          fi
+          echo "files: $(find server-config -type f | wc -l)  size: $(du -sh server-config | cut -f1)"
+          ls server-config | head -10
+          git config user.name "arena-gateway"
+          git config user.email "gateway@arena.local"
+          git add -A server-config
+          echo "files: $(git ls-files server-config | wc -l)  size: $(du -sh server-config | cut -f1)" > /tmp/diag.txt
+          echo "core jars:" >> /tmp/diag.txt
+          ls -lh server-config/_core >> /tmp/diag.txt 2>&1 || true
+          if git diff --cached --quiet; then
+            echo "configs unchanged" >> /tmp/diag.txt
+          else
+            git commit -m "ci: server configs snapshot" >> /tmp/diag.txt 2>&1 || true
+            for k in 1 2 3 4 5; do
+              echo "attempt $k" >> /tmp/diag.txt
+              git fetch origin ${GITHUB_REF_NAME} >> /tmp/diag.txt 2>&1 || true
+              git rebase origin/${GITHUB_REF_NAME} >> /tmp/diag.txt 2>&1 || { git rebase --abort >> /tmp/diag.txt 2>&1 || true; }
+              if git push origin HEAD:${GITHUB_REF_NAME} >> /tmp/diag.txt 2>&1; then
+                echo "PUSH OK" >> /tmp/diag.txt; break
+              fi
+              sleep 5
+            done
+          fi
+          cat /tmp/diag.txt
+          { echo "### Запуск сервера"; echo '```'; tail -70 gateway-out/BOOT.log 2>/dev/null || echo "нет BOOT.log"; echo '```'; echo "### публикация в ветку"; echo '```'; tail -20 /tmp/diag.txt; echo '```'; } > /tmp/pub.md
+          gh issue comment "${ISSUE}" --body-file /tmp/pub.md || true

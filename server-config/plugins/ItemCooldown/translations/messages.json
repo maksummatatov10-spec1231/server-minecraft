@@ -1,0 +1,69 @@
+{
+  "prefix": "§6§lItemCooldown §7• §r",
+
+  "help_header": "§8§m----------------------------------------",
+  "help_title": "§6§lItemCooldown §7• §fДоступные команды",
+  "help_line_help": "§e/itemcooldown help §8» §7Показать это меню помощи",
+  "help_line_list": "§e/itemcooldown list [страница] §8» §7Показать настроенные предметы",
+  "help_line_info": "§e/itemcooldown info <материал> §8» §7Показать один настроенный предмет",
+  "help_line_reload": "§e/itemcooldown reload §8» §7Перезагрузить конфиг и переводы",
+  "help_line_add": "§e/itemcooldown add <материал> <задержка> <действия> §8» §7Добавить правило",
+  "help_line_edit": "§e/itemcooldown edit <материал> <задержка> <действия> §8» §7Изменить правило",
+  "help_line_remove": "§e/itemcooldown remove <материал> §8» §7Удалить правило",
+  "help_footer": "§8§m----------------------------------------",
+
+  "no_permission": "%prefix%§cУ вас нет прав на это действие.",
+  "unknown_command": "%prefix%§cНеизвестная подкоманда.",
+
+  "reload_success": "%prefix%§aФайлы плагина были перезагружены.",
+  "reload_failed": "%prefix%§cНе удалось перезагрузить файлы плагина.",
+
+  "list_header": "§8§m---------------- §6§lНастроенные предметы §8§m----------------",
+  "list_empty": "%prefix%§7Предметы пока не настроены.",
+  "list_page_info": "§7Страница §f%page%§7/§f%max% §8• §7Всего предметов: §f%count%",
+  "list_entry": "§8#%index% §e%material% §8» §7Задержка: §f%cooldown%§с §8| §7Действия: §f%actions%",
+  "list_footer": "§8§m------------------------------------------------",
+
+  "info_header": "§8§m------------------ §6§lИнформация о предмете §8§m-------------------",
+  "info_material": "§7Материал: §f%material%",
+  "info_cooldown": "§7Задержка: §f%cooldown%§с",
+  "info_actions": "§7Действия: §f%actions%",
+  "info_footer": "§8§m------------------------------------------------",
+
+  "invalid_page": "%prefix%§cНомер страницы должен быть числом.",
+  "invalid_page_range": "%prefix%§cНеверная страница §f%page%§c. Доступные страницы: 1-%max%",
+
+  "usage_info": "%prefix%§cИспользование: /itemcooldown info <материал>",
+  "usage_add": "%prefix%§cИспользование: /itemcooldown add <материал> <задержка> <действия>",
+  "usage_edit": "%prefix%§cИспользование: /itemcooldown edit <материал> <задержка> <действия>",
+  "usage_remove": "%prefix%§cИспользование: /itemcooldown remove <материал>",
+
+  "invalid_material": "%prefix%§cНеверный материал: §f%material%",
+  "invalid_cooldown": "%prefix%§cЗадержка должна быть числом больше или равным 0.",
+  "invalid_action": "%prefix%§cНеверное действие: §f%action% §7(допустимые: §ePickup§7, §bEquip§7, §aUse§7, §dContainers§7)",
+  "invalid_action_list": "%prefix%§cВы должны указать хотя бы одно допустимое действие.",
+
+  "item_already_exists": "%prefix%§cЭтот предмет уже существует в конфиге.",
+  "item_not_found": "%prefix%§cЭтот предмет не найден в конфиге.",
+
+  "save_failed": "%prefix%§cНе удалось сохранить config.json.",
+  "add_success": "%prefix%§aДобавлен §f%material% §aс задержкой §f%cooldown%§ас и действиями §f%actions%§a.",
+  "edit_success": "%prefix%§aОбновлён §f%material% §aс задержкой §f%cooldown%§ас и действиями §f%actions%§a.",
+  "remove_success": "%prefix%§aУдалён §f%material% §aиз конфига.",
+  
+  "action_pickup": "§eПоднятие",
+  "action_equip": "§bЭкипировка",
+  "action_use": "§aИспользование",
+  "action_containers": "§dКонтейнеры",
+
+  "action_none": "§7Нет",
+  "action_separator": "§7, §f",
+
+  "pickup_denied": "%prefix%§eВы не можете поднять этот предмет, пока длится задержка.",
+  "equip_denied": "%prefix%§bВы не можете экипировать этот предмет, пока длится задержка.",
+  "use_denied": "%prefix%§aВы не можете использовать этот предмет, пока длится задержка.",
+  "container_denied": "%prefix%§dВы не можете перемещать этот предмет в контейнеры или из них, пока длится задержка.",
+  
+  "update_available": "%prefix%§eДоступно новое обновление: §f%latest% §7(текущая: %current%) §a[Нажмите, чтобы открыть Modrinth]",
+  "update_click_hover": "§7Нажмите, чтобы открыть страницу загрузки на Modrinth"
+}

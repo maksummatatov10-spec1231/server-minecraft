@@ -1,0 +1,27 @@
+# EnderWorld: применённые правки
+
+- ренейм: 782 строк в 681 файлах, 9651 строк копирайт-шапок сохранено
+- server.properties: MOTD = анимированный по буквам градиент
+- телеметрия выключена: bStats, FancyAnalytics, faststats
+- Updater: авто-скачивание сторонних jar отключено
+- server.properties: RCON/query закрыты, логи без IP, difficulty=hard, max-players=100
+- Purpur API: билд 2568, md5 b8d5402ef8e38bf60cabc6eeddb3fa18
+- ядро заменено: Purpur 1.21.11 (57705084 байт, md5 ok), старый Paper сохранён как server-paper-original.jar
+- миры: level-name=spawn, в bukkit.yml прописаны только существующие spawn и pvp
+- Multiverse worlds.yml: difficulty=hard, генератор без внешнего VoidGenPlus (плагина нет в сборке)
+- Multiverse worlds.yml: убраны записи без папок (world, world_nether, world_the_end) — они создаются заново
+- LunaAirDrop: static-location переведена на spawn (3 дропов)
+- FastAsyncWorldEdit: проверка обновлений выключена
+- проверки обновлений выключены: ViaVersion
+- FancyHolograms: голограммы спавна — логотип и ссылка на EnderWorld (2 строк)
+- локальные библиотеки для BeastLib: net.kyori:adventure-api:4.17.0, net.kyori:adventure-key:4.17.0, net.kyori:adventure-text-minimessage:4.17.0, net.kyori:examination-api:1.3.0, net.kyori:examination-string:1.3.0
+- TAB/config.yml: header/footer переведены на эндер-градиент
+- TAB/animations.yml: 6 анимаций градиента × 40 кадров
+- SunLight scoreboard: заголовок + строки на эндер-градиент
+- SunLight tab: заголовок списка игроков на градиент
+- TAB: скорборд переписан (2 варианта) — TPS + пинг, валюта «Эндеры»
+- SunLight animations: foot_1, foot_2, foot_3 — бегущий градиент
+- SunLight scoreboard/animations.yml: 'store' — домен заменён анимированным EnderWorld
+- ClearLag/messages.yml: отсчёт и очистка в эндер-палитре
+- SunLight greetings: вход/выход с эндер-градиентом
+- SunLight announcers: автоанонсы переведены на бренд/палитру

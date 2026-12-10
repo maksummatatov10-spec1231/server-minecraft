@@ -1,0 +1,44 @@
+{
+  "CHORUS_FRUIT": {
+    "cooldown": 3,
+    "action": [
+      "use"
+    ]
+  },
+  "GOLDEN_APPLE": {
+    "cooldown": 3,
+    "action": [
+      "use"
+    ]
+  },
+  "FIREWORK_ROCKET": {
+    "cooldown": 3,
+    "action": [
+      "use"
+    ]
+  },
+  "ENCHANTED_GOLDEN_APPLE": {
+    "cooldown": 30,
+    "action": [
+      "use"
+    ]
+  },
+  "POTION": {
+    "cooldown": 20,
+    "action": [
+      "use"
+    ]
+  },
+  "SPLASH_POTION": {
+    "cooldown": 20,
+    "action": [
+      "use"
+    ]
+  },
+  "MACE": {
+    "cooldown": 3,
+    "action": [
+      "use"
+    ]
+  }
+}

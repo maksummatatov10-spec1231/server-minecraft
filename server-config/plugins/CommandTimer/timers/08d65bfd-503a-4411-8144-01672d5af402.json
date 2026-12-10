@@ -1,0 +1,70 @@
+{
+  "id": "08d65bfd-503a-4411-8144-01672d5af402",
+  "name": "GRIBEvent",
+  "commands": [
+    {
+      "command": "bairdrop start mush",
+      "gender": "CONSOLE",
+      "interval": {
+        "days": 0,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "delay": {
+        "days": 0,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0
+      },
+      "description": ""
+    }
+  ],
+  "interval": {
+    "days": 0,
+    "hours": 0,
+    "minutes": 0,
+    "seconds": 0
+  },
+  "times": [
+    {
+      "time1": "09:00:00",
+      "isMinecraftTime": false
+    },
+    {
+      "time1": "17:00:00",
+      "isMinecraftTime": false
+    }
+  ],
+  "random": 1.0,
+  "days": [
+    "MONDAY",
+    "TUESDAY",
+    "WEDNESDAY",
+    "THURSDAY",
+    "FRIDAY",
+    "SATURDAY",
+    "SUNDAY"
+  ],
+  "executionLimit": -1,
+  "timesExecuted": 195,
+  "lastExecutedCommandIndex": 0,
+  "lastExecuted": "2026-05-19T17:00:00. 811+03:00",
+  "commandExecutionMode": "ALL",
+  "commandExecutionInterval": {
+    "days": 0,
+    "hours": 0,
+    "minutes": 0,
+    "seconds": 1
+  },
+  "active": true,
+  "resetExecutionsAfterRestart": false,
+  "condition": {
+    "conditionType": "SIMPLE",
+    "conditions": [],
+    "simpleCondition": {
+      "conditionParamFields": []
+    }
+  },
+  "events": []
+}

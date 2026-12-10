@@ -1,0 +1,10 @@
+google_drive/
+*.zip
+!tools/**/*.zip
+_dl/
+work/
+build/*
+!build/REPORT.md
+!build/evidence/
+__pycache__/
+build/build.log

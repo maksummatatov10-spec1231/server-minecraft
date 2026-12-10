@@ -1,0 +1,55 @@
+ItemCooldown config documentation
+================================
+
+The config file is:
+plugins/ItemCooldown/config.json
+
+It uses Bukkit material names as keys.
+
+Format
+------
+{
+  "MATERIAL_NAME": {
+    "cooldown": 60,
+    "action": ["pickup", "equip", "use", "containers"]
+  }
+}
+
+Combat trigger
+--------------
+Cooldowns start as soon as a player is damaged by another player.
+This also works for projectiles shot by another player.
+Only these cases are ignored:
+- self-damage
+- ender pearl damage
+- non-player attackers
+
+Important behavior
+------------------
+- the cooldown starts immediately on combat, not on first use
+- already equipped items with the "equip" action are force-unequipped
+- unequipped items are moved into the inventory
+- if there is no inventory space, they are stored temporarily and restored later
+
+Notes
+-----
+- cooldown is in seconds
+- action must be a JSON array
+- material names must be valid Bukkit Material names
+- the config is empty by default
+- if config files are deleted, reload recreates them automatically
+
+
+Containers action
+-----------------
+containers - denies moving the configured item into or out of inventories such as chests, barrels,
+shulkers, hoppers and other container views while on cooldown. Bundle interactions are also blocked.
+
+Example
+-------
+{
+  "TOTEM_OF_UNDYING": {
+    "cooldown": 60,
+    "action": ["pickup", "use", "containers"]
+  }
+}

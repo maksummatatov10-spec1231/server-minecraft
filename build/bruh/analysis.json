@@ -1,0 +1,1010 @@
+{
+  "root": "/home/runner/work/server-minecraft/server-minecraft/work/BRUH",
+  "core": {
+    "file": "server.jar",
+    "size": 83953995,
+    "sha256": "5da79782215c1a25edcd7c73b3523b7ecb7f4b86dc8a5846a176ed69bc2cd020",
+    "version": "1.21.11"
+  },
+  "worlds": [
+    {
+      "name": "duels",
+      "size": 43204420
+    },
+    {
+      "name": "event",
+      "size": 47982798
+    },
+    {
+      "name": "spawn",
+      "size": 21021903
+    },
+    {
+      "name": "world",
+      "size": 534116399
+    },
+    {
+      "name": "world_nether",
+      "size": 20983633
+    },
+    {
+      "name": "world_the_end",
+      "size": 8372264
+    }
+  ],
+  "plugins": [
+    {
+      "file": "AntiRelog.jar",
+      "size": 1066944,
+      "sha256": "a2231024462e8fe1",
+      "name": "AntiRelog",
+      "version": "3.0.13",
+      "main": "ru.leymooo.antirelog.Antirelog",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "AuraSkills.jar",
+      "size": 4963284,
+      "sha256": "d6c2d8db376599c1",
+      "name": "AuraSkills",
+      "version": "2.3.12",
+      "main": "dev.aurelium.auraskills.bukkit.AuraSkills",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "BLibV2.jar",
+      "size": 2697670,
+      "sha256": "9af908c2de59dbf6",
+      "name": "BLib",
+      "version": "1.7.5",
+      "main": "dev.by1337.core.BDev",
+      "api": "1.16",
+      "suspicious": []
+    },
+    {
+      "file": "BMenu.jar",
+      "size": 842814,
+      "sha256": "010f1eb4fb4ef2f1",
+      "name": "BMenu",
+      "version": "2.3",
+      "main": "t.me.bruhstudio.bruhfunmenu.BruhFunMenu",
+      "api": "1.16",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunArena.jar",
+      "size": 134516,
+      "sha256": "162e8862e0af2380",
+      "name": "BruhFunArena",
+      "version": "1.0.0",
+      "main": "t.me.bruhstudio.bruhfunarena.BruhFunArenaPlugin",
+      "api": "1.16",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunAuction.jar",
+      "size": 25393986,
+      "sha256": "8c01594aed7ad169",
+      "name": "BruhFunAuction",
+      "version": "1.1.1",
+      "main": "t.me.bruhstudio.bruhfunauction.BruhFunAuction",
+      "api": "1.21",
+      "suspicious": [
+        {
+          "file": "org/h2/tools/Upgrade.class",
+          "what": "Runtime.exec / ProcessBuilder"
+        },
+        {
+          "file": "org/h2/util/SourceCompiler.class",
+          "what": "Runtime.exec / ProcessBuilder"
+        }
+      ]
+    },
+    {
+      "file": "BruhFunBattlepass.jar",
+      "size": 19400388,
+      "sha256": "3226c3b855edd8d8",
+      "name": "BruhFunBattlepass",
+      "version": "1.0.0",
+      "main": "t.me.bruhstudio.bruhfunbattlepass.Main",
+      "api": "1.16",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunBlocks.jar",
+      "size": 17438433,
+      "sha256": "c44c1d82683490c6",
+      "name": "BruhFunBlocks",
+      "version": "1.0.0",
+      "main": "t.me.bruhstudio.bruhfunblocks.Main",
+      "api": "1.21",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunBuyer.jar",
+      "size": 17316572,
+      "sha256": "d2c584e847209fd2",
+      "name": "BruhFunBuyer",
+      "version": "4.4",
+      "main": "t.me.bruhstudio.bruhfunbuyer.BruhFunBuyerPlugin",
+      "api": "1.21",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunCase.jar",
+      "size": 18098346,
+      "sha256": "1c4633fda30c5f02",
+      "name": "BruhFunCase",
+      "version": "1.0.1",
+      "main": "t.me.bruhstudio.bruhfuncase.Main",
+      "api": "1.16",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunCasino.jar",
+      "size": 422622,
+      "sha256": "cef08d6b35266e96",
+      "name": "BruhFunCasino",
+      "version": "2.0.0",
+      "main": "t.me.bruhstudio.bruhfuncasino.CasinoEntry",
+      "api": "1.21",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunCharges.jar",
+      "size": 32053200,
+      "sha256": "a9790d1ff10dff0d",
+      "name": "BruhFunCharges",
+      "version": "1.0",
+      "main": "t.me.bruhstudio.bruhfuncharges.ChargesPlugin",
+      "api": "1.21",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunClan.jar",
+      "size": 22505423,
+      "sha256": "14614f3465d0d3e3",
+      "name": "BruhFunClan",
+      "version": "1.4.12",
+      "main": "t.me.bruhstudio.bruhfunclan.ClansPlugin",
+      "api": "1.21",
+      "suspicious": [
+        {
+          "file": "org/apache/log4j/Hierarchy.class",
+          "what": "HTTP-отправка данных"
+        },
+        {
+          "file": "org/apache/log4j/LogManager.class",
+          "what": "HTTP-отправка данных"
+        }
+      ]
+    },
+    {
+      "file": "BruhFunCraftUtil.jar",
+      "size": 17203154,
+      "sha256": "7929cda0d91bf62d",
+      "name": "BruhFunCraftUtil",
+      "version": "1.0",
+      "main": "t.me.bruhstudio.bruhfuncraftutil.Main",
+      "api": "1.16",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunCrafts.jar",
+      "size": 19030657,
+      "sha256": "86bed495f3ee6ad5",
+      "name": "BruhFunCrafts",
+      "version": "2.6.0.2",
+      "main": "t.me.bruhstudio.bruhfuncrafts.BruhFunCrafts",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunDMarket.jar",
+      "size": 19251710,
+      "sha256": "04ce43e99b6e47d4",
+      "name": "BruhFunDMarket",
+      "version": "1.0.0",
+      "main": "t.me.bruhstudio.bruhfundmarket.Main",
+      "api": "1.16",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunDesign.jar",
+      "size": 18463003,
+      "sha256": "b3bcffaeed383fb1",
+      "name": "BruhFunDesign",
+      "version": "1.0.3",
+      "main": "t.me.bruhstudio.bruhfundesign.Main",
+      "api": "1.21",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunDuels.jar",
+      "size": 18563901,
+      "sha256": "dd51f0fdc0798cba",
+      "name": "BruhFunDuels",
+      "version": "1.0",
+      "main": "t.me.bruhstudio.bruhfunduels.DuelsPlugin",
+      "api": "1.21",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunDungeon.jar",
+      "size": 18212045,
+      "sha256": "690bcff8ba11aae9",
+      "name": "BruhFunDungeon",
+      "version": "1.0.1",
+      "main": "t.me.bruhstudio.bruhfundungeon.Main",
+      "api": "1.21",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunEnchantments.jar",
+      "size": 1379749,
+      "sha256": "07e00f8821fecc35",
+      "name": "BruhFunEnchantments",
+      "version": "2.7",
+      "main": "t.me.bruhstudio.bruhfunenchantments.BruhFunEnchantments",
+      "api": "1.21",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunEvents.jar",
+      "size": 19889010,
+      "sha256": "6d8578a6f555639c",
+      "name": "BruhFunEvents",
+      "version": "2.0",
+      "main": "t.me.bruhstudio.bruhfunevents.Main",
+      "api": "1.16",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunExchanger.jar",
+      "size": 17147758,
+      "sha256": "eef788755047496f",
+      "name": "BruhFunExchanger",
+      "version": "1.0.0",
+      "main": "t.me.bruhstudio.bruhfunexchanger.BruhFunExchanger",
+      "api": "1.21.11",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunExtraRepair.jar",
+      "size": 17359537,
+      "sha256": "b38764931521ea6c",
+      "name": "BruhFunExtraRepair",
+      "version": "2.0.0",
+      "main": "t.me.bruhstudio.bruhfunextrarepair.Main",
+      "api": "1.21",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunGreatKits.jar",
+      "size": 17277658,
+      "sha256": "ddc68fd6add31abb",
+      "name": "BruhFunGreatKits",
+      "version": "1.0",
+      "main": "t.me.bruhstudio.bruhfungreatkits.Main",
+      "api": "1.16",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunItems.jar",
+      "size": 20305956,
+      "sha256": "44942657912f3a17",
+      "name": "BruhFunItems",
+      "version": "1.0.0",
+      "main": "t.me.bruhstudio.bruhfunitems.Main",
+      "api": "1.21",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunLoots.jar",
+      "size": 192262,
+      "sha256": "b0c8801a229a4d19",
+      "name": "BruhFunLoots",
+      "version": "1.0",
+      "main": "t.me.bruhstudio.bruhfunloots.BruhFunLoots",
+      "api": "1.21",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunLottery.jar",
+      "size": 18535753,
+      "sha256": "430ad71704eaab49",
+      "name": "BruhFunLottery",
+      "version": "1.0.0",
+      "main": "t.me.bruhstudio.bruhfunlottery.Main",
+      "api": "1.16",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunMine.jar",
+      "size": 99904,
+      "sha256": "b347ffca82a12b4b",
+      "name": "BruhFunMine",
+      "version": "1.1",
+      "main": "t.me.bruhstudio.bruhfunmine.Main",
+      "api": "1.16",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunModificators.jar",
+      "size": 17235914,
+      "sha256": "74f06e202f195d6f",
+      "name": "BruhFunModificators",
+      "version": "1.0.0",
+      "main": "t.me.bruhstudio.bruhfunmodificators.Main",
+      "api": "1.16",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunPotions.jar",
+      "size": 111987,
+      "sha256": "3bb857e02fa9738a",
+      "name": "BruhFunPotions",
+      "version": "1.0",
+      "main": "t.me.bruhstudio.bruhfunpotions.BruhFunPotionsPlugin",
+      "api": "1.21",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunProfile.jar",
+      "size": 19095345,
+      "sha256": "70fb174c4faac116",
+      "name": "BruhFunProfile",
+      "version": "1.0.0",
+      "main": "t.me.bruhstudio.bruhfunprofile.Main",
+      "api": "1.16",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunRTP.jar",
+      "size": 227319,
+      "sha256": "98c25e1a2fe97bde",
+      "name": "BruhFunRTP",
+      "version": "2.0",
+      "main": "t.me.bruhstudio.bruhfunrtp.Main",
+      "api": "1.21",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunRaids.jar",
+      "size": 124221,
+      "sha256": "cdb1f7694645572b",
+      "name": "BruhFunRaids",
+      "version": "1.0.0",
+      "main": "t.me.bruhstudio.bruhfunraids.Main",
+      "api": "1.21",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunRegions.jar",
+      "size": 21915089,
+      "sha256": "3da00c7862c49b07",
+      "name": "BruhFunRegions",
+      "version": "1.0.0",
+      "main": "t.me.bruhstudio.bruhfunregions.RegionPlugin",
+      "api": "1.16",
+      "suspicious": [
+        {
+          "file": "org/h2/tools/Upgrade.class",
+          "what": "Runtime.exec / ProcessBuilder"
+        },
+        {
+          "file": "org/h2/util/SourceCompiler.class",
+          "what": "Runtime.exec / ProcessBuilder"
+        }
+      ]
+    },
+    {
+      "file": "BruhFunReports.jar",
+      "size": 17358542,
+      "sha256": "e30d5ff372c52a85",
+      "name": "BruhFunReports",
+      "version": "1.0",
+      "main": "t.me.bruhstudio.bruhfunreports.Main",
+      "api": "1.21",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunRevise.jar",
+      "size": 17284397,
+      "sha256": "d2571c0d65a1ac7b",
+      "name": "BruhFunRevise",
+      "version": "1.0.0",
+      "main": "t.me.bruhstudio.bruhfunrevise.BruhFunRevisePlugin",
+      "api": "1.16",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunSettings.jar",
+      "size": 18270279,
+      "sha256": "7e0ebb060ea3431f",
+      "name": "BruhFunSettings",
+      "version": "${project.version}",
+      "main": "t.me.bruhstudio.bruhfunsettings.Main",
+      "api": "1.21",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunStash.jar",
+      "size": 17325109,
+      "sha256": "736c435352b85122",
+      "name": "BruhFunStash",
+      "version": "1.0.1",
+      "main": "t.me.bruhstudio.bruhfunstash.BruhFunStash",
+      "api": "1.16",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunSub.jar",
+      "size": 86763,
+      "sha256": "a524d3ac1f2d8f4f",
+      "name": "BruhFunSub",
+      "version": "1.0.0",
+      "main": "t.me.bruhstudio.bruhfunsub.BruhFunSub",
+      "api": "1.21",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunTalismans.jar",
+      "size": 704799,
+      "sha256": "353da86646c617ae",
+      "name": "BruhFunTalismans",
+      "version": "0.9-BETA",
+      "main": "t.me.bruhstudio.bruhfuntalismans.BruhFunTalismans",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunTops.jar",
+      "size": 17308779,
+      "sha256": "67f0e1b248e6c309",
+      "name": "BruhFunTops",
+      "version": "1.0.1",
+      "main": "t.me.bruhstudio.bruhfuntops.BruhFunTops",
+      "api": "1.21",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunUtils.jar",
+      "size": 1714389,
+      "sha256": "c87e5358b53caf9e",
+      "name": "BruhFunUtils",
+      "version": "1.0.1",
+      "main": "t.me.bruhstudio.bruhfunutils.BruhFunUtils",
+      "api": "1.21.11",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunWeapons.jar",
+      "size": 634182,
+      "sha256": "56224b7e0d4acb7f",
+      "name": "BruhFunWeapons",
+      "version": "1.0.0",
+      "main": "t.me.bruhstudio.bruhfunweapons.Main",
+      "api": "1.21",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunWinTops.jar",
+      "size": 17153919,
+      "sha256": "60a5cbe2e7288cdd",
+      "name": "BruhFunWinTops",
+      "version": "1.0.0",
+      "main": "t.me.bruhstudio.bruhfunwintops.WinTop",
+      "api": "1.21",
+      "suspicious": []
+    },
+    {
+      "file": "BruhFunWinter.jar",
+      "size": 444316,
+      "sha256": "4ab58890e8510e8a",
+      "name": "BruhFunWinter",
+      "version": "1.0.0",
+      "main": "t.me.bruhstudio.bruhfunwinter.BruhFunWinterPlugin",
+      "api": "1.21.11",
+      "suspicious": []
+    },
+    {
+      "file": "BruhImages-1.0.0.jar",
+      "size": 8472583,
+      "sha256": "cc1909229c17715f",
+      "name": "BruhImages",
+      "version": "1.0.0",
+      "main": "ru.pulse.bruhimages.BruhImages",
+      "api": "1.21.11",
+      "suspicious": []
+    },
+    {
+      "file": "BruhTriton.jar",
+      "size": 207687,
+      "sha256": "c53c5eb36a875f6f",
+      "name": "BruhTriton",
+      "version": "1.1.3",
+      "main": "t.me.bruhstudio.bruhtriton.BruhTriton",
+      "api": "1.21",
+      "suspicious": []
+    },
+    {
+      "file": "Chatty.jar",
+      "size": 41443102,
+      "sha256": "d62b69dc4e128eeb",
+      "name": "Chatty",
+      "version": "3.0.0-SNAPSHOT",
+      "main": "ru.brikster.chatty.Chatty",
+      "api": "1.13",
+      "suspicious": [
+        {
+          "file": "io/netty/util/NetUtil.class",
+          "what": "Runtime.exec / ProcessBuilder"
+        },
+        {
+          "file": "jodd/util/CommandLine.class",
+          "what": "Runtime.exec / ProcessBuilder"
+        }
+      ]
+    },
+    {
+      "file": "Chunky.jar",
+      "size": 296244,
+      "sha256": "2a5477fc80f71012",
+      "name": "Chunky",
+      "version": "1.4.40",
+      "main": "org.popcraft.chunky.ChunkyBukkit",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "ClearLag.jar",
+      "size": 263611,
+      "sha256": "7187dade49f7622e",
+      "name": "ClearLag",
+      "version": "3.2.2",
+      "main": "me.minebuilders.clearlag.Clearlag",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "CombineDeluxe.jar",
+      "size": 21327,
+      "sha256": "82cf95191042f7d6",
+      "name": "CombineDeluxe",
+      "version": "3.2.5",
+      "main": "me.gustav.combinedeluxe.Main",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "DecentHologram.jar",
+      "size": 2354753,
+      "sha256": "0c07375324fafc5e",
+      "name": "DecentHolograms",
+      "version": "2.9.9",
+      "main": "eu.decentsoftware.holograms.plugin.DecentHologramsPlugin",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "Essentials.jar",
+      "size": 4839526,
+      "sha256": "4f5a8e91e7b27df3",
+      "name": "Essentials",
+      "version": "2.22.0-dev+null-unknown",
+      "main": "com.earth2me.essentials.Essentials",
+      "api": "1.13",
+      "suspicious": [
+        {
+          "file": "com/earth2me/essentials/Backup.class",
+          "what": "Runtime.exec / ProcessBuilder"
+        }
+      ]
+    },
+    {
+      "file": "EssentialsXSpawn.jar",
+      "size": 18645,
+      "sha256": "6fe6376f9de4f7e9",
+      "name": "EssentialsSpawn",
+      "version": "2.22.0",
+      "main": "com.earth2me.essentials.spawn.EssentialsSpawn",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "ExecutableItems.jar",
+      "size": 691510,
+      "sha256": "5df2212ae1bba541",
+      "name": "ExecutableItems",
+      "version": "7.24.12.7",
+      "main": "com.ssomar.executableitems.ExecutableItems",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "GSit.jar",
+      "size": 700093,
+      "sha256": "5bf785eea476d8f7",
+      "name": "GSit",
+      "version": "3.3.3",
+      "main": "dev.geco.gsit.GSitMain",
+      "api": "1.16",
+      "suspicious": []
+    },
+    {
+      "file": "IDKPool.jar",
+      "size": 12097,
+      "sha256": "f0599c58fa0da80e",
+      "name": "IDKPool",
+      "version": "1.0",
+      "main": "ru.real1tyy.idkpool.IDKPool",
+      "api": "1.16",
+      "suspicious": []
+    },
+    {
+      "file": "Images.jar",
+      "size": 378846,
+      "sha256": "182f5a2e0a55e1f5",
+      "name": "Images",
+      "version": "2.5.12",
+      "main": "com.andavin.images.Images",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "Item-NBT-API.jar",
+      "size": 263382,
+      "sha256": "528b9c2c4aa7058f",
+      "name": "NBTAPI",
+      "version": "2.15.7",
+      "main": "de.tr7zw.nbtapi.plugin.NBTAPI",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "LiteBans.jar",
+      "size": 1568517,
+      "sha256": "a120f3b4fd3da79a",
+      "name": "LiteBans",
+      "version": "2.17.1",
+      "main": "litebans.BungeePlugin",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "LuckPerms.jar",
+      "size": 1466941,
+      "sha256": "f039766c49ea19e5",
+      "name": "LuckPerms",
+      "version": "5.4.150",
+      "main": "me.lucko.luckperms.bukkit.loader.BukkitLoaderPlugin",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "Multiverse-Core.jar",
+      "size": 491290,
+      "sha256": "ce125ff4550d90eb",
+      "name": "Multiverse-Core",
+      "version": "4.3.1-b861",
+      "main": "com.onarandombox.MultiverseCore.MultiverseCore",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "Multiverse-Netherportals.jar",
+      "size": 49568,
+      "sha256": "3a9e2c847c481d01",
+      "name": "Multiverse-NetherPortals",
+      "version": "4.2.1-b786",
+      "main": "com.onarandombox.MultiverseNetherPortals.MultiverseNetherPortals",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "PL-Hide.jar",
+      "size": 39986,
+      "sha256": "2718a4c287b15e94",
+      "name": "PL-Hide",
+      "version": "1.5.22",
+      "main": "me.nononitas.plhide.PLHide",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "PacketEvents.jar",
+      "size": 5140128,
+      "sha256": "a58ec1e9a3735c63",
+      "name": "packetevents",
+      "version": "2.12.1",
+      "main": "io.github.retrooper.packetevents.PacketEventsPlugin",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "PissPlugin-1.21.11.jar",
+      "size": 22195,
+      "sha256": "bdc1959891640909",
+      "name": "PissPlugin",
+      "version": "1.21.11",
+      "main": "com.c4.pissplugin.PissPlugin",
+      "api": "1.21",
+      "suspicious": []
+    },
+    {
+      "file": "PlaceholderAPI.jar",
+      "size": 1153815,
+      "sha256": "1a248636121711ca",
+      "name": "PlaceholderAPI",
+      "version": "2.12.2",
+      "main": "me.clip.placeholderapi.PlaceholderAPIPlugin",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "PlayerPoints.jar",
+      "size": 589067,
+      "sha256": "c7649d8014c797e4",
+      "name": "PlayerPoints",
+      "version": "3.2.7",
+      "main": "org.black_ixx.playerpoints.PlayerPoints",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "PlugMan.jar",
+      "size": 263517,
+      "sha256": "2879b1774dd29798",
+      "name": "PlugManX",
+      "version": "3.0.2",
+      "main": "bungee.com.rylinaux.plugman.PlugManBungee",
+      "api": "1.20",
+      "suspicious": []
+    },
+    {
+      "file": "SCore.jar",
+      "size": 2940964,
+      "sha256": "730a67de4c26c5d3",
+      "name": "SCore",
+      "version": "5.24.12.7",
+      "main": "com.ssomar.score.SCore",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "SKLibrary.jar",
+      "size": 1066577,
+      "sha256": "946e1cb4b899a578",
+      "name": "SKLibrary",
+      "version": "1.15.3",
+      "main": "ru.soknight.lib.plugin.SKLibraryPlugin",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "SkinsRestorer.jar",
+      "size": 8016648,
+      "sha256": "a85b4a370f988741",
+      "name": "SkinsRestorer",
+      "version": "15.12.6",
+      "main": "net.skinsrestorer.bukkit.SRBukkitBootstrap",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "TAB.jar",
+      "size": 3973425,
+      "sha256": "8701c356411fd951",
+      "name": "TAB",
+      "version": "5.4.0",
+      "main": "me.neznamy.tab.platforms.bungeecord.BungeeTAB",
+      "api": "1.13 # Defining to avoid legacy plugin warn",
+      "suspicious": []
+    },
+    {
+      "file": "TPSBar.jar",
+      "size": 9633,
+      "sha256": "fb70c47dbfbb8041",
+      "name": "TPSBar",
+      "version": "1.1",
+      "main": "com.praisejs.tpsbar.main",
+      "api": "1.19",
+      "suspicious": []
+    },
+    {
+      "file": "TerraformGenerator.jar",
+      "size": 2627593,
+      "sha256": "c58373b3313fe803",
+      "name": "TerraformGenerator",
+      "version": "26.1.0",
+      "main": "org.terraform.main.TerraformGeneratorPlugin",
+      "api": "1.18",
+      "suspicious": []
+    },
+    {
+      "file": "Vault.jar",
+      "size": 272259,
+      "sha256": "a6b5ed97f43a5cf5",
+      "name": "Vault",
+      "version": "1.7.3-b131",
+      "main": "net.milkbowl.vault.Vault",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "ViaBackwards.jar",
+      "size": 1422522,
+      "sha256": "4699b6dddd388048",
+      "name": "ViaBackwards",
+      "version": "5.10.0",
+      "main": "com.viaversion.viabackwards.BukkitPlugin",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "ViaVersion.jar",
+      "size": 6434343,
+      "sha256": "e5a63f86198d74cd",
+      "name": "ViaVersion",
+      "version": "5.10.0",
+      "main": "com.viaversion.viaversion.ViaVersionPlugin",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "VirtualEntityApi.jar",
+      "size": 688219,
+      "sha256": "941aecd4ece1be07",
+      "name": "VirtualEntityApi",
+      "version": "1.0",
+      "main": "dev.by1337.virtualentity.core.Main",
+      "api": "1.16",
+      "suspicious": []
+    },
+    {
+      "file": "VoiceChat.jar",
+      "size": 931431,
+      "sha256": "56326307aa3b5577",
+      "name": "voicechat",
+      "version": "2.6.17",
+      "main": "de.maxhenkel.voicechat.Voicechat",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "WGExtender.jar",
+      "size": 76247,
+      "sha256": "7b1f3937cfae8ed3",
+      "name": "WGExtender",
+      "version": "3.2.0-fork-SNAPSHOT",
+      "main": "wgextender.WGExtender",
+      "api": "1.21",
+      "suspicious": []
+    },
+    {
+      "file": "WorldEdit.jar",
+      "size": 7510632,
+      "sha256": "0ee152b1be5dfb51",
+      "name": "WorldEdit",
+      "version": "7.4.2+7450-eb8e82c",
+      "main": "com.sk89q.worldedit.bukkit.WorldEditPlugin",
+      "api": "1.21.4",
+      "suspicious": []
+    },
+    {
+      "file": "WorldGuard.jar",
+      "size": 1191594,
+      "sha256": "e6b67cf79f11dbfb",
+      "name": "WorldGuard",
+      "version": "7.0.18-SNAPSHOT+no.git.id",
+      "main": "com.sk89q.worldguard.bukkit.WorldGuardPlugin",
+      "api": "1.21.4",
+      "suspicious": []
+    },
+    {
+      "file": "ZNPCsPlus.jar",
+      "size": 6997823,
+      "sha256": "ea0aba1c89633318",
+      "name": "ZNPCsPlus",
+      "version": "2.1.0-SNAPSHOT",
+      "main": "lol.pyr.znpcsplus.ZNpcsPlusBootstrap",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "ajLeaderboards.jar",
+      "size": 2122219,
+      "sha256": "8b28c8893419ddce",
+      "name": "ajLeaderboards",
+      "version": "2.8.0",
+      "main": "us.ajg0702.leaderboards.LeaderboardPlugin",
+      "api": "1.13",
+      "suspicious": []
+    },
+    {
+      "file": "grimac-bukkit-2.3.75-372da05.jar",
+      "size": 13389682,
+      "sha256": "34628f33c2653bb2",
+      "name": "GroundedGrim",
+      "version": "2.3.75-372da05",
+      "main": "ac.grim.grimac.platform.bukkit.GrimACBukkitLoaderPlugin",
+      "api": "1.13",
+      "suspicious": []
+    }
+  ],
+  "server_properties": {
+    "accepts-transfers": "false",
+    "allow-flight": "true",
+    "broadcast-console-to-ops": "true",
+    "broadcast-rcon-to-ops": "true",
+    "bug-report-link": "",
+    "debug": "false",
+    "difficulty": "easy",
+    "enable-code-of-conduct": "false",
+    "enable-jmx-monitoring": "false",
+    "enable-query": "false",
+    "enable-rcon": "false",
+    "enable-status": "true",
+    "enforce-secure-profile": "true",
+    "enforce-whitelist": "false",
+    "entity-broadcast-range-percentage": "100",
+    "force-gamemode": "false",
+    "function-permission-level": "2",
+    "gamemode": "survival",
+    "generate-structures": "true",
+    "generator-settings": "{}",
+    "hardcore": "false",
+    "hide-online-players": "false",
+    "initial-disabled-packs": "",
+    "initial-enabled-packs": "vanilla",
+    "level-name": "world",
+    "level-seed": "",
+    "level-type": "default",
+    "log-ips": "true",
+    "management-server-allowed-origins": "",
+    "management-server-enabled": "false",
+    "management-server-host": "localhost",
+    "management-server-port": "0",
+    "management-server-secret": "",
+    "management-server-tls-enabled": "true",
+    "management-server-tls-keystore": "",
+    "management-server-tls-keystore-password": "",
+    "max-chained-neighbor-updates": "1000000",
+    "max-players": "67",
+    "max-tick-time": "60000",
+    "max-world-size": "29999984",
+    "motd": "A Minecraft Server",
+    "network-compression-threshold": "256",
+    "online-mode": "false",
+    "op-permission-level": "4",
+    "pause-when-empty-seconds": "-1",
+    "player-idle-timeout": "0",
+    "prevent-proxy-connections": "false",
+    "query.port": "25567",
+    "rate-limit": "0",
+    "rcon.password": "",
+    "rcon.port": "25565",
+    "region-file-compression": "deflate",
+    "require-resource-pack": "true",
+    "resource-pack": "https\\://www.dropbox.com/scl/fi/angw7vsk77zkcgvbeiwwz/FunTime-resource-pack-free-winter.zip?rlkey\\=uc6jleokjbr3z57659zas1vub&st\\=1z9vb3iu&dl\\=1",
+    "resource-pack-id": "13d4efc2-a4bd-495f-b7ad-15df2aa9d22a",
+    "resource-pack-prompt": "{\"text\"\\:\"Установите ресурспак, чтобы играть на FunTime\"}",
+    "resource-pack-sha1": "47c75eeebd519bd68286a779ab72c0cd1201c562",
+    "server-ip": "0.0.0.0",
+    "server-name": "Unknown Server",
+    "server-port": "27148",
+    "simulation-distance": "6",
+    "spawn-protection": "16",
+    "status-heartbeat-interval": "0",
+    "sync-chunk-writes": "true",
+    "text-filtering-config": "",
+    "text-filtering-version": "0",
+    "use-native-transport": "true",
+    "view-distance": "8",
+    "white-list": "false"
+  },
+  "missing": []
+}

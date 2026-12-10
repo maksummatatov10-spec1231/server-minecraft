@@ -1,0 +1,4 @@
+MOTD RAW : A Minecraft Server
+VERSION  : Leaf 1.21.11 protocol 774
+PLAYERS  : 0 / 67
+SAMPLE   : []

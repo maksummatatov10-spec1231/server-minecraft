@@ -1,0 +1,319 @@
+name: pack
+
+# Разбор второй сборки (BRUHSTUDIO V3.1 [PRO].zip), выложенной частями на Google Drive.
+# Запуск: Actions -> pack -> Run workflow, вписать ссылки на части (по одной на строку).
+# Локально то же самое: tools/ew/fetch_pack.py + tools/ew/analyze_pack.py
+
+on:
+  workflow_dispatch:
+    inputs:
+      drive_links:
+        description: 'Ссылки на части сборки (по одной на строку)'
+        required: false
+        type: string
+      archive_url:
+        description: 'Или прямая ссылка на весь архив'
+        required: false
+        type: string
+  push:
+    paths:
+      - 'tools/ew/fetch_pack.py'
+      - 'tools/ew/analyze_pack.py'
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: pack
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      # Клиент 1.21.11 требует ровно Java 21 (class 65), сервер — что даёт пак
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Xvfb + Mesa (виртуальный экран для настоящего клиента)
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+            xvfb xauth ffmpeg xdotool x11-utils \
+            libgl1 libgl1-mesa-dri libegl1 libglx-mesa0 libgles2 \
+            libx11-6 libxext6 libxrandr2 libxcursor1 libxi6 libxxf86vm1 libxinerama1 libxrender1 \
+            libxtst6 libxss1 libxfixes3 libxkbcommon0 libxkbcommon-x11-0 libxcb1 libasound2t64 libpulse0
+
+      - name: Python-зависимости
+        run: python3 -m pip install --quiet --break-system-packages pyyaml gdown requests pillow
+
+      - name: Скачать сборку (Drive, прямая ссылка или готовый архив из релиза)
+        env:
+          LINKS: ${{ inputs.drive_links }}
+          URL: ${{ inputs.archive_url }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p work build
+          : > build/fetch.log
+          if [ -f packs/bruh.json ]; then
+            echo "опись частей: packs/bruh.json"
+            python3 tools/ew/fetch_drive.py --spec packs/bruh.json --key packs/bruh.upload --dir work/parts 2>&1 | tee build/fetch.log
+            mv "work/parts/BRUHSTUDIO V3.1 PRO.zip" work/pack.zip 2>/dev/null || true
+          elif [ -n "${URL:-}" ]; then
+            echo "качаю по прямой ссылке"
+            curl -fL --retry 3 --retry-delay 5 -o work/pack.zip "$URL"
+          elif [ -n "${LINKS:-}" ]; then
+            printf '%s\n' "$LINKS" > work/links.txt
+            python3 tools/ew/fetch_pack.py work/links.txt --dir work/parts --join
+            mv work/parts/pack.zip work/pack.zip 2>/dev/null || true
+          fi
+          # Drive выдаёт «Quota exceeded» на частичных ссылках — тогда берём
+          # уже собранный архив из своего релиза и прогоняем правки заново
+          if [ ! -s work/pack.zip ] || ! unzip -tq work/pack.zip >/dev/null 2>&1; then
+            echo "архив не получен с Drive — запасной источник: релиз bruhstudio"
+            gh release download bruhstudio -p BRUHSTUDIO-patched.zip -O work/pack.zip --clobber \
+              && unzip -tq work/pack.zip >/dev/null 2>&1 \
+              && echo "запасной архив ok" \
+              || { echo "и запасного архива нет"; rm -f work/pack.zip; }
+          fi
+          if [ ! -s work/pack.zip ]; then echo "разбирать нечего"; exit 0; fi
+          ls -lh work/pack.zip
+          sha256sum work/pack.zip | tee build/pack.sha256
+
+      - name: Распаковать и найти настоящий корень сборки
+        run: |
+          if [ ! -f work/pack.zip ]; then echo "архива нет"; exit 0; fi
+          if ! unzip -tq work/pack.zip >/dev/null 2>&1; then echo "архив битый — разбор пропущен"; exit 0; fi
+          rm -rf work/BRUH
+          python3 tools/ew/analyze_pack.py unpack work/pack.zip work/BRUH
+          # В архиве несколько копий server.properties (вложенные EnderWorld/...),
+          # причём пустые. Корень — тот, где есть непустая папка plugins.
+          ROOT=""
+          while IFS= read -r p; do
+            d=$(dirname "$p")
+            if [ -d "$d/plugins" ] && [ -n "$(ls -A "$d/plugins" 2>/dev/null)" ]; then ROOT="$d"; break; fi
+          done < <(find work/BRUH -name server.properties -not -path "*/_backup/*" | sort)
+          if [ -z "$ROOT" ]; then
+            # архив может быть без обёртки: корень = первый каталог с plugins
+            ROOT=$(find work/BRUH -maxdepth 3 -type d -name plugins -not -path "*/_backup/*" | head -1 | xargs -r dirname)
+          fi
+          if [ -z "$ROOT" ]; then echo "корень сборки не найден"; find work/BRUH -maxdepth 3 -type d | head -20; exit 0; fi
+          ROOT="$(cd "$ROOT" && pwd)"
+          echo "ROOT=$ROOT" >> "$GITHUB_ENV"
+          echo "корень сборки: $ROOT"
+          ls "$ROOT" | head -10
+          echo "плагинов: $(ls "$ROOT/plugins"/*.jar 2>/dev/null | wc -l)"
+
+      - name: Разобрать сборку
+        env:
+          ROOT: ${{ env.ROOT }}
+        run: |
+          if [ -z "${ROOT:-}" ]; then echo "корня нет"; exit 0; fi
+          python3 tools/ew/analyze_pack.py analyze "$ROOT" --out build/bruh | tee build/bruh.log
+
+      - name: Проверить YAML во всех конфигах
+        run: |
+          if [ -z "${ROOT:-}" ] || [ ! -d "$ROOT" ]; then exit 0; fi
+          python3 tools/ew/check_yaml.py "$ROOT" build/bruh-yaml.txt || true
+
+      - name: Аудит плагинов и конфигов
+        continue-on-error: true
+        run: |
+          if [ -z "${ROOT:-}" ] || [ ! -d "$ROOT" ]; then echo "сборки нет"; exit 0; fi
+          python3 tools/ew/audit_pack.py "$ROOT" --out build/bruh | tee build/bruh-audit.log
+
+      - name: Правка конфигов
+        continue-on-error: true
+        run: |
+          if [ -z "${ROOT:-}" ] || [ ! -d "$ROOT" ]; then echo "корень не найден — правки пропущены"; exit 0; fi
+          # видно в логе: правки должны применяться именно к этой папке
+          echo "ROOT=$ROOT, jar'ов в plugins: $(ls "$ROOT/plugins"/*.jar 2>/dev/null | wc -l)"
+          python3 tools/ew/patch_bruh.py "$ROOT" --apply --out build/bruh/config-patches.md | tee build/bruh-patch.log
+          python3 tools/ew/fix_bruh.py "$ROOT" --apply --out build/bruh/log-fixes.md | tee build/bruh-logfix.log
+          # HikariCP нужна модулю «тайник удачи»: она уже есть внутри Chatty.jar
+          # отчёт не должен накапливаться между прогонами (--append пишет в файл из ветки)
+          rm -f build/bruh/jar-fixes.md
+          # (если внешняя загрузка сработала, сначала подставляем свежую 5.1.0)
+          if [ -s work/HikariCP.jar ]; then
+            python3 tools/ew/fix_jars.py "$ROOT" --add-lib \
+              "com/zaxxer/hikari:/tmp/hikari:t.me.bruhstudio.bruhfunutils.stashfortune.libs.hikari:work/HikariCP.jar:BruhFunUtils.jar" \
+              --out build/bruh/jar-fixes.md | tee build/bruh-jarfix.log
+          else
+            python3 tools/ew/fix_jars.py "$ROOT" --bundle \
+              "Chatty.jar:ru/brikster/chatty/shaded/com/zaxxer/hikari:t.me.bruhstudio.bruhfunutils.stashfortune.libs.hikari:BruhFunUtils.jar" \
+              --apply --out build/bruh/jar-fixes.md | tee build/bruh-jarfix.log
+          fi
+          python3 tools/ew/fix_jars.py "$ROOT" --apply --append --out build/bruh/jar-fixes.md | tee -a build/bruh-jarfix.log
+          # один проход: повторный --apply затирал отчёт и пересобирал уже починенные jar'ы
+          python3 tools/ew/fix_jars.py "$ROOT" --report-missing > build/bruh/missing-classes.txt 2>&1 || true
+          python3 tools/ew/audit_pack.py "$ROOT" --out build/bruh >/dev/null || true
+
+      - name: Собрать архив исправленной сборки
+        continue-on-error: true
+        run: |
+          if [ -z "${ROOT:-}" ] || [ ! -d "$ROOT" ]; then echo "нечего упаковывать"; exit 0; fi
+          echo "упаковываю: $ROOT"
+          python3 tools/ew/pack.py "$ROOT" build/BRUHSTUDIO-patched.zip | tee build/pack-zip.log
+
+      - name: Сохранить отчёт
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pack-analysis
+          path: |
+            build/bruh/**
+            build/bruh.log
+            build/bruh-yaml.txt
+            build/pack.sha256
+            build/live.log
+            build/evidence-pack/**
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Кеш файлов клиента Minecraft 1.21.11
+        uses: actions/cache@v4
+        with:
+          path: work/mc-client
+          key: mc-client-1.21.11-v1
+          restore-keys: mc-client-1.21.11
+
+      - name: Живой запуск сервера и вход клиентом 1.21.11 (скриншоты)
+        id: live
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EW_CLIENT_JAVA: ${{ env.JAVA_HOME_21_X64 }}
+          EW_SERVER_JAVA: ${{ env.JAVA_HOME_21_X64 }}/bin/java
+        run: |
+          if [ -z "${ROOT:-}" ] || [ ! -d "$ROOT" ]; then echo "корень сборки не найден"; exit 0; fi
+          SRV="$ROOT"
+          echo "корень сборки: $SRV"; ls "$SRV" | head -10
+          # отчёт о правках — заново перед живым прогоном: файл в ветке мог остаться
+          # от прошлого прогона, и по нему нельзя судить, что применено сейчас
+          python3 tools/ew/fix_bruh.py "$SRV" --apply --out build/evidence-pack/config-fixes.md \
+            | tee build/evidence-pack/config-fixes.log
+          MC_CACHE="$GITHUB_WORKSPACE/work/mc-client" bash tools/ew/live_pack.sh "$SRV" build/evidence-pack 2>&1 | tee build/live.log
+          {
+            if [ -f build/evidence-pack/live-summary.txt ]; then cat build/evidence-pack/live-summary.txt; fi
+            echo
+            echo '```'
+            grep -E "Done \(|ERROR|SEVERE|Caused by|Could not load plugin|not responded|lost connection|Disconnected|joined the game" \
+              build/evidence-pack/boot-live-server.log 2>/dev/null | head -40 || echo "лога нет"
+            echo
+            echo "--- лог клиента (вход) ---"
+            grep -aoE "Setting user|Connecting to|Environment|Loaded [0-9]+ advancements|Couldn't connect[^\"]*|Failed to connect[^\"]*|GLFW error[^\"]*|Exception[^\"]{0,120}" \
+              build/evidence-pack/client.log 2>/dev/null | tail -20 || echo "лог клиента пуст"
+            echo '```'
+          } > /tmp/live-body.md
+          { echo "### Живой прогон второй сборки (клиент 1.21.11)"; echo; cat /tmp/live-body.md; } > /tmp/live-comment.md
+          { echo "# Живая проверка сборки BRUHSTUDIO"; echo;
+            echo "Сервер поднят из этого же архива, в него зашёл настоящий клиент Minecraft 1.21.11"; echo;
+            cat build/evidence-pack/live-summary.txt 2>/dev/null || echo "сводки нет"; echo;
+            echo '```';
+            grep -E "Done \(|This server is running|Starting minecraft server version|joined the game" \
+              build/evidence-pack/boot-live-server.log 2>/dev/null | head -10;
+            echo '```'; } > build/live-report.md
+          gh issue comment 1 --body-file /tmp/live-comment.md || true
+
+      - name: Выложить архив в релиз
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f build/BRUHSTUDIO-patched.zip ]; then echo "архива нет"; exit 0; fi
+          gh release view bruhstudio >/dev/null 2>&1 || \
+            gh release create bruhstudio --title "BRUHSTUDIO V3.1 (правленые конфиги)" \
+              --notes "Оригинальное ядро 1.21.11 без замены. Исправлены конфиги, удалены мёртвые папки плагинов."
+          gh release upload bruhstudio build/BRUHSTUDIO-patched.zip --clobber
+          gh release upload bruhstudio build/bruh/INVENTORY.md build/bruh/config-patches.md \
+            build/bruh/config-issues.md build/bruh/configs.zip \
+            build/bruh/jar-fixes.md build/bruh/log-fixes.md --clobber || true
+          # доказательства живой проверки: только кадры ЭТОГО прогона и только если
+          # настоящий клиент действительно вошёл в мир (иначе чужие картинки
+          # выдавались за доказательство — так уже случилось один раз)
+          if grep -q "КЛИЕНТ ВОШЁЛ: да" build/evidence-pack/live-summary.txt 2>/dev/null; then
+            gh release upload bruhstudio build/evidence-pack/client-01-spawn.png \
+              build/evidence-pack/client-02-tab.png build/evidence-pack/client-03-clean.png \
+              build/evidence-pack/client-04-player.png build/evidence-pack/client-05-announce.png \
+              build/evidence-pack/client-joined.txt --clobber || true
+            cp build/evidence-pack/client-01-spawn.png build/screenshot.png
+            gh release upload bruhstudio build/screenshot.png --clobber || true
+          else
+            echo "клиент не вошёл — кадры не публикую, чтобы не выдать чужие за доказательство"
+            # убираем прошлые скриншоты из релиза
+            for f in client-01-spawn.png client-02-tab.png client-03-clean.png \
+                     client-04-player.png client-05-announce.png screenshot.png; do
+              gh release delete-asset bruhstudio "$f" -y 2>/dev/null || true
+            done
+          fi
+          tail -c 60000 build/evidence-pack/boot-live-server.log > build/boot.log 2>/dev/null || true
+          gh release upload bruhstudio build/boot.log --clobber || true
+          gh release upload bruhstudio build/evidence-pack/ping.txt build/evidence-pack/live-summary.txt \
+            build/live-report.md --clobber || true
+
+      - name: Отчёт разбора в ветку
+        if: always()
+        continue-on-error: true
+        run: |
+          mkdir -p build/bruh
+          [ -f build/bruh/INVENTORY.md ] || echo "INVENTORY.md не создан" > build/bruh/INVENTORY.md
+          git config user.name "arena-ew"; git config user.email "ew@arena.local"
+          git add -f build/bruh build/bruh.log build/bruh-audit.log build/bruh-patch.log build/bruh-logfix.log build/bruh-jarfix.log build/bruh-yaml.txt build/pack.sha256 build/boot.log build/live.log 2>/dev/null || true
+          # доказательства живого прогона кладём отдельно: каталог build/evidence
+          # делят два workflow, и кадры одного затирали лог другого.
+          # Копируем каждый раз заново: старые кадры из репозитория не должны
+          # остаться рядом с новым логом.
+          # каталог свой, у enderworld — build/evidence: раньше оба писали в один и
+          # кадры чужого сервера попадали в отчёт этой сборки
+          ls build/evidence-pack | head -30
+          git add -f build/evidence-pack 2>/dev/null || true
+          if git diff --cached --quiet; then echo "нечего коммитить"; exit 0; fi
+          git commit -m "ci(pack): разбор второй сборки [skip ci]" || true
+          for k in 1 2 3 4; do
+            git fetch origin ${GITHUB_REF_NAME} || true
+            git rebase origin/${GITHUB_REF_NAME} || { git rebase --abort || true; }
+            if git push origin HEAD:${GITHUB_REF_NAME}; then echo PUSH_OK; break; fi
+            sleep 5
+          done
+
+      - name: Лог скачивания в ветку (если что-то пошло не так)
+        if: always()
+        continue-on-error: true
+        run: |
+          if [ -f build/fetch.log ]; then
+            git config user.name "arena-ew"; git config user.email "ew@arena.local"
+            mkdir -p build && cp build/fetch.log build/fetch.log || true
+            tail -c 20000 build/fetch.log > build/fetch-tail.log || true
+            git add -f build/fetch-tail.log 2>/dev/null || true
+            git diff --cached --quiet && exit 0
+            git commit -m "ci(pack): лог скачивания [skip ci]" || true
+            for k in 1 2 3; do
+              git fetch origin ${GITHUB_REF_NAME} || true
+              git rebase origin/${GITHUB_REF_NAME} || { git rebase --abort || true; }
+              git push origin HEAD:${GITHUB_REF_NAME} && break
+              sleep 3
+            done
+          fi
+
+      - name: Отчёт в issue
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo "### Разбор второй сборки"; echo;
+            if [ -f build/bruh/INVENTORY.md ]; then head -c 40000 build/bruh/INVENTORY.md; fi;
+            if [ -f build/bruh-yaml.txt ]; then echo; echo '```'; tail -30 build/bruh-yaml.txt; echo '```'; fi; } > /tmp/c.md
+          gh issue comment 1 --body-file /tmp/c.md || true
