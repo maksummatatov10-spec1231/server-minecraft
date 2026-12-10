@@ -153,6 +153,7 @@ jobs:
               --apply --out build/bruh/jar-fixes.md | tee build/bruh-jarfix.log
           fi
           python3 tools/ew/fix_jars.py "$ROOT" --apply --append --out build/bruh/jar-fixes.md | tee -a build/bruh-jarfix.log
+          # один проход: повторный --apply затирал отчёт и пересобирал уже починенные jar'ы
           python3 tools/ew/fix_jars.py "$ROOT" --report-missing > build/bruh/missing-classes.txt 2>&1 || true
           python3 tools/ew/audit_pack.py "$ROOT" --out build/bruh >/dev/null || true
 
