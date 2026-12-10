@@ -66,6 +66,7 @@ PL-Hide
 PissPlugin
 PlaceholderAPI
 PlayerPoints
+PlugManX
 SCore
 SKLibrary
 SkinsRestorer
